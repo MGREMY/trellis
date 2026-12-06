@@ -68,7 +68,8 @@ the last tag (`v<version>`), one workspace `CHANGELOG.md`.
 | `core`, `styles`, `ng-primitives`, `ng-primitives-extended`, `plugin` | their `package.json`, in the sources and in `dist` (default JS version actions) |
 | `MGremy.Specifications`, `MGremy.Pagination.Generator`                | the `<Version>` of `packages/dotnet/Directory.Build.props`                      |
 
-Never released: the sandboxes, the test projects, and `MGremy.Tests.Shared`.
+Never released: the sandboxes, the test projects, `MGremy.Tests.Shared` and `MGremy.Pagination` (not
+packable: its assembly ships inside the `MGremy.Pagination.Generator` package).
 
 ```bash
 pnpm run release

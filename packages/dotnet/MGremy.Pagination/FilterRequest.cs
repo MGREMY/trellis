@@ -1,4 +1,4 @@
-namespace Sandbox.Api.Requests;
+namespace MGremy.Pagination;
 
 /// <summary>
 ///     Filter on one property of a paginated entity, optionally grouped with nested filters.
@@ -17,12 +17,12 @@ namespace Sandbox.Api.Requests;
 ///     Nested filters, evaluated as a group (parentheses) and combined with this filter using the logic of their first
 ///     item.
 /// </param>
-public sealed record FilterServiceRequest(
+public sealed record FilterRequest(
     string PropertyName,
-    FilterServiceRequest.Operator FilterOperator,
+    FilterRequest.Operator FilterOperator,
     string? Value,
-    FilterServiceRequest.Logic FilterLogic,
-    IEnumerable<FilterServiceRequest> Filters)
+    FilterRequest.Logic FilterLogic,
+    IEnumerable<FilterRequest> Filters)
 {
     /// <summary>
     ///     How a filter is combined with the filters before it.

@@ -34,5 +34,5 @@ not on npm yet, so generators and migrations can be tried as they are written
 
 ## Pitfalls
 
-- What an application owns (pagination models, wiring to its backend) goes in the sandbox, not in a
+- What an application owns (such as the wiring to its backend) goes in the sandbox, not in a
   package: the generators will produce it.

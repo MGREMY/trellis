@@ -98,6 +98,7 @@ packages/                        Released together with one version (npm and NuG
 │   └── plugin/                  @mgremy/plugin: Nx preset and Angular application generators
 └── dotnet/                      Published to NuGet (MGremy.slnx, see docs/archi/dotnet.md)
     ├── MGremy.Specifications/   Composable specifications (expression trees)
+    ├── MGremy.Pagination/       Runtime types of the pagination generator (shipped in its package)
     ├── MGremy.Pagination.Generator/  Roslyn pagination source generator
     └── tests/                   xUnit v3 test projects and MGremy.Tests.Shared
 apps/
@@ -122,7 +123,7 @@ documentation (app) ──► ng-primitives-extended ──► ng-primitives ─
         ├──► core               └──────────────────────────────────────┘
         └──► (sync generator output in tmp/)
 plugin, trellis-plugin (tooling) ──► tooling only
-MGremy.Specifications, MGremy.Pagination.Generator (independent, the application owns the pagination models)
+MGremy.Pagination.Generator ──► MGremy.Pagination (packed in its lib/)   MGremy.Specifications (alone)
 ```
 
 - Nx tags enforce the layers (`eslint.config.mjs`): `app` → `ui`, `core`; `ui` → `ui`; `core` →
@@ -210,9 +211,6 @@ The essentials, always applicable. Details and recipes are in [tests.md](docs/ar
   `[--ng-icon__color:...]`, not `text-*` ([styles](docs/archi/styles.md#pitfalls)).
 - A new entry point needs its path in `tsconfig.base.json`, or the other projects cannot import it
   ([libraries](docs/archi/libraries.md#adding-an-entry-point)).
-- The pagination models (`PaginationServiceRequest`...) belong to the application, never to a
-  package: the generator finds them with `PaginationModelsNamespace`, and reports `PAG003` without
-  it ([.NET](docs/archi/dotnet.md#pagination-generator)).
 - .NET targets fail with `NETSDK1004` when `dotnet restore MGremy.slnx` was not run
   ([.NET](docs/archi/dotnet.md#pitfalls)).
 - `--coverage` passed to a .NET test target is forwarded to `dotnet test`, which fails on the

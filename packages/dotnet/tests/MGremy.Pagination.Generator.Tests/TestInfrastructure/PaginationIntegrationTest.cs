@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using MGremy.Pagination;
 using MGremy.Pagination.Generator.Tests.TestModels;
 using MGremy.Tests.Shared.Containers;
 using MGremy.Tests.Shared.Database;
@@ -54,7 +55,7 @@ public abstract class PaginationIntegrationTest(ContainersFixture containers) : 
 
     /// <summary>Names of the authors matching <paramref name="filters" />, in name order.</summary>
     /// <param name="filters">Filters of the request, combined as by the API.</param>
-    protected async Task<string[]> FilterAsync(params FilterServiceRequest[] filters)
+    protected async Task<string[]> FilterAsync(params FilterRequest[] filters)
     {
         var names = await Db.Authors
             .AsNoTracking()
@@ -67,7 +68,7 @@ public abstract class PaginationIntegrationTest(ContainersFixture containers) : 
 
     /// <summary>Names of the authors in the order of <paramref name="sorts" />.</summary>
     /// <param name="sorts">Sorts of the request, applied in order.</param>
-    protected Task<List<string>> SortAsync(params SortServiceRequest[] sorts)
+    protected Task<List<string>> SortAsync(params SortRequest[] sorts)
     {
         return Db.Authors
             .AsNoTracking()

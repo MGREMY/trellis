@@ -24,10 +24,10 @@ service...) are documented in [AGENTS.md](AGENTS.md) and, topic by topic, in
 | `@mgremy/ng-primitives-extended` | Components ng-primitives does not provide                                                                                 |
 | `@mgremy/plugin`                 | Nx preset and Angular application generator                                                                               |
 
-| NuGet package                 | Content                                                                                                             |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `MGremy.Specifications`       | Composable specifications on expression trees                                                                       |
-| `MGremy.Pagination.Generator` | Source generator for filtering, sorting and paging EF Core queries; the pagination models belong to the application |
+| NuGet package                 | Content                                                                                     |
+| ----------------------------- | ------------------------------------------------------------------------------------------- |
+| `MGremy.Specifications`       | Composable specifications on expression trees                                               |
+| `MGremy.Pagination.Generator` | Source generator for filtering, sorting and paging EF Core queries, with its request models |
 
 The npm and NuGet packages are released together and always share the same version, independent from
 the ones of Angular and .NET ([compatibility](docs/archi/ci-and-release.md#compatibility)).

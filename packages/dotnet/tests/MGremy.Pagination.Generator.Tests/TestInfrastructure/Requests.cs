@@ -1,30 +1,30 @@
-using MGremy.Pagination.Generator.Tests.TestModels;
+using MGremy.Pagination;
 
 namespace MGremy.Pagination.Generator.Tests.TestInfrastructure;
 
 /// <summary>Short factories for pagination requests, so tests read like the request they send.</summary>
 internal static class Requests
 {
-    public static FilterServiceRequest Filter(
+    public static FilterRequest Filter(
         string path,
-        FilterServiceRequest.Operator op,
+        FilterRequest.Operator op,
         string? value,
-        FilterServiceRequest.Logic logic = FilterServiceRequest.Logic.And,
-        params FilterServiceRequest[] nested)
+        FilterRequest.Logic logic = FilterRequest.Logic.And,
+        params FilterRequest[] nested)
     {
-        return new FilterServiceRequest(path, op, value, logic, nested);
+        return new FilterRequest(path, op, value, logic, nested);
     }
 
-    public static SortServiceRequest Asc(string path) => new(path, false);
+    public static SortRequest Asc(string path) => new(path, false);
 
-    public static SortServiceRequest Desc(string path) => new(path, true);
+    public static SortRequest Desc(string path) => new(path, true);
 
-    public static PaginationServiceRequest Page(
+    public static PaginationRequest Page(
         int pageNumber = 1,
         int pageSize = 100,
-        SortServiceRequest[]? sorts = null,
-        FilterServiceRequest[]? filters = null)
+        SortRequest[]? sorts = null,
+        FilterRequest[]? filters = null)
     {
-        return new PaginationServiceRequest(pageNumber, pageSize, sorts ?? [], filters ?? []);
+        return new PaginationRequest(pageNumber, pageSize, sorts ?? [], filters ?? []);
     }
 }

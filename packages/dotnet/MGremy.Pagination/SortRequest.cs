@@ -1,4 +1,4 @@
-namespace Sandbox.Api.Requests;
+namespace MGremy.Pagination;
 
 /// <summary>
 ///     Sort on one property of a paginated entity.
@@ -7,4 +7,4 @@ namespace Sandbox.Api.Requests;
 ///     Dotted path of the sorted property, case-insensitive, underscores ignored (<c>userName</c>, <c>role.name</c>).
 /// </param>
 /// <param name="IsDescending"><see langword="true" /> to sort in descending order, <see langword="false" /> for ascending.</param>
-public sealed record SortServiceRequest(string PropertyName, bool IsDescending);
+public sealed record SortRequest(string PropertyName, bool IsDescending);

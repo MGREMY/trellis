@@ -1,3 +1,4 @@
+using MGremy.Pagination;
 using MGremy.Pagination.Generator.Tests.TestModels;
 using static MGremy.Pagination.Generator.Tests.TestInfrastructure.Requests;
 

@@ -1,8 +1,0 @@
-<Project>
-
-    <!-- Namespace of the pagination models of the application, read by the generator -->
-    <ItemGroup>
-        <CompilerVisibleProperty Include="PaginationModelsNamespace"/>
-    </ItemGroup>
-
-</Project>
