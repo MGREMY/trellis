@@ -65,6 +65,7 @@
       ],
       "@mgremy/core": ["./packages/angular/core/src/index.ts"],
       "@mgremy/core/models": ["./packages/angular/core/models/src/index.ts"],
+      "@mgremy/core/modules": ["./packages/angular/core/modules/src/index.ts"],
       "@mgremy/core/pipes": ["./packages/angular/core/pipes/src/index.ts"],
       "@mgremy/core/resolvers": ["./packages/angular/core/resolvers/src/index.ts"],
       "@mgremy/core/types": ["./packages/angular/core/types/src/index.ts"],
