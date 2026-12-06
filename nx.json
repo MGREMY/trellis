@@ -42,7 +42,21 @@
     },
     {
       "plugin": "@nx/dotnet",
-      "include": ["packages/dotnet/**", "apps/sandbox-back/**"]
+      "include": ["packages/dotnet/**", "apps/sandbox-back/**"],
+      "options": {
+        "test": {
+          "outputs": ["{workspaceRoot}/coverage/packages/dotnet/{projectName}"],
+          "options": {
+            "args": [
+              "--no-build",
+              "--no-restore",
+              "--coverlet",
+              "--results-directory",
+              "../../../../coverage/packages/dotnet/{projectName}"
+            ]
+          }
+        }
+      }
     }
   ],
   "generators": {

@@ -34,8 +34,18 @@ jobs:
           cache: 'pnpm'
           registry-url: 'https://registry.npmjs.org'
 
+      # SDK read from global.json (Microsoft.Testing.Platform runner)
+      - name: Install .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      # The inferred .NET targets run with --no-restore
+      - name: Restore the .NET projects
+        run: dotnet restore MGremy.slnx
 
       - name: Sync
         run: pnpm exec nx sync

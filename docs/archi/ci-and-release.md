@@ -5,14 +5,25 @@
 
 ## Workflows
 
-| File                   | Trigger                               | What it does                                                                                                                                                                                                     |
-| ---------------------- | ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pull_request.yml`     | Every pull request and push to `main` | Job `main`: format check, `lint:deps`, `nx sync`, `nx affected -t lint typecheck build`, `nx affected -t test --coverage`, uploads the `coverage` artifact. Job `codecov`: opt-in, calls `reusable_codecov.yml`. |
-| `reusable_codecov.yml` | `workflow_call`                       | Downloads the `coverage` artifact and uploads each Cobertura file with its own flag, authenticated with OIDC.                                                                                                    |
-| `publish.yml`          | A pushed tag `v*.*.*`                 | `nx sync`, lint, test and build everything, then publishes every package to npm with provenance.                                                                                                                 |
+| File                   | Trigger                               | What it does                                                                                                                                                                                                                                     |
+| ---------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pull_request.yml`     | Every pull request and push to `main` | Job `main`: format check, `lint:deps`, `dotnet restore`, `nx sync`, `nx affected -t lint typecheck build`, the tests of each affected stack with coverage, uploads the `coverage` artifact. Job `codecov`: opt-in, calls `reusable_codecov.yml`. |
+| `reusable_codecov.yml` | `workflow_call`                       | Downloads the `coverage` artifact and uploads the Cobertura files of each stack with its flag (`angular`, `dotnet`), authenticated with OIDC.                                                                                                    |
+| `publish.yml`          | A pushed tag `v*.*.*`                 | `dotnet restore`, `nx sync`, lint, test and build everything, then publishes every package to npm with provenance.                                                                                                                               |
 
 `nrwl/nx-set-shas` gives the affected base: the base of the pull request, or on `main` the last
 commit with a successful run.
+
+Both workflows install the .NET SDK of `global.json` (`actions/setup-dotnet`, `global-json-file`)
+and run `dotnet restore MGremy.slnx` before any Nx command: the inferred .NET targets run with
+`--no-restore`. The .NET integration tests start PostgreSQL with Testcontainers, on the Docker of
+the `ubuntu-latest` runner.
+
+The tests run per stack (`tag:dotnet` or not): as soon as one project of a stack is affected
+(`nx show projects --affected`), every test of that stack runs (`nx run-many`), so that its Codecov
+flag is complete. The Angular tests run with `--coverage`; the .NET tests always collect theirs
+(`--coverage` would be forwarded to `dotnet test`, which rejects it), see
+[tests](tests.md#coverage).
 
 ## Conventions
 
@@ -32,9 +43,18 @@ Disabled by default. To enable it:
 1. link the repository on codecov.io (Codecov GitHub app);
 2. set the repository variable `CODECOV_ENABLED` to `true`.
 
-No token is stored: the upload uses OIDC. Each project is uploaded with its own flag, and
-`codecov.yml` carries the last coverage of the projects a pull request does not test
-(`carryforward`). `main` is tested on every push so that pull requests have a base to compare with.
+No token is stored: the upload uses OIDC. There is one flag per stack:
+
+| Flag      | Files                                                 | Paths (`codecov.yml`) |
+| --------- | ----------------------------------------------------- | --------------------- |
+| `angular` | `coverage/packages/angular/**/cobertura-coverage.xml` | `packages/angular/`   |
+| `dotnet`  | `coverage/packages/dotnet/**/coverage.cobertura*.xml` | `packages/dotnet/`    |
+
+Codecov carries a flag forward (`carryforward`) only when it is not uploaded at all: that is why a
+pull request tests a whole stack or none of it. The sandboxes produce no Cobertura file and are
+never uploaded. `main` is tested on every push so that pull requests have a base to compare with.
+
+The workflows of the plugin template (generated Angular workspaces) keep one flag per project.
 
 ## Release
 

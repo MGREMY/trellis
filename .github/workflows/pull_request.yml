@@ -39,8 +39,18 @@ jobs:
           node-version-file: .nvmrc
           cache: 'pnpm'
 
+      # SDK read from global.json (Microsoft.Testing.Platform runner)
+      - name: Install .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      # The inferred .NET targets run with --no-restore
+      - name: Restore the .NET projects
+        run: dotnet restore MGremy.slnx
 
       - name: Check formatting
         run: pnpm run format:check
@@ -59,9 +69,24 @@ jobs:
       - name: Lint & build the code
         run: pnpm exec nx affected -t lint typecheck build
 
-      # Coverage settings are in the vite.config.mts of each project; reports land in coverage/
-      - name: Test the code
-        run: pnpm exec nx affected -t test --coverage
+      # Codecov has one flag per stack (angular, dotnet) and carries a flag forward only when it is not uploaded at
+      # all: as soon as one project of a stack is affected, every test of that stack runs, so the flag is complete.
+      # Angular: coverage settings in the vite.config.mts of each project, reports in coverage/packages/angular/.
+      - name: Test the Angular code
+        run: |
+          projects=$(pnpm exec nx show projects --affected --withTarget=test --exclude='tag:dotnet' --json | tail -n 1)
+          if jq -e 'length > 0' <<< "$projects" > /dev/null; then
+            pnpm exec nx run-many -t test --coverage --exclude='tag:dotnet'
+          fi
+
+      # .NET: coverlet.MTP always collects the coverage (test target options in nx.json), reports in
+      # coverage/packages/dotnet/. Integration tests start PostgreSQL with Testcontainers (Docker of the runner).
+      - name: Test the .NET code
+        run: |
+          projects=$(pnpm exec nx show projects --affected --withTarget=test -p 'tag:dotnet' --json | tail -n 1)
+          if jq -e 'length > 0' <<< "$projects" > /dev/null; then
+            pnpm exec nx run-many -t test -p 'tag:dotnet'
+          fi
 
       - name: Upload coverage
         if: ${{ !cancelled() }}
