@@ -16,13 +16,13 @@ service...) are documented in [AGENTS.md](AGENTS.md) and, topic by topic, in
 
 ## Packages
 
-| Package                          | Content                                                                                                                   |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `@mgremy/core`                   | Services (config, runtime config, BFF auth, storage, theme, translation), guards, pipes, resolvers, validators, utilities |
-| `@mgremy/styles`                 | Style recipes ([cva](https://cva.style)) of the components and their precompiled CSS                                      |
-| `@mgremy/ng-primitives`          | Styled components on ng-primitives: `mg*` directives, one entry point per component                                       |
-| `@mgremy/ng-primitives-extended` | Components ng-primitives does not provide                                                                                 |
-| `@mgremy/plugin`                 | Nx preset and Angular application generator                                                                               |
+| Package                          | Content                                                                                                                                               |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@mgremy/core`                   | Factories (config, BFF auth, authorization, error handling, pagination), guards, storage, theme, translation, pipes, resolvers, validators, utilities |
+| `@mgremy/styles`                 | Style recipes ([cva](https://cva.style)) of the components and their precompiled CSS                                                                  |
+| `@mgremy/ng-primitives`          | Styled components on ng-primitives: `mg*` directives, one entry point per component                                                                   |
+| `@mgremy/ng-primitives-extended` | Components ng-primitives does not provide                                                                                                             |
+| `@mgremy/plugin`                 | Nx preset and Angular application generator                                                                                                           |
 
 | NuGet package                 | Content                                                                                     |
 | ----------------------------- | ------------------------------------------------------------------------------------------- |
@@ -95,8 +95,10 @@ utilities, always win over them. The dark mode follows the `dark` class (set by 
 pnpm add @mgremy/core
 ```
 
-Each service is registered in `app.config.ts` by its `provide*Config()` function and injected
-through its token (`THEME_SERVICE`, `AUTH_SERVICE`...).
+The configuration, the authentication, the authorization and the error handling are created by the
+application with `createConfig`, `createAuth`, `createAuthorization` and `createErrorHandling`, then
+provided in `app.config.ts`. The storage and the theme are registered by their `provide*Config()`
+function and injected through their token (`STORAGE_SERVICE`, `THEME_SERVICE`).
 
 ### A new application
 

@@ -70,7 +70,6 @@ export async function appGenerator(tree: Tree, options: AppGeneratorSchema) {
         /* other */
         zod: '^4.4.3',
         '@ngx-translate/core': '^18.0.0',
-        '@ngx-translate/http-loader': '^18.0.0',
         '@ng-icons/core': '^33.1.0',
         '@ng-icons/heroicons': '^33.1.0',
         'class-variance-authority': '^0.7.1',

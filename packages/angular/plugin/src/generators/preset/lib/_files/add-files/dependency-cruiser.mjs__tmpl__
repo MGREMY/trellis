@@ -37,10 +37,10 @@ export default {
       to: { path: '^apps/[^/]+/src/app/pages/' },
     },
     {
-      name: 'only-app-config-to-environment',
-      comment: 'Read the configuration through CONFIG_SERVICE, only app.config.ts provides the environment',
+      name: 'only-platform-to-environment',
+      comment: 'Read the configuration through injectConfig, only platform.ts reads the environment',
       severity: 'error',
-      from: { pathNot: '^apps/[^/]+/src/app/app\\.config\\.ts$' },
+      from: { pathNot: '^apps/[^/]+/src/app/platform\\.ts$' },
       to: { path: '^apps/[^/]+/src/environments/' },
     },
   ],

@@ -1,0 +1,16 @@
+import { MgToast } from '@mgremy/ng-primitives/toast';
+
+import { injectToastContext } from 'ng-primitives/toast';
+
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+
+/** Toast telling the user that a request failed, shown by the error handling of `platform.ts`. */
+@Component({
+  selector: '<%= prefix %>-error-toast',
+  hostDirectives: [MgToast],
+  template: '{{ context.message }}',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ErrorToast {
+  protected readonly context = injectToastContext<{ message: string }>();
+}

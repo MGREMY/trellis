@@ -124,9 +124,20 @@ describe('app generator', () => {
       expect(tree.exists(joinPathFragments(srcFolderPath, 'app', 'nx-welcome.ts'))).toBeFalsy();
       expect(tree.read(joinPathFragments(srcFolderPath, 'app', 'app.ts'), 'utf-8')).toContain('RouterOutlet');
 
-      expect(tree.read(joinPathFragments(srcFolderPath, 'main.ts'), 'utf-8')).toContain('loadRuntimeConfig');
-      expect(tree.read(joinPathFragments(srcFolderPath, 'app', 'app.config.ts'), 'utf-8')).toContain(
-        'provideAuthConfig'
+      expect(tree.read(joinPathFragments(srcFolderPath, 'main.ts'), 'utf-8')).toContain('loadConfig');
+      expect(tree.read(joinPathFragments(srcFolderPath, 'app', 'app.config.ts'), 'utf-8')).toContain('provideAuth()');
+      expect(tree.read(joinPathFragments(srcFolderPath, 'app', 'platform.ts'), 'utf-8')).toContain(
+        'createErrorHandling'
+      );
+      expect(tree.exists(joinPathFragments(srcFolderPath, 'app', 'error-toast.ts'))).toBeTruthy();
+      expect(
+        JSON.parse(tree.read(joinPathFragments(publicFolderPath, 'assets', 'config.json'), 'utf-8') ?? '{}')
+      ).toEqual({
+        apiUrl: '${APP_API_URL}',
+        defaultLanguage: '${APP_DEFAULT_LANGUAGE}',
+      });
+      expect(tree.read(joinPathFragments(srcFolderPath, 'environments', 'environment.ts'), 'utf-8')).not.toContain(
+        'import'
       );
       expect(tree.exists(joinPathFragments(srcFolderPath, 'app', 'app.config'))).toBeFalsy();
       expect(tree.exists(joinPathFragments(srcFolderPath, 'app', 'app.config.ts'))).toBeTruthy();
@@ -164,6 +175,13 @@ describe('app generator', () => {
 
       expect(packageJson.devDependencies.vitest).toBeDefined();
       expect(packageJson.devDependencies['@vitest/coverage-v8']).toEqual(packageJson.devDependencies.vitest);
+    });
+
+    it('should not depend on a translation loader package', async () => {
+      const packageJson = JSON.parse(tree.read('package.json', 'utf-8') ?? '{}');
+
+      expect(packageJson.dependencies['@ngx-translate/core']).toBeDefined();
+      expect(Object.keys(packageJson.dependencies).some((name) => name.endsWith('-loader'))).toBeFalsy();
     });
 
     it('should add the application path alias', async () => {

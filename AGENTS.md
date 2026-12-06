@@ -91,7 +91,7 @@ pnpm exec nx run @mgremy/trellis:local-registry
 ```
 packages/                        Released together with one version (npm and NuGet)
 ├── angular/
-│   ├── core/                    @mgremy/core: services, guards, pipes, resolvers, validators, utils
+│   ├── core/                    @mgremy/core: factories, guards, services, pipes, resolvers, validators, utils
 │   ├── styles/                  @mgremy/styles: cva recipes + precompiled CSS (styles.css)
 │   ├── ng-primitives/           @mgremy/ng-primitives: mg* directives on ng-primitives, one entry point per component
 │   ├── ng-primitives-extended/  @mgremy/ng-primitives-extended: loader, navbar, table
@@ -112,7 +112,7 @@ docker/documentation/            Image of the documentation site (nginx)
 ```
 
 Every library has its secondary entry points as sub-folders
-(`packages/angular/ng-primitives/button`, `packages/angular/core/guards`), imported as
+(`packages/angular/ng-primitives/button`, `packages/angular/core/utils`), imported as
 `@mgremy/<package>/<entry-point>` (paths in `tsconfig.base.json`).
 
 ### Dependency rules

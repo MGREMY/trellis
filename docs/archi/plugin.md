@@ -30,8 +30,11 @@ Wraps `@nx/angular:application`, then:
   are released together);
 - replaces the global stylesheet (`@import 'tailwindcss'; @import '@mgremy/styles';`) and the root
   component;
-- writes an `app.config.ts` providing every service of `@mgremy/core`, the environments,
-  `assets/config.json` and the translation files;
+- writes a `platform.ts` creating the configuration, the authentication (BFF) and the error handling
+  (a toast) of the application with the factories of `@mgremy/core`, an `app.config.ts` providing
+  them with the storage, the theme and the translations, a `main.ts` loading the configuration
+  before the bootstrap, the environments, `assets/config.json` (`apiUrl`, `defaultLanguage`) and the
+  translation files (no authorization: the application adds it when it needs it);
 - serves the application under `/app/` (base href and nginx location), the path the BFF gateway
   routes to the front;
 - adds the Docker image (non-root nginx on 8080, runtime config filled by `runtime-config.sh`) and
