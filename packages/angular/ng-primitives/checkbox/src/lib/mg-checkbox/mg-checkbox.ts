@@ -7,16 +7,19 @@ import { computed, Directive, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ControlValueAccessor } from '@angular/forms';
 
+/** Default values of the checkbox inputs, overridable through the application config */
 export type MgCheckboxConfig = {
   variant: CheckboxVariant;
   size: CheckboxSize;
 };
 
+/** Provides and injects the checkbox config. Provide it to change the default values for a scope; inject it to read the values in effect */
 export const [provideMgCheckboxConfig, injectMgCheckboxConfig] = createMgConfig<MgCheckboxConfig>(
   'checkbox',
   { variant: 'default', size: 'md' }
 );
 
+/** Checkbox, usable with Angular forms */
 @Directive({
   selector: '[mgCheckbox]',
   providers: [provideCheckboxState(), provideValueAccessor(MgCheckbox)],
@@ -71,18 +74,22 @@ export class MgCheckbox implements ControlValueAccessor {
       .subscribe((value) => this.onChangeFn?.(value));
   }
 
+  /** Sets the value of the control from the Angular form. */
   writeValue(value: boolean): void {
     this.state().setChecked(value);
   }
 
+  /** Registers the callback to call when the value changes. */
   registerOnChange(fn: ChangeFn<boolean>): void {
     this.onChangeFn = fn;
   }
 
+  /** Registers the callback to call when the control is touched. */
   registerOnTouched(fn: TouchedFn): void {
     this.onTouchedFn = fn;
   }
 
+  /** Sets the disabled state of the control from the Angular form. */
   setDisabledState(value: boolean): void {
     this.state().setDisabled(value);
   }

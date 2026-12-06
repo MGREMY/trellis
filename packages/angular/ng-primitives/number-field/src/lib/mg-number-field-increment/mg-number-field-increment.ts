@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Button that increases the value of a number field */
 @Directive({
   selector: '[mgNumberFieldIncrement]',
   providers: [provideNumberFieldIncrementState()],

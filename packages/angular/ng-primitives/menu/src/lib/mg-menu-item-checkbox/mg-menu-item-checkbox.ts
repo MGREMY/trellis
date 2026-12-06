@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Menu item that can be checked or unchecked */
 @Directive({
   selector: '[mgMenuItemCheckbox]',
   providers: [provideMenuItemCheckboxState()],

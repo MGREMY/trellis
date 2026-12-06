@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Text input of a number field */
 @Directive({
   selector: '[mgNumberFieldInput]',
   providers: [provideNumberFieldInputState()],

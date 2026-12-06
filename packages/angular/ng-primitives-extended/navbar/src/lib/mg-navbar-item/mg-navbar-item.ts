@@ -5,6 +5,7 @@ import { navbarItem } from '@mgremy/styles';
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Item of a navbar content: selecting it closes the content. */
 @Directive({
   selector: '[mgNavbarItem]',
   providers: [],

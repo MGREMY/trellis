@@ -10,6 +10,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Label of the month displayed by a date picker */
 @Directive({
   selector: '[mgDatePickerLabel]',
   providers: [provideDatePickerLabelState()],

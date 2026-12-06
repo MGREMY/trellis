@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** List of preset colors to choose from */
 @Directive({
   selector: '[mgColorSwatchPicker]',
   providers: [provideColorSwatchPickerState()],

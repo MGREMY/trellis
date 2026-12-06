@@ -6,6 +6,7 @@ import {
 
 import { Directive } from '@angular/core';
 
+/** Element that opens a popover */
 @Directive({
   selector: '[mgPopoverTrigger]',
   providers: [providePopoverTriggerState()],

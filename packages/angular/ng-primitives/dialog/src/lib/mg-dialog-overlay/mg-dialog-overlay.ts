@@ -13,12 +13,14 @@ import {
 
 import { computed, Directive, input } from '@angular/core';
 
+/** Default values of the dialog overlay inputs, overridable through the application config */
 export type MgDialogOverlayConfig = {
   variant: DialogOverlayVariant;
   mode: DialogOverlayMode;
   position: DialogOverlayPosition;
 };
 
+/** Provides and injects the dialog overlay config. Provide it to change the default values for a scope; inject it to read the values in effect */
 export const [provideMgDialogOverlayConfig, injectMgDialogOverlayConfig] =
   createMgConfig<MgDialogOverlayConfig>('dialog-overlay', {
     variant: 'default',
@@ -26,6 +28,7 @@ export const [provideMgDialogOverlayConfig, injectMgDialogOverlayConfig] =
     position: 'end',
   });
 
+/** Dialog window and the backdrop behind it */
 @Directive({
   selector: '[mgDialogOverlay]',
   providers: [provideDialogOverlayState()],

@@ -13,17 +13,24 @@ import {
   Type,
 } from '@angular/core';
 
+/** Injection token of the theme service. */
 export const THEME_SERVICE = new InjectionToken<IThemeService>('THEME_SERVICE');
 
+/** Available themes. */
 export type Theme = 'light' | 'dark';
 
+/** Light or dark theme of the application. */
 export interface IThemeService {
+  /** The current theme */
   readonly theme: Signal<Theme>;
 
   /** Applies the current theme; called by an app initializer, before the first render */
   init(): void;
+  /** Returns the theme to use: the stored one, or the system preference */
   getTheme(): Theme;
+  /** Applies and stores `value` */
   setTheme(value: Theme): void;
+  /** Switches between light and dark */
   toggle(): void;
 }
 
@@ -39,6 +46,7 @@ export class ThemeService implements IThemeService {
   private readonly _theme = signal<Theme>(this.getTheme());
   readonly theme = this._theme.asReadonly();
 
+  /** @inheritdoc */
   init(): void {
     this._apply(this._theme());
   }
@@ -56,12 +64,14 @@ export class ThemeService implements IThemeService {
       : 'light';
   }
 
+  /** @inheritdoc */
   setTheme(value: Theme): void {
     this._storageService.setItem(this._storageKeys.theme, value);
     this._theme.set(value);
     this._apply(value);
   }
 
+  /** @inheritdoc */
   toggle(): void {
     this.setTheme(this._theme() === 'dark' ? 'light' : 'dark');
   }
@@ -72,7 +82,12 @@ export class ThemeService implements IThemeService {
   }
 }
 
-/** Requires `provideStorageConfig()` */
+/**
+ * Provides the theme service. Requires `provideStorageConfig()`.
+ *
+ * @param options.service - Custom implementation, `ThemeService` by default
+ * @returns The providers
+ */
 export function provideThemeConfig(options?: {
   service?: Type<IThemeService>;
 }): (Provider | EnvironmentProviders)[] {

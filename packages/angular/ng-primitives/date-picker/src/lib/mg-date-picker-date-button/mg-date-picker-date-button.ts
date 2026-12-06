@@ -10,6 +10,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Button of a day of the calendar, selecting that date */
 @Directive({
   selector: '[mgDatePickerDateButton]',
   providers: [provideDatePickerDateButtonState()],

@@ -278,5 +278,7 @@ export const paginationLast = cva(
   }
 );
 
+/** Props accepted by the `pagination` recipe */
 export type PaginationVariants = VariantProps<typeof pagination>;
+/** Allowed values of the `variant` prop of the `pagination` recipe */
 export type PaginationVariant = NonNullable<PaginationVariants['variant']>;

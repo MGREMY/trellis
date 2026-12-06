@@ -4,6 +4,7 @@ import { inputGroup } from '@mgremy/styles';
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Groups an input with addons */
 @Directive({
   selector: '[mgInputGroup]',
   providers: [],

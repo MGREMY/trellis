@@ -54,5 +54,7 @@ export const avatarFallback = cva(
   }
 );
 
+/** Props accepted by the `avatar` recipe */
 export type AvatarVariants = VariantProps<typeof avatar>;
+/** Allowed values of the `variant` prop of the `avatar` recipe */
 export type AvatarVariant = NonNullable<AvatarVariants['variant']>;

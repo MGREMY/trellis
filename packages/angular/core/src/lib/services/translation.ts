@@ -20,9 +20,12 @@ import {
 } from '@angular/core';
 import { map, Observable, tap } from 'rxjs';
 
+/** Injection token of the translation service. */
 export const TRANSLATION_SERVICE = new InjectionToken<ITranslationService>('TRANSLATION_SERVICE');
+/** Injection token of the available language codes. */
 export const TRANSLATION_LANGUAGES = new InjectionToken<readonly string[]>('TRANSLATION_LANGUAGES');
 
+/** A language available in the application. */
 export type TranslationLanguage = {
   /** BCP 47 code, also the name of the translation file (`<path><code>.json`) */
   code: string;
@@ -30,19 +33,33 @@ export type TranslationLanguage = {
   locale?: unknown;
 };
 
+/** Translations and current language of the application. */
 export interface ITranslationService {
+  /** Code of the current language */
   readonly currentLanguage: Signal<string>;
+  /** Codes of the available languages */
   readonly languages: readonly string[];
 
   /** Loads the current language; returned to an app initializer so that the first render is translated */
   init(): Observable<void>;
+  /** Switches to the language `code`; an unavailable code is ignored with a warning */
   setLanguage(code: string): void;
 
+  /**
+   * Returns the translation of `key` in the current language.
+   *
+   * @param key - A translation key, or several
+   * @param params - Values interpolated into the translation
+   * @returns The translation, or one per key when `key` is an array
+   */
   instant(key: string, params?: Record<string, string>): string;
+  /** @inheritdoc */
   instant(key: string[], params?: Record<string, string>): string[];
+  /** @inheritdoc */
   instant(key: string | string[], params?: Record<string, string>): string | string[];
 }
 
+/** Default `ITranslationService`, based on ngx-translate. */
 @Injectable()
 export class TranslationService implements ITranslationService {
   private readonly _storageService = inject(STORAGE_SERVICE);
@@ -62,10 +79,12 @@ export class TranslationService implements ITranslationService {
   /** Last language asked for: a request completing after a newer selection must not overwrite it */
   private _requestedLanguage?: string;
 
+  /** @inheritdoc */
   init(): Observable<void> {
     return this._use(this._currentLanguage());
   }
 
+  /** @inheritdoc */
   setLanguage(code: string): void {
     if (!this.languages.includes(code)) {
       console.warn(`Unknown language "${code}"`);
@@ -77,8 +96,11 @@ export class TranslationService implements ITranslationService {
     });
   }
 
+  /** @inheritdoc */
   instant(key: string, params?: Record<string, string>): string;
+  /** @inheritdoc */
   instant(key: string[], params?: Record<string, string>): string[];
+  /** @inheritdoc */
   instant(key: string | string[], params?: Record<string, string>): string | string[] {
     return this._translateService.instant(key, params);
   }

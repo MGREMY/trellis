@@ -5,6 +5,7 @@ import { injectColorFieldState, NgpColorField, provideColorFieldState } from 'ng
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Text field to type a color value */
 @Directive({
   selector: '[mgColorField]',
   providers: [provideColorFieldState()],

@@ -1,3 +1,4 @@
+/** Options of the application generator once their defaults are applied. */
 export interface NormalizedOptions {
   name: string;
   className: string;

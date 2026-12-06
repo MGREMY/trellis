@@ -4,6 +4,7 @@ import { tableBody } from '@mgremy/styles';
 
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 
+/** Body row of a table, following the table variant. */
 @Component({
   selector: 'mg-table-body, tr[mgTableBody]',
   imports: [],

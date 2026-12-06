@@ -5,6 +5,7 @@ import { NgpComboboxDropdown } from 'ng-primitives/combobox';
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Floating list holding the options of a combobox */
 @Directive({
   selector: '[mgComboboxDropdown]',
   host: {

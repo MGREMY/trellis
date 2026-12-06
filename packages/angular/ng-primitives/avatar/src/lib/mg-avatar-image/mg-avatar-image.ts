@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Image of an avatar */
 @Directive({
   selector: '[mgAvatarImage]',
   providers: [provideAvatarImageState()],

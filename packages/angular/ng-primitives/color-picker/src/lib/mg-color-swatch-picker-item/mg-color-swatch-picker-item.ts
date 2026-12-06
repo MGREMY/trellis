@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Selectable color of a swatch picker */
 @Directive({
   selector: '[mgColorSwatchPickerItem]',
   providers: [provideColorSwatchPickerItemState()],

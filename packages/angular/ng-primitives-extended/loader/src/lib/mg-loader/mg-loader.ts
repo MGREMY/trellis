@@ -2,6 +2,7 @@ import { loader } from '@mgremy/styles';
 
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 
+/** Spinner indicating a loading state, announced as a status to assistive technologies. */
 @Component({
   selector: 'mg-loader',
   imports: [],

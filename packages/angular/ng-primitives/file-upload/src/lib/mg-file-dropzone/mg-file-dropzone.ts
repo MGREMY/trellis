@@ -8,13 +8,16 @@ import {
 
 import { computed, Directive, input } from '@angular/core';
 
+/** Default values of the file dropzone inputs, overridable through the application config */
 export type MgFileDropzoneConfig = {
   variant: FileDropzoneVariant;
 };
 
+/** Provides and injects the file dropzone config. Provide it to change the default values for a scope; inject it to read the values in effect */
 export const [provideMgFileDropzoneConfig, injectMgFileDropzoneConfig] =
   createMgConfig<MgFileDropzoneConfig>('file-dropzone', { variant: 'default' });
 
+/** Area where files can be dropped or picked, to be used inside a file upload */
 @Directive({
   selector: '[mgFileDropzone]',
   providers: [provideFileDropzoneState()],

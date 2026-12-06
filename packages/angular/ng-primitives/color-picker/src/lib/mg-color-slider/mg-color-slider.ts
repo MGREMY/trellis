@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Slider to pick one channel of a color */
 @Directive({
   selector: '[mgColorSlider]',
   providers: [provideColorSliderState()],

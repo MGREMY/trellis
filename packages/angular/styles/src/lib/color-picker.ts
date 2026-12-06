@@ -286,5 +286,7 @@ export const colorSwatchPickerItem = cva(
   }
 );
 
+/** Props accepted by the `colorPicker` recipe */
 export type ColorPickerVariants = VariantProps<typeof colorPicker>;
+/** Allowed values of the `variant` prop of the `colorPicker` recipe */
 export type ColorPickerVariant = NonNullable<ColorPickerVariants['variant']>;

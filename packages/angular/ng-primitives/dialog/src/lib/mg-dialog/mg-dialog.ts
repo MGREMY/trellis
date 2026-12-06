@@ -5,6 +5,7 @@ import { injectDialogState, NgpDialog, provideDialogState } from 'ng-primitives/
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Root of the dialog: a modal window above the page */
 @Directive({
   selector: '[mgDialog]',
   providers: [provideDialogState()],

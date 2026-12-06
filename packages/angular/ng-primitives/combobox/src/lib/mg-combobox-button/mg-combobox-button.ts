@@ -5,6 +5,7 @@ import { NgpComboboxButton } from 'ng-primitives/combobox';
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Button that opens and closes the options of a combobox */
 @Directive({
   selector: '[mgComboboxButton]',
   providers: [],

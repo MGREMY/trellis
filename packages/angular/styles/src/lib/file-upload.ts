@@ -102,7 +102,11 @@ export const fileDropzone = cva(
   }
 );
 
+/** Props accepted by the `fileUpload` recipe */
 export type FileUploadVariants = VariantProps<typeof fileUpload>;
+/** Allowed values of the `variant` prop of the `fileUpload` recipe */
 export type FileUploadVariant = NonNullable<FileUploadVariants['variant']>;
+/** Props accepted by the `fileDropzone` recipe */
 export type FileDropzoneVariants = VariantProps<typeof fileDropzone>;
+/** Allowed values of the `variant` prop of the `fileDropzone` recipe */
 export type FileDropzoneVariant = NonNullable<FileDropzoneVariants['variant']>;

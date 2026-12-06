@@ -8,13 +8,16 @@ import {
 
 import { computed, Directive, input } from '@angular/core';
 
+/** Default values of the form field inputs, overridable through the application config */
 export type MgFormFieldConfig = {
   variant: FormFieldVariant;
 };
 
+/** Provides and injects the form field config. Provide it to change the default values for a scope; inject it to read the values in effect */
 export const [provideMgFormFieldConfig, injectMgFormFieldConfig] =
   createMgConfig<MgFormFieldConfig>('form-field', { variant: 'default' });
 
+/** Root of the form field: groups a control with its label, description and errors */
 @Directive({
   selector: '[mgFormField]',
   providers: [provideFormFieldState()],

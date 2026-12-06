@@ -4,14 +4,17 @@ import { injectMenuState, NgpMenu, provideMenuState } from 'ng-primitives/menu';
 
 import { computed, Directive, input } from '@angular/core';
 
+/** Default values of the menu inputs, overridable through the application config */
 export type MgMenuConfig = {
   variant: MenuVariant;
 };
 
+/** Provides and injects the menu config. Provide it to change the default values for a scope; inject it to read the values in effect */
 export const [provideMgMenuConfig, injectMgMenuConfig] = createMgConfig<MgMenuConfig>('menu', {
   variant: 'default',
 });
 
+/** Root of the menu: the floating list of actions */
 @Directive({
   selector: '[mgMenu]',
   providers: [provideMenuState()],

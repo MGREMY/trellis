@@ -5,6 +5,7 @@ import { injectErrorState, NgpError, provideErrorState } from 'ng-primitives/for
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Validation error message of a form control */
 @Directive({
   selector: '[mgError]',
   providers: [provideErrorState()],

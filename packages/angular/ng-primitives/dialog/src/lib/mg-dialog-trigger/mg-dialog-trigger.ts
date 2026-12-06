@@ -6,6 +6,7 @@ import {
 
 import { Directive } from '@angular/core';
 
+/** Element that opens a dialog */
 @Directive({
   selector: '[mgDialogTrigger]',
   providers: [provideDialogTriggerState()],

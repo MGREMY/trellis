@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Ordered list holding the items of a breadcrumb */
 @Directive({
   selector: '[mgBreadcrumbList]',
   providers: [provideBreadcrumbListState()],

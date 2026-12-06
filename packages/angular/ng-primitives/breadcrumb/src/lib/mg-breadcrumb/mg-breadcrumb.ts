@@ -8,13 +8,16 @@ import {
 
 import { computed, Directive, input } from '@angular/core';
 
+/** Default values of the breadcrumb inputs, overridable through the application config */
 export type MgBreadcrumbConfig = {
   variant: BreadcrumbVariant;
 };
 
+/** Provides and injects the breadcrumb config. Provide it to change the default values for a scope; inject it to read the values in effect */
 export const [provideMgBreadcrumbConfig, injectMgBreadcrumbConfig] =
   createMgConfig<MgBreadcrumbConfig>('breadcrumb', { variant: 'default' });
 
+/** Root of the breadcrumb: the navigation path to the current page */
 @Directive({
   selector: '[mgBreadcrumb]',
   providers: [provideBreadcrumbsState()],

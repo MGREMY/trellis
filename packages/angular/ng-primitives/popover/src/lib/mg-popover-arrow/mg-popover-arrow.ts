@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Arrow of a popover pointing at its trigger */
 @Directive({
   selector: '[mgPopoverArrow]',
   providers: [providePopoverArrowState()],

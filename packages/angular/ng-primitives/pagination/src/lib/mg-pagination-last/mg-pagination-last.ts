@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Button going to the last page of a pagination */
 @Directive({
   selector: '[mgPaginationLast]',
   providers: [providePaginationLastState()],

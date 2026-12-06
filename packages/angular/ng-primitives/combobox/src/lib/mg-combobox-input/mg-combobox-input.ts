@@ -5,6 +5,7 @@ import { NgpComboboxInput } from 'ng-primitives/combobox';
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Text input of a combobox, used to filter and display the selection */
 @Directive({
   selector: '[mgComboboxInput]',
   host: {

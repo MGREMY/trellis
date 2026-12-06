@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Track of a color slider, showing the range of the channel */
 @Directive({
   selector: '[mgColorSliderTrack]',
   providers: [provideColorSliderTrackState()],

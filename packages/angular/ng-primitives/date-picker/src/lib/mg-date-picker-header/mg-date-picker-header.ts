@@ -5,6 +5,7 @@ import { datePickerHeader } from '@mgremy/styles';
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Header of a date picker, holding the month label and the navigation buttons */
 @Directive({
   selector: '[mgDatePickerHeader]',
   providers: [],

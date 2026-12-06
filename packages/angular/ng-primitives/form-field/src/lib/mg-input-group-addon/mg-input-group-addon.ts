@@ -4,6 +4,7 @@ import { inputGroupAddon } from '@mgremy/styles';
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Prefix or suffix of an input group */
 @Directive({
   selector: '[mgInputGroupAddon]',
   providers: [],

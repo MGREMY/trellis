@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Draggable thumb of a color slider */
 @Directive({
   selector: '[mgColorSliderThumb]',
   providers: [provideColorSliderThumbState()],

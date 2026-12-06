@@ -12,15 +12,18 @@ import { computed, Directive, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ControlValueAccessor } from '@angular/forms';
 
+/** Default values of the color picker inputs, overridable through the application config */
 export type MgColorPickerConfig = {
   variant: ColorPickerVariant;
 };
 
+/** Provides and injects the color picker config. Provide it to change the default values for a scope; inject it to read the values in effect */
 export const [provideMgColorPickerConfig, injectMgColorPickerConfig] =
   createMgConfig<MgColorPickerConfig>('color-picker', {
     variant: 'default',
   });
 
+/** Root of the color picker, usable with Angular forms */
 @Directive({
   selector: '[mgColorPicker]',
   providers: [provideColorPickerState(), provideValueAccessor(MgColorPicker)],
@@ -62,15 +65,18 @@ export class MgColorPicker implements ControlValueAccessor {
       .subscribe((value) => this.onChangeFn?.(value));
   }
 
+  /** Sets the value of the control from the Angular form. */
   writeValue(value: Color | string): void {
     if (typeof value === 'string') this.state().setValue(Color.parse(value));
     else this.state().setValue(value);
   }
 
+  /** Registers the callback to call when the value changes. */
   registerOnChange(fn: ChangeFn<Color>): void {
     this.onChangeFn = fn;
   }
 
+  /** Registers the callback to call when the control is touched. */
   registerOnTouched(fn: TouchedFn): void {
     this.onTouchedFn = fn;
   }

@@ -4,14 +4,17 @@ import { table, type TableVariant } from '@mgremy/styles';
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, TemplateRef } from '@angular/core';
 
+/** Default values of the table, provided with {@link provideMgTableConfig}. */
 export type MgTableConfig = {
   variant: TableVariant;
 };
 
+/** Provides and injects the table configuration (`variant`). */
 export const [provideMgTableConfig, injectMgTableConfig] = createMgConfig<MgTableConfig>('table', {
   variant: 'default',
 });
 
+/** Table rendering a header, a body row per data item and a footer from templates. */
 @Component({
   selector: 'mg-table, table[mgTable]',
   imports: [NgTemplateOutlet],
@@ -44,10 +47,14 @@ export class MgTable {
    * @default 'default'
    */
   readonly variant = input<TableVariant>(this.config.variant);
+  /** Template of the header rows. */
   readonly tableHeader = input<TemplateRef<unknown>>();
+  /** Template of one body row, receiving the data item as implicit context. */
   readonly tableBody = input<TemplateRef<unknown>>();
+  /** Template of the footer rows. */
   readonly tableFooter = input<TemplateRef<unknown>>();
 
+  /** Items of the table: the body template is rendered once per item. */
   readonly data = input<unknown[]>();
 
   protected readonly classes = computed(() => table({ variant: this.variant() }));

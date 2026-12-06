@@ -10,6 +10,13 @@ import {
   type Tree,
 } from '@nx/devkit';
 
+/**
+ * Updates the Nx configuration and the dependencies of the workspace.
+ *
+ * @param tree The file tree of the workspace.
+ * @param options The normalized generator options.
+ * @returns A callback that installs the dependencies.
+ */
 export function updateConfig(tree: Tree, options: NormalizedOptions): GeneratorCallback {
   const nxJson = readNxJson(tree) ?? {};
   const plugins = (nxJson.plugins ?? []).filter(

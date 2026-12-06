@@ -10,6 +10,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Button that shows the next month of a date picker */
 @Directive({
   selector: '[mgDatePickerNextMonth]',
   providers: [provideDatePickerNextMonthState()],

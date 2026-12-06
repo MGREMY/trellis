@@ -5,6 +5,7 @@ import { injectColorWheelState, NgpColorWheel, provideColorWheelState } from 'ng
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Circular control to pick the hue of a color */
 @Directive({
   selector: '[mgColorWheel]',
   providers: [provideColorWheelState()],

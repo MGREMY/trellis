@@ -5,6 +5,7 @@ import { injectColorAreaState, NgpColorArea, provideColorAreaState } from 'ng-pr
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Two-dimensional area to pick two channels of a color at once */
 @Directive({
   selector: '[mgColorArea]',
   providers: [provideColorAreaState()],

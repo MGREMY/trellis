@@ -147,5 +147,7 @@ export const breadcrumbEllipsis = cva(
   }
 );
 
+/** Props accepted by the `breadcrumb` recipe */
 export type BreadcrumbVariants = VariantProps<typeof breadcrumb>;
+/** Allowed values of the `variant` prop of the `breadcrumb` recipe */
 export type BreadcrumbVariant = NonNullable<BreadcrumbVariants['variant']>;

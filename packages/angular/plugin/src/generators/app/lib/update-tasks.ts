@@ -5,6 +5,12 @@ import { getWorkspaceLayout, joinPathFragments, updateJson, type Tree } from '@n
 /** The application is served under /app/: the BFF gateway routes /app/** to the front */
 export const BASE_HREF = '/app/';
 
+/**
+ * Configures the build and serve targets of the application (base href, assets, styles, environments).
+ *
+ * @param tree The file tree of the workspace.
+ * @param options The normalized generator options.
+ */
 export function updateTasks(tree: Tree, options: NormalizedOptions) {
   const appDir = joinPathFragments(getWorkspaceLayout(tree).appsDir, options.name);
 

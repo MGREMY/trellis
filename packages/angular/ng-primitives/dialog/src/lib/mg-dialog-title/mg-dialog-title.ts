@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Title of a dialog */
 @Directive({
   selector: '[mgDialogTitle]',
   providers: [provideDialogTitleState()],

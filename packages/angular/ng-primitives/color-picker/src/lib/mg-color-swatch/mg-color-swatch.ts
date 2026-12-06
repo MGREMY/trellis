@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Preview of a color */
 @Directive({
   selector: '[mgColorSwatch]',
   providers: [provideColorSwatchState()],

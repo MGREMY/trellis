@@ -4,6 +4,7 @@ import { navbarContent } from '@mgremy/styles';
 
 import { computed, Directive, inject, signal } from '@angular/core';
 
+/** Collapsible content of a navbar, always open when the navbar is always open. */
 @Directive({
   selector: '[mgNavbarContent], div[mgNavbarContent]',
   providers: [],
@@ -28,6 +29,10 @@ export class MgNavbarContent {
 
   protected readonly classes = computed(() => navbarContent({ variant: this.variant() }));
 
+  /**
+   * Opens or closes the content.
+   * @param newVal `true` to open, `false` to close. Toggles the current state when omitted.
+   */
   toggle(newVal?: boolean | undefined): void {
     if (newVal === undefined) {
       const value = this._isOpen();

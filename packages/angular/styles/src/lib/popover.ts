@@ -47,5 +47,7 @@ export const popoverArrow = cva(
   }
 );
 
+/** Props accepted by the `popover` recipe */
 export type PopoverVariants = VariantProps<typeof popover>;
+/** Allowed values of the `variant` prop of the `popover` recipe */
 export type PopoverVariant = NonNullable<PopoverVariants['variant']>;

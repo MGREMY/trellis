@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Button going to the first page of a pagination */
 @Directive({
   selector: '[mgPaginationFirst]',
   providers: [providePaginationFirstState()],
