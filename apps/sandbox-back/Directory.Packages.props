@@ -1,0 +1,16 @@
+<Project>
+
+    <!--
+        Central package management of the sandbox. Packages under packages/dotnet use their own
+        Directory.Packages.props.
+    -->
+    <PropertyGroup>
+        <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    </PropertyGroup>
+
+    <!-- Aspire (the version of the Aspire.AppHost.Sdk of the AppHost csproj is the same) -->
+    <ItemGroup>
+        <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.0"/>
+    </ItemGroup>
+
+</Project>

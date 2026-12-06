@@ -9,5 +9,8 @@
         <Project Path="packages/dotnet/tests/MGremy.Specifications.Tests/MGremy.Specifications.Tests.csproj"/>
         <Project Path="packages/dotnet/tests/MGremy.Tests.Shared/MGremy.Tests.Shared.csproj"/>
     </Folder>
-    <Folder Name="/Sandbox/"/>
+    <Folder Name="/Sandbox/">
+        <Project Path="apps/sandbox-back/Sandbox.Api/Sandbox.Api.csproj"/>
+        <Project Path="apps/sandbox-back/Sandbox.AppHost/Sandbox.AppHost.csproj"/>
+    </Folder>
 </Solution>
