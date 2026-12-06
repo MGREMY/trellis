@@ -38,7 +38,7 @@
         "testTargetName": "test",
         "testMode": "run"
       },
-      "include": ["packages/angular/**/*", "apps/sandbox-front/**/*"]
+      "include": ["packages/angular/**/*", "apps/sandbox-front/**/*", "tools/trellis-plugin/**/*"]
     },
     {
       "plugin": "@nx/dotnet",
@@ -75,7 +75,15 @@
     }
   },
   "release": {
-    "projects": ["packages/angular/**"],
+    "projects": [
+      "core",
+      "styles",
+      "ng-primitives",
+      "ng-primitives-extended",
+      "plugin",
+      "MGremy.Specifications",
+      "MGremy.Pagination.Generator"
+    ],
     "projectsRelationship": "fixed",
     "version": {
       "preVersionCommand": "pnpm exec nx run-many --target=build",

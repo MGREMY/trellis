@@ -148,17 +148,20 @@ Each package has its Vitest tests next to the files they test (`*.spec.ts`). The
 run with `@analogjs/vitest-angular` on jsdom.
 
 ```bash
-pnpm exec nx run-many -t test --all --coverage
+pnpm exec nx run-many -t test --coverage --exclude='tag:dotnet'   # Angular, with coverage
+pnpm exec nx run-many -t test -p 'tag:dotnet'                     # .NET (Docker required)
 ```
 
-Coverage reports (text summary, HTML and Cobertura) are written in `coverage/<project path>/`.
-Conventions and recipes for writing tests are in [docs/archi/tests.md](docs/archi/tests.md).
+Coverage reports (text summary, HTML and Cobertura) are written in `coverage/<project path>/`. The
+.NET tests always collect their coverage (Cobertura, in `coverage/packages/dotnet/<test project>/`):
+never pass `--coverage` to them, `dotnet test` rejects it. Conventions and recipes for writing tests
+are in [docs/archi/tests.md](docs/archi/tests.md).
 
 ### Continuous integration
 
 `.github/workflows/pull_request.yml` runs on every pull request and every push to `main`: it checks
-the formatting and the dependency rules, then lints, builds and tests the affected projects with
-coverage, and uploads the `coverage` artifact.
+the formatting and the dependency rules, then lints and builds the affected projects, tests every
+project of each affected stack (Angular, .NET) with coverage, and uploads the `coverage` artifact.
 
 ### Codecov (optional)
 
@@ -169,8 +172,8 @@ status checks:
 2. In the repository, set the variable `CODECOV_ENABLED` to `true` (Settings > Secrets and
    variables > Actions > Variables).
 
-No token is needed: the upload authenticates with OIDC. Each project is uploaded with its own flag,
-and the projects a pull request does not test keep their last coverage.
+No token is needed: the upload authenticates with OIDC. Each stack is uploaded with its own flag
+(`angular`, `dotnet`), and a stack a pull request does not test keeps its last coverage.
 
 ## Release
 
@@ -182,10 +185,12 @@ pnpm run release
 git push --follow-tags
 ```
 
-`pnpm run release` builds every project, bumps the version of every package, writes `CHANGELOG.md`,
-commits and tags `v<version>`. Pushing the tag starts `.github/workflows/publish.yml`, which checks
-everything again and publishes the packages to npm with provenance. A prerelease (`v1.2.3-beta.1`)
-is published under the `next` dist-tag.
+The npm and NuGet packages share one version. `pnpm run release` builds every project, bumps the
+version of every package (`package.json` files and the `<Version>` of
+`packages/dotnet/Directory.Build.props`), writes `CHANGELOG.md`, commits and tags `v<version>`.
+Pushing the tag starts `.github/workflows/publish.yml`, which checks everything again, publishes the
+packages to npm with provenance and the NuGet packages to nuget.org (secret `NUGET_API_KEY`). A
+prerelease (`v1.2.3-beta.1`) is published under the `next` dist-tag.
 
 To try the packages before a release, a local npm registry (Verdaccio) is available on port `4873`:
 

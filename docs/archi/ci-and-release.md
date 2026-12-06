@@ -58,9 +58,18 @@ The workflows of the plugin template (generated Angular workspaces) keep one fla
 
 ## Release
 
-The packages are released together with [Nx release](https://nx.dev/features/manage-releases)
-(`nx.json`): `projectsRelationship: fixed`, version computed from the Conventional Commits since the
-last tag, one workspace `CHANGELOG.md`.
+The npm and NuGet packages are released together with
+[Nx release](https://nx.dev/features/manage-releases) (`nx.json`), with **one version**: a single
+release group, `projectsRelationship: fixed`, version computed from the Conventional Commits since
+the last tag (`v<version>`), one workspace `CHANGELOG.md`.
+
+| Released projects (`release.projects`)                                | Version written to                                                              |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `core`, `styles`, `ng-primitives`, `ng-primitives-extended`, `plugin` | their `package.json`, in the sources and in `dist` (default JS version actions) |
+| `MGremy.Specifications`, `MGremy.Pagination.Generator`                | the `<Version>` of `packages/dotnet/Directory.Build.props`                      |
+
+Never released: the sandboxes, the test projects, `MGremy.Tests.Shared` and `MGremy.Pagination` (not
+packable: its assembly ships inside the `MGremy.Pagination.Generator` package).
 
 ```bash
 pnpm run release
@@ -68,9 +77,56 @@ git push --follow-tags
 ```
 
 `pnpm run release` (`nx release --skip-publish`) builds every project, bumps the versions (the
-`package.json` of the packages in the sources and in `dist`, and their `@mgremy/*` peer ranges),
-writes the changelog, commits and tags `v<version>`. Pushing the tag starts `publish.yml`. A
-prerelease (`v1.2.3-beta.1`) is published under the `next` dist-tag, never `latest`.
+`package.json` of the packages in the sources and in `dist`, their `@mgremy/*` peer ranges, and the
+`<Version>` of `packages/dotnet/Directory.Build.props`), writes the changelog, commits and tags
+`v<version>`. Pushing the tag starts `publish.yml`. Check a release first with
+`pnpm exec nx release --dry-run --skip-publish`: every project must show the same new version.
+
+### .NET version actions
+
+Nx release has no .NET implementation: `tools/trellis-plugin/src/release/dotnet-version-actions.ts`
+(`DotnetVersionActions`, tested by its spec) reads and writes the `<Version>` of the nearest
+`Directory.Build.props` above the project. It is wired per project, in the `project.json` next to
+each packable `.csproj` (`release.version.versionActions`, with `currentVersionResolver: git-tag`
+and the `disk` fallback of the npm packages): project-level version actions keep the npm and NuGet
+packages in the same fixed group, hence the same version. These `project.json` files only hold the
+release configuration; `@nx/dotnet` still infers the targets. A new NuGet package needs the same
+`project.json` and its name in `release.projects`.
+
+Nx loads the TypeScript file directly. Node first tries to strip its types natively and logs "Failed
+to load the ES module" before Nx falls back to swc: the warning is harmless.
+
+### Publication
+
+`publish.yml` publishes:
+
+- **npm**: `nx run-many -t nx-release-publish --all` with provenance (`NPM_TOKEN` secret). A
+  prerelease (`v1.2.3-beta.1`) is published under the `next` dist-tag, never `latest`.
+- **NuGet**: `nx run-many -t pack -p MGremy.Specifications,MGremy.Pagination.Generator` writes the
+  `.nupkg` files to `dist/packages/dotnet`, then
+  `dotnet nuget push "dist/packages/dotnet/*.nupkg" --skip-duplicate` sends them to nuget.org with
+  the `NUGET_API_KEY` secret (an API key of the nuget.org account, scoped to push `MGremy.*`; set it
+  in the repository secrets). A prerelease version is a NuGet prerelease.
+
+Never publish from a local machine.
+
+## Compatibility
+
+Keep these tables up to date at each release that changes a supported version. They describe what
+the packages are built and tested with, read from the repository:
+
+| MGremy | Angular                 | Nx                      | Node                                         | ng-primitives |
+| ------ | ----------------------- | ----------------------- | -------------------------------------------- | ------------- |
+| 0.25.x | 22 (`peerDependencies`) | 24.1 (`@mgremy/plugin`) | 22.22+, 24.15+, 26+ (`engines`, `.nvmrc` 22) | ^0.131.2      |
+
+| MGremy | .NET (target framework, SDK)                      | EF Core                                                   | Aspire                                      |
+| ------ | ------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------- |
+| 0.25.x | net11.0 (generator: netstandard2.0), SDK 11.0.100 | 11 (the generated code calls EF Core; tested with 11.0.0) | 17 (sandbox only, no package depends on it) |
+
+Sources: `packages/angular/*/package.json`, root `package.json` (`engines`), `.nvmrc`,
+`global.json`, `packages/dotnet/Directory.Build.props`, `packages/dotnet/Directory.Packages.props`,
+`apps/sandbox-back/Directory.Packages.props`. The documentation site has no installation or .NET
+page yet: when one is added, move these tables there.
 
 ## Trying the packages locally
 

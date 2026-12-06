@@ -13,19 +13,19 @@ preference.
 Nx monorepo publishing the `@mgremy/*` Angular libraries to npm and the `MGremy.*` .NET packages to
 NuGet, with their documentation site:
 
-| Concern       | Technology                                                                        |
-| ------------- | --------------------------------------------------------------------------------- |
-| Monorepo      | Nx 24, pnpm 11 (`packageManager`), Node 22 (`.nvmrc`)                             |
-| Framework     | Angular 22: standalone, signals, zoneless, `OnPush`                               |
-| Headless UI   | [ng-primitives](https://angularprimitives.com)                                    |
-| Styles        | Tailwind 4 (prefix `mg`, precompiled), [cva](https://cva.style) recipes           |
-| Packaging     | ng-packagr (`@nx/angular:package`), secondary entry points                        |
-| Tests         | Vitest with `@analogjs/vitest-angular` (jsdom), coverage v8 (Cobertura)           |
-| Documentation | AnalogJS (static, markdown content), Shiki                                        |
-| Quality       | ESLint (Nx flat config, angular-eslint), Prettier, dependency-cruiser, commitlint |
-| Release       | Nx release (fixed versions, conventional commits), npm with provenance            |
-| .NET          | .NET 11 (`global.json`), `@nx/dotnet`, central package management, NuGet          |
-| .NET tests    | xUnit v3 on Microsoft.Testing.Platform, Shouldly, NSubstitute, Testcontainers     |
+| Concern       | Technology                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------ |
+| Monorepo      | Nx 24, pnpm 11 (`packageManager`), Node 22 (`.nvmrc`)                                            |
+| Framework     | Angular 22: standalone, signals, zoneless, `OnPush`                                              |
+| Headless UI   | [ng-primitives](https://angularprimitives.com)                                                   |
+| Styles        | Tailwind 4 (prefix `mg`, precompiled), [cva](https://cva.style) recipes                          |
+| Packaging     | ng-packagr (`@nx/angular:package`), secondary entry points                                       |
+| Tests         | Vitest with `@analogjs/vitest-angular` (jsdom), coverage v8 (Cobertura)                          |
+| Documentation | AnalogJS (static, markdown content), Shiki                                                       |
+| Quality       | ESLint (Nx flat config, angular-eslint), Prettier, dependency-cruiser, commitlint                |
+| Release       | Nx release (one version for npm and NuGet, conventional commits), npm with provenance, nuget.org |
+| .NET          | .NET 11 (`global.json`), `@nx/dotnet`, central package management, NuGet                         |
+| .NET tests    | xUnit v3 on Microsoft.Testing.Platform, Shouldly, NSubstitute, Testcontainers                    |
 
 ## Commands
 
@@ -46,10 +46,21 @@ Lint, typecheck, test, build (one project with `nx run <project>:<target>`, the 
 
 ```bash
 pnpm exec nx run-many -t lint typecheck test build --all
-pnpm exec nx run-many -t test --all --coverage
+pnpm exec nx run-many -t test --coverage --exclude='tag:dotnet'
 pnpm run format:check
 pnpm run lint:deps
 pnpm exec nx run-many -t build test pack -p 'MGremy.*'
+```
+
+The .NET tests always collect their coverage into `coverage/packages/dotnet/` (see
+[tests](docs/archi/tests.md#coverage)).
+
+Release (one version for the npm and NuGet packages, see
+[release](docs/archi/ci-and-release.md#release)); check it with a dry run first:
+
+```bash
+pnpm exec nx release --dry-run --skip-publish
+pnpm run release
 ```
 
 Documentation site (http://localhost:4200):
@@ -78,7 +89,7 @@ pnpm exec nx run @mgremy/trellis:local-registry
 ### Projects
 
 ```
-packages/                        Published to npm, released together
+packages/                        Released together with one version (npm and NuGet)
 └── angular/
     ├── core/                    @mgremy/core: services, guards, pipes, resolvers, validators, utils
     ├── styles/                  @mgremy/styles: cva recipes + precompiled CSS (styles.css)
@@ -96,7 +107,7 @@ apps/
 └── sandbox-back/                .NET sandbox: Sandbox.Api and its Aspire AppHost (local development)
 tools/
 ├── eslint/                      Shared ESLint config of the Angular projects
-└── trellis-plugin/            Local Nx plugin: sync generator of the documentation metadata
+└── trellis-plugin/            Local Nx plugin: documentation metadata sync generator, .NET release version actions
 docker/documentation/            Image of the documentation site (nginx)
 ```
 
@@ -201,6 +212,11 @@ The essentials, always applicable. Details and recipes are in [tests.md](docs/ar
   ([libraries](docs/archi/libraries.md#adding-an-entry-point)).
 - .NET targets fail with `NETSDK1004` when `dotnet restore MGremy.slnx` was not run
   ([.NET](docs/archi/dotnet.md#pitfalls)).
+- `--coverage` passed to a .NET test target is forwarded to `dotnet test`, which fails on the
+  unknown option: the .NET tests always collect their coverage
+  ([tests](docs/archi/tests.md#coverage)).
+- A NuGet package missing from `release.projects` or without its `project.json` (version actions) is
+  not versioned by `nx release` ([release](docs/archi/ci-and-release.md#net-version-actions)).
 
 <!-- nx configuration start-->
 <!-- Leave the start & end comments to automatically receive updates. -->
