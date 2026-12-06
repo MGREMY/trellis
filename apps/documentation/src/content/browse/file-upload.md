@@ -1,6 +1,6 @@
 ---
 name: 'File Upload'
-sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/ng-primitives/file-upload'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/ng-primitives/file-upload'
 primitiveUrl: 'https://angularprimitives.com/primitives/file-upload'
 package: 'ng-primitives'
 ---

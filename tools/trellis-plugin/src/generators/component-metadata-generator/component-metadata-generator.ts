@@ -492,7 +492,7 @@ export async function componentMetadataGeneratorGenerator(
         directives,
       };
 
-      // Output: tmp/packages/ng-primitives/metadata/accordion.json
+      // Output: tmp/packages/angular/ng-primitives/metadata/accordion.json
       tree.write(
         joinPathFragments('tmp', project.data.root, 'metadata', `${componentName}.json`),
         `${JSON.stringify(componentGroup, null, 2)}\n`

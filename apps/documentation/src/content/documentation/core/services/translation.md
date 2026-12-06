@@ -1,7 +1,7 @@
 ---
 name: Translation
 order: 5
-sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/core/src/lib/services/translation.ts'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/core/src/lib/services/translation.ts'
 ---
 
 # Translation

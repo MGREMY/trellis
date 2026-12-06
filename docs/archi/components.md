@@ -110,8 +110,8 @@ The documentation reads the JSDoc of the directives
 
 ## Adding a component
 
-1. The recipe, one export per part, in `packages/styles/src/lib/<component>.ts`, exported from its
-   `index.ts` ([styles.md](styles.md)).
+1. The recipe, one export per part, in `packages/angular/styles/src/lib/<component>.ts`, exported
+   from its `index.ts` ([styles.md](styles.md)).
 2. The entry point and one folder per directive
    ([libraries.md](libraries.md#adding-an-entry-point)).
 3. The specs of the root and of the parts ([tests.md](tests.md)).

@@ -1,6 +1,6 @@
 ---
 name: Overview
-sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/core'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/core'
 ---
 
 # Core

@@ -43,9 +43,9 @@ const config = {
     },
     {
       // Recipes: sort the classes in the strings given to cva, against the library theme (prefixed "mg")
-      files: 'packages/styles/src/lib/**/*.ts',
+      files: 'packages/angular/styles/src/lib/**/*.ts',
       options: {
-        tailwindStylesheet: './packages/styles/src/styles.css',
+        tailwindStylesheet: './packages/angular/styles/src/styles.css',
         tailwindFunctions: ['cva'],
       },
     },

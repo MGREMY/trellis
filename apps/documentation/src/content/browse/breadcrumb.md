@@ -1,6 +1,6 @@
 ---
 name: 'Breadcrumb'
-sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/ng-primitives/breadcrumb'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/ng-primitives/breadcrumb'
 primitiveUrl: 'https://angularprimitives.com/primitives/breadcrumbs'
 package: 'ng-primitives'
 ---

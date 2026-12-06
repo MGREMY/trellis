@@ -1,6 +1,6 @@
 ---
 name: Utils
-sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/core/utils'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/core/utils'
 ---
 
 # Utils

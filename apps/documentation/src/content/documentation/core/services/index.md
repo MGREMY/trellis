@@ -1,6 +1,6 @@
 ---
 name: Overview
-sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/core/src/lib/services'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/core/src/lib/services'
 ---
 
 # Services

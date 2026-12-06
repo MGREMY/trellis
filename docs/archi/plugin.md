@@ -5,10 +5,10 @@
 
 ## Generators
 
-| Generator | Command                                           | Source                                  |
-| --------- | ------------------------------------------------- | --------------------------------------- |
-| `preset`  | `npx create-nx-workspace --preset=@mgremy/plugin` | `packages/plugin/src/generators/preset` |
-| `app`     | `nx g @mgremy/plugin:app`                         | `packages/plugin/src/generators/app`    |
+| Generator | Command                                           | Source                                          |
+| --------- | ------------------------------------------------- | ----------------------------------------------- |
+| `preset`  | `npx create-nx-workspace --preset=@mgremy/plugin` | `packages/angular/plugin/src/generators/preset` |
+| `app`     | `nx g @mgremy/plugin:app`                         | `packages/angular/plugin/src/generators/app`    |
 
 Each generator is a main file (`preset.ts`, `app.ts`) calling one function per concern in `lib/`
 (`add-ci.ts`, `add-docker.ts`, `update-config.ts`...), with its templates in

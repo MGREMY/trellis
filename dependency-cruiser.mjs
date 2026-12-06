@@ -21,8 +21,8 @@ export default {
         'A secondary entry point (e.g. ng-primitives/button) only uses another one through its public API ' +
         '(@mgremy/<package>/<entry-point>), never through its src/lib internals',
       severity: 'error',
-      from: { path: '^packages/([^/]+)/([^/]+)/' },
-      to: { path: '^packages/$1/[^/]+/src/lib/', pathNot: '^packages/$1/$2/' },
+      from: { path: '^packages/angular/([^/]+)/([^/]+)/' },
+      to: { path: '^packages/angular/$1/[^/]+/src/lib/', pathNot: '^packages/angular/$1/$2/' },
     },
     {
       name: 'no-app-deep-import-into-packages',
@@ -30,7 +30,7 @@ export default {
         'Applications use the packages through their public API (@mgremy/...), never their internals',
       severity: 'error',
       from: { path: '^apps/' },
-      to: { path: ['^packages/[^/]+/src/lib/', '^packages/[^/]+/[^/]+/src/lib/'] },
+      to: { path: ['^packages/angular/[^/]+/src/lib/', '^packages/angular/[^/]+/[^/]+/src/lib/'] },
     },
   ],
   options: {

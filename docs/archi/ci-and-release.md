@@ -22,8 +22,8 @@ commit with a successful run.
   (`id-token: write` on the `codecov` job and on `publish.yml`, `actions: read` for `nx-set-shas`).
 - pnpm reads its version from `packageManager`, Node from `.nvmrc`. Installs are
   `--frozen-lockfile`.
-- The workflows of `packages/plugin/src/generators/preset/lib/_files/add-ci` are the template given
-  to the generated workspaces: keep them in line with the ones of this repository.
+- The workflows of `packages/angular/plugin/src/generators/preset/lib/_files/add-ci` are the
+  template given to the generated workspaces: keep them in line with the ones of this repository.
 
 ## Codecov
 

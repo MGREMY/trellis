@@ -1,6 +1,6 @@
 ---
 name: 'Toast'
-sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/ng-primitives/toast'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/ng-primitives/toast'
 primitiveUrl: 'https://angularprimitives.com/primitives/toast'
 package: 'ng-primitives'
 ---

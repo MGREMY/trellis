@@ -1,6 +1,6 @@
 ---
 name: 'Avatar'
-sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/ng-primitives/avatar'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/ng-primitives/avatar'
 primitiveUrl: 'https://angularprimitives.com/primitives/avatar'
 package: 'ng-primitives'
 ---

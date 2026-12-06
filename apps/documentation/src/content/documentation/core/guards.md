@@ -1,6 +1,6 @@
 ---
 name: Guards
-sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/core/guards'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/core/guards'
 ---
 
 # Guards

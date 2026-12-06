@@ -10,7 +10,7 @@
 - Angular libraries use `@analogjs/vite-plugin-angular` and `@analogjs/vitest-angular`
   (`src/test-setup.ts` calls `setupTestBed()`), with jsdom. There is no host application: never use
   `@angular/build:unit-test`.
-- The plugin (`packages/plugin`) and `@mgremy/styles` run plain TypeScript tests.
+- The plugin (`packages/angular/plugin`) and `@mgremy/styles` run plain TypeScript tests.
 - Globals are enabled: no import of `describe`, `it`, `expect`.
 
 ```bash

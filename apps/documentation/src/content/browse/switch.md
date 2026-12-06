@@ -1,6 +1,6 @@
 ---
 name: 'Switch'
-sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/ng-primitives/switch'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/ng-primitives/switch'
 primitiveUrl: 'https://angularprimitives.com/primitives/switch'
 package: 'ng-primitives'
 ---
