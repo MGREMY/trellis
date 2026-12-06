@@ -9,7 +9,7 @@ out-tsc
 node_modules
 
 # IDEs and editors
-/.idea
+.idea/
 .project
 .classpath
 .c9/
@@ -59,4 +59,10 @@ dependency-graph.svg
 **/obj/
 /artifacts/
 **/TestResults/
+.vs/
+*.user
+*.DotSettings.user
+*.binlog
+coverage.cobertura*.xml
 *.nupkg
+*.snupkg
