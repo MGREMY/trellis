@@ -1,5 +1,5 @@
 {
-  "name": "@mgremy/nx_source",
+  "name": "@mgremy/trellis",
   "$schema": "node_modules/nx/schemas/project-schema.json",
   "includedScripts": [],
   "targets": {

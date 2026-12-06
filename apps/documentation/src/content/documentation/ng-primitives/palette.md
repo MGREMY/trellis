@@ -1,7 +1,7 @@
 ---
 name: Palette
 order: 2
-sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/styles/src/lib'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/styles/src/lib'
 ---
 
 # Palette

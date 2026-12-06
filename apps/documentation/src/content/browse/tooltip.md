@@ -1,6 +1,6 @@
 ---
 name: 'Tooltip'
-sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/ng-primitives/tooltip'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/ng-primitives/tooltip'
 primitiveUrl: 'https://angularprimitives.com/primitives/tooltip'
 package: 'ng-primitives'
 ---

@@ -1,7 +1,7 @@
 ---
 name: Environment
 order: 1
-sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/core/src/lib/services/environment.ts'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/core/src/lib/services/environment.ts'
 ---
 
 # Environment

@@ -1,5 +1,5 @@
 {
-  "name": "@mgremy/nx-source-plugin",
+  "name": "@mgremy/trellis-plugin",
   "version": "0.0.1",
   "private": true,
   "type": "commonjs",

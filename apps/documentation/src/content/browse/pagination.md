@@ -1,6 +1,6 @@
 ---
 name: 'Pagination'
-sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/ng-primitives/pagination'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/ng-primitives/pagination'
 primitiveUrl: 'https://angularprimitives.com/primitives/pagination'
 package: 'ng-primitives'
 ---

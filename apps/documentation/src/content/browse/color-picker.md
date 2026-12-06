@@ -1,6 +1,6 @@
 ---
 name: 'Color Picker'
-sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/ng-primitives/color-picker'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/ng-primitives/color-picker'
 primitiveUrl: 'https://angularprimitives.com/primitives/color-picker'
 package: 'ng-primitives'
 ---

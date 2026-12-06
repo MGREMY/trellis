@@ -190,7 +190,7 @@ is published under the `next` dist-tag.
 To try the packages before a release, a local npm registry (Verdaccio) is available on port `4873`:
 
 ```bash
-pnpm exec nx run @mgremy/nx_source:local-registry
+pnpm exec nx run @mgremy/trellis:local-registry
 ```
 
 See [docs/archi/ci-and-release.md](docs/archi/ci-and-release.md#trying-the-packages-locally).
@@ -211,7 +211,7 @@ apps/
     └── src/examples/        Additional examples
 tools/
 ├── eslint/                  Shared ESLint config of the Angular projects
-└── nx-source-plugin/        Sync generator of the component metadata
+└── trellis-plugin/        Sync generator of the component metadata
 docker/documentation/        Image of the documentation site
 docs/archi/                  Architecture guides
 ```

@@ -1,6 +1,6 @@
 ---
 name: Overview
-sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/core'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/core'
 ---
 
 # Core

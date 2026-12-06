@@ -1,6 +1,6 @@
 ---
 name: 'Password'
-sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/ng-primitives/password'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/ng-primitives/password'
 primitiveUrl: 'https://angularprimitives.com/primitives/password'
 package: 'ng-primitives'
 ---

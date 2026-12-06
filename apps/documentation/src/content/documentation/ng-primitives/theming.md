@@ -1,7 +1,7 @@
 ---
 name: Theming
 order: 1
-sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/styles'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/styles'
 ---
 
 # Theming

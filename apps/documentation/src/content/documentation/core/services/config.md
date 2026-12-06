@@ -1,7 +1,7 @@
 ---
 name: Config
 order: 2
-sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/core/src/lib/services/app-config.ts'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/core/src/lib/services/app-config.ts'
 ---
 
 # Config

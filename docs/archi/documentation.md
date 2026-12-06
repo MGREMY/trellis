@@ -36,7 +36,7 @@ Front matter of a page:
 name: Button # Label in the sidebar and on the grid
 order: 1 # Position in its section (documentation), the index first
 package: 'ng-primitives' # Section in the browse sidebar (component pages)
-sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/ng-primitives/button'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/ng-primitives/button'
 primitiveUrl: 'https://angularprimitives.com/primitives/button'
 ---
 ```
@@ -104,7 +104,7 @@ export default class Button {
 
 ## Metadata generator
 
-`tools/nx-source-plugin` holds the `component-metadata-generator`, a sync generator of the
+`tools/trellis-plugin` holds the `component-metadata-generator`, a sync generator of the
 documentation build. It parses every directive of `ng-primitives` and `ng-primitives-extended` with
 ts-morph and writes `tmp/packages/<package>/metadata/<component>.json`: selector, `exportAs`, slot,
 inputs and outputs, own and forwarded.

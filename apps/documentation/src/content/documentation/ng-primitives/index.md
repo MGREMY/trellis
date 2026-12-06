@@ -1,6 +1,6 @@
 ---
 name: Overview
-sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/ng-primitives'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/ng-primitives'
 ---
 
 # ng-primitives

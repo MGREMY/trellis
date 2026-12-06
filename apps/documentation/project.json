@@ -10,7 +10,7 @@
       "executor": "@analogjs/platform:vite",
       "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
-      "syncGenerators": ["@mgremy/nx-source-plugin:component-metadata-generator"],
+      "syncGenerators": ["@mgremy/trellis-plugin:component-metadata-generator"],
       "options": {
         "configFile": "apps/documentation/vite.config.ts",
         "main": "apps/documentation/src/main.ts",

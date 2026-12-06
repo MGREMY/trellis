@@ -1,7 +1,7 @@
 ---
 name: Theme
 order: 6
-sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/core/src/lib/services/theme.ts'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/core/src/lib/services/theme.ts'
 ---
 
 # Theme

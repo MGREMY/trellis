@@ -6,7 +6,7 @@
     "access": "public"
   },
   "repository": {
-    "url": "https://github.com/MGREMY/nx_source"
+    "url": "https://github.com/MGREMY/trellis"
   },
   "main": "./src/index.js",
   "types": "./src/index.d.ts",

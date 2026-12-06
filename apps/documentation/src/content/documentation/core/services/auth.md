@@ -1,7 +1,7 @@
 ---
 name: Auth
 order: 3
-sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/core/src/lib/services/auth.ts'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/core/src/lib/services/auth.ts'
 ---
 
 # Auth

@@ -1,6 +1,6 @@
 ---
 name: 'Table'
-sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/ng-primitives-extended/table'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/ng-primitives-extended/table'
 package: 'ng-primitives-extended'
 ---
 
