@@ -65,7 +65,9 @@ jobs:
       # Same version as the npm packages (<Version> of packages/dotnet/Directory.Build.props, bumped by nx release).
       # The .nupkg files land in dist/packages/dotnet; --skip-duplicate makes a re-run of the workflow harmless.
       - name: Pack the NuGet packages
-        run: pnpm exec nx run-many -t pack -p MGremy.Specifications,MGremy.Pagination.Generator
+        run:
+          pnpm exec nx run-many -t pack -p
+          MGremy.Specifications,MGremy.Pagination.Generator,MGremy.Platform.Abstractions
 
       - name: Publish to NuGet
         run: >-

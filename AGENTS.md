@@ -100,6 +100,7 @@ packages/                        Released together with one version (npm and NuG
     ├── MGremy.Specifications/   Composable specifications (expression trees)
     ├── MGremy.Pagination/       Runtime types of the pagination generator (shipped in its package)
     ├── MGremy.Pagination.Generator/  Roslyn pagination source generator
+    ├── MGremy.Platform.Abstractions/ Platform contracts (modules, services, actors, messaging, cache)
     └── tests/                   xUnit v3 test projects and MGremy.Tests.Shared
 apps/
 ├── documentation/               Documentation site (doc.mgremy.xyz)

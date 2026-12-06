@@ -6,7 +6,7 @@
 The `MGremy.*` NuGet packages live in `packages/dotnet`. Nx drives them through the official
 [`@nx/dotnet`](https://nx.dev/docs/technologies/dotnet/introduction) plugin: it reads the `.csproj`
 files with MSBuild and infers the projects, their dependencies and their targets. The only
-`project.json` files are the ones of the two packages, holding their release configuration
+`project.json` files are the ones of the published packages, holding their release configuration
 ([release](ci-and-release.md#net-version-actions)).
 
 ## Layout
@@ -20,10 +20,12 @@ packages/dotnet/
 ├── MGremy.Specifications/               NuGet MGremy.Specifications: composable specifications (expression trees)
 ├── MGremy.Pagination/                   Runtime types of the generator (namespace MGremy.Pagination), not packed alone
 ├── MGremy.Pagination.Generator/         NuGet MGremy.Pagination.Generator: Roslyn source generator (netstandard2.0)
+├── MGremy.Platform.Abstractions/        NuGet MGremy.Platform.Abstractions: contracts of the platform (modules, services, actors, messaging, cache...)
 └── tests/
     ├── Directory.Build.props            Test settings: not packable, no XML docs, xUnit v3 stack for *.Tests
     ├── testconfig.json                  coverlet.MTP settings (Cobertura)
     ├── MGremy.Tests.Shared/             Test infrastructure: categories, conventions, PostgreSQL container, database
+    ├── MGremy.Platform.Abstractions.Tests/
     ├── MGremy.Specifications.Tests/
     └── MGremy.Pagination.Generator.Tests/
 ```
@@ -71,19 +73,21 @@ pnpm exec nx run-many -t build test pack -p 'MGremy.*'
 pnpm exec nx test MGremy.Pagination.Generator.Tests
 ```
 
-| Nx project                          | Targets                                            |
-| ----------------------------------- | -------------------------------------------------- |
-| `MGremy.Specifications`             | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Pagination`                 | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Pagination.Generator`       | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Tests.Shared`               | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Specifications.Tests`       | `build`, `build:release`, `test`, `clean`, `watch` |
-| `MGremy.Pagination.Generator.Tests` | `build`, `build:release`, `test`, `clean`, `watch` |
+| Nx project                           | Targets                                            |
+| ------------------------------------ | -------------------------------------------------- |
+| `MGremy.Specifications`              | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Pagination`                  | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Pagination.Generator`        | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.Abstractions`       | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Tests.Shared`                | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.Abstractions.Tests` | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Specifications.Tests`        | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Pagination.Generator.Tests`  | `build`, `build:release`, `test`, `clean`, `watch` |
 
 `pack` builds in Release and writes the `.nupkg` files to `dist/packages/dotnet`
-(`PackageOutputPath`). Only the two packages produce one: the other projects are `IsPackable=false`,
-so their `pack` does nothing. The two packages are released with the npm packages, with the same
-version ([release](ci-and-release.md#release)).
+(`PackageOutputPath`). Only the published packages produce one: the other projects are
+`IsPackable=false`, so their `pack` does nothing. They are released with the npm packages, with the
+same version ([release](ci-and-release.md#release)).
 
 The tests can also run without Nx, like in any .NET repository:
 
@@ -170,6 +174,26 @@ The package holds `analyzers/dotnet/cs/MGremy.Pagination.Generator.dll` (no Rosl
 Diagnostics: `PAG001` (two properties with the same normalized name), `PAG002` (extensions class
 suffixed), tracked in `AnalyzerReleases.*.md`. To read the generated code, build the consumer with
 `-p:EmitCompilerGeneratedFiles=true` and look under its `obj/<configuration>/<tfm>/generated/`.
+
+## Platform packages
+
+`MGremy.Platform.Abstractions` holds the contracts shared by the modules of a modular monolith and
+by the hosts that compose them, and no logic: no ASP.NET Core, no EF Core, no messaging or caching
+library, only `Microsoft.Extensions.DependencyInjection.Abstractions`. One folder per concern, the
+folder being the namespace:
+
+| Namespace                                | Content                                                                    |
+| ---------------------------------------- | -------------------------------------------------------------------------- |
+| `MGremy.Platform.Abstractions.Modules`   | `IModuleDefinition`, `ModuleStatus`, `IModuleState`, `IOptionalService<T>` |
+| `MGremy.Platform.Abstractions.Services`  | `IServiceAsync`, `ServiceResponse`, `ServiceErrorResponse` and its errors  |
+| `MGremy.Platform.Abstractions.Errors`    | `PlatformErrors`: stable snake_case codes shared by every module           |
+| `MGremy.Platform.Abstractions.Actors`    | `Actor` (user, system, anonymous), `ICurrentActor`                         |
+| `MGremy.Platform.Abstractions.Messaging` | `IMessageBus`, `IMessageHandler<T>`, `IConsumersBuilder`                   |
+| `MGremy.Platform.Abstractions.Realtime`  | `IRealtimeSignal`                                                          |
+| `MGremy.Platform.Abstractions.Caching`   | `ICacheService`, `CacheResult<T>`                                          |
+| `MGremy.Platform.Abstractions.Storage`   | `IFileStorageService`                                                      |
+
+Implementations live in other packages, chosen by each host.
 
 ## Adding a package
 

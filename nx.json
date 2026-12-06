@@ -82,7 +82,8 @@
       "ng-primitives-extended",
       "plugin",
       "MGremy.Specifications",
-      "MGremy.Pagination.Generator"
+      "MGremy.Pagination.Generator",
+      "MGremy.Platform.Abstractions"
     ],
     "projectsRelationship": "fixed",
     "version": {

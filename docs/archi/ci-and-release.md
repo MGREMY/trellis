@@ -63,10 +63,10 @@ The npm and NuGet packages are released together with
 release group, `projectsRelationship: fixed`, version computed from the Conventional Commits since
 the last tag (`v<version>`), one workspace `CHANGELOG.md`.
 
-| Released projects (`release.projects`)                                | Version written to                                                              |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `core`, `styles`, `ng-primitives`, `ng-primitives-extended`, `plugin` | their `package.json`, in the sources and in `dist` (default JS version actions) |
-| `MGremy.Specifications`, `MGremy.Pagination.Generator`                | the `<Version>` of `packages/dotnet/Directory.Build.props`                      |
+| Released projects (`release.projects`)                                                 | Version written to                                                              |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `core`, `styles`, `ng-primitives`, `ng-primitives-extended`, `plugin`                  | their `package.json`, in the sources and in `dist` (default JS version actions) |
+| `MGremy.Specifications`, `MGremy.Pagination.Generator`, `MGremy.Platform.Abstractions` | the `<Version>` of `packages/dotnet/Directory.Build.props`                      |
 
 Never released: the sandboxes, the test projects, `MGremy.Tests.Shared` and `MGremy.Pagination` (not
 packable: its assembly ships inside the `MGremy.Pagination.Generator` package).
@@ -102,8 +102,9 @@ to load the ES module" before Nx falls back to swc: the warning is harmless.
 
 - **npm**: `nx run-many -t nx-release-publish --all` with provenance (`NPM_TOKEN` secret). A
   prerelease (`v1.2.3-beta.1`) is published under the `next` dist-tag, never `latest`.
-- **NuGet**: `nx run-many -t pack -p MGremy.Specifications,MGremy.Pagination.Generator` writes the
-  `.nupkg` files to `dist/packages/dotnet`, then
+- **NuGet**:
+  `nx run-many -t pack -p MGremy.Specifications,MGremy.Pagination.Generator,MGremy.Platform.Abstractions`
+  writes the `.nupkg` files to `dist/packages/dotnet`, then
   `dotnet nuget push "dist/packages/dotnet/*.nupkg" --skip-duplicate` sends them to nuget.org with
   the `NUGET_API_KEY` secret (an API key of the nuget.org account, scoped to push `MGremy.*`; set it
   in the repository secrets). A prerelease version is a NuGet prerelease.
