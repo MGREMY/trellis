@@ -2,12 +2,20 @@
     <Folder Name="/Packages/">
         <Project Path="packages/dotnet/MGremy.Pagination/MGremy.Pagination.csproj"/>
         <Project Path="packages/dotnet/MGremy.Pagination.Generator/MGremy.Pagination.Generator.csproj"/>
+        <Project Path="packages/dotnet/MGremy.Platform/MGremy.Platform.csproj"/>
         <Project Path="packages/dotnet/MGremy.Platform.Abstractions/MGremy.Platform.Abstractions.csproj"/>
+        <Project Path="packages/dotnet/MGremy.Platform.AspNetCore/MGremy.Platform.AspNetCore.csproj"/>
         <Project Path="packages/dotnet/MGremy.Specifications/MGremy.Specifications.csproj"/>
     </Folder>
     <Folder Name="/Tests/">
         <Project Path="packages/dotnet/tests/MGremy.Pagination.Generator.Tests/MGremy.Pagination.Generator.Tests.csproj"/>
         <Project Path="packages/dotnet/tests/MGremy.Platform.Abstractions.Tests/MGremy.Platform.Abstractions.Tests.csproj"/>
+        <Project Path="packages/dotnet/tests/MGremy.Platform.AspNetCore.Tests/MGremy.Platform.AspNetCore.Tests.csproj"/>
+        <Project Path="packages/dotnet/tests/MGremy.Platform.Tests/MGremy.Platform.Tests.csproj"/>
+        <Project Path="packages/dotnet/tests/MGremy.Platform.TestModules.Samples.Abstractions/MGremy.Platform.TestModules.Samples.Abstractions.csproj"/>
+        <Project Path="packages/dotnet/tests/MGremy.Platform.TestModules.Samples.Contracts/MGremy.Platform.TestModules.Samples.Contracts.csproj"/>
+        <Project Path="packages/dotnet/tests/MGremy.Platform.TestModules.Samples.Host/MGremy.Platform.TestModules.Samples.Host.csproj"/>
+        <Project Path="packages/dotnet/tests/MGremy.Platform.TestModules.Samples.Services/MGremy.Platform.TestModules.Samples.Services.csproj"/>
         <Project Path="packages/dotnet/tests/MGremy.Specifications.Tests/MGremy.Specifications.Tests.csproj"/>
         <Project Path="packages/dotnet/tests/MGremy.Tests.Shared/MGremy.Tests.Shared.csproj"/>
     </Folder>

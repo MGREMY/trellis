@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>MGremy.Platform.AspNetCore</PackageId>
+        <Description>Serves the modules of a modular monolith over HTTP: routes, API versions and OpenAPI document by module, permissions, validation and problem details with stable error codes.</Description>
+        <PackageTags>modular-monolith;modules;aspnetcore;minimal-api;problem-details;permissions</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App"/>
+
+        <ProjectReference Include="../MGremy.Platform/MGremy.Platform.csproj"/>
+
+        <PackageReference Include="Asp.Versioning.Http"/>
+        <PackageReference Include="FluentValidation"/>
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi"/>
+    </ItemGroup>
+
+</Project>

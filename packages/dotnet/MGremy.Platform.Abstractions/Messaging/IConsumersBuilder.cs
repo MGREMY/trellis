@@ -20,8 +20,8 @@ public interface IConsumersBuilder
 
     /// <summary>Sends a command on a schedule.</summary>
     /// <typeparam name="TCommand">The command type, created with its default values.</typeparam>
-    /// <param name="cron">The cron expression of the schedule.</param>
+    /// <param name="cron">The cron expression of the schedule, which the configuration of the module can override.</param>
     /// <returns>This builder.</returns>
     IConsumersBuilder Schedule<TCommand>(string cron)
-        where TCommand : class;
+        where TCommand : class, new();
 }

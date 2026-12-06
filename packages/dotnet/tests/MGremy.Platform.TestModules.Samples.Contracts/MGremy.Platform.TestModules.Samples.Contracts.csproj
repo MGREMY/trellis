@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- Fixture module "samples" (Contracts, Abstractions, Services, and a host observing the loaded assemblies): the
+         platform tests check that a disabled module never loads its implementation assembly -->
+
+</Project>

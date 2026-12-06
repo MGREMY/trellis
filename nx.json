@@ -83,7 +83,9 @@
       "plugin",
       "MGremy.Specifications",
       "MGremy.Pagination.Generator",
-      "MGremy.Platform.Abstractions"
+      "MGremy.Platform",
+      "MGremy.Platform.Abstractions",
+      "MGremy.Platform.AspNetCore"
     ],
     "projectsRelationship": "fixed",
     "version": {

@@ -21,11 +21,16 @@ packages/dotnet/
 ├── MGremy.Pagination/                   Runtime types of the generator (namespace MGremy.Pagination), not packed alone
 ├── MGremy.Pagination.Generator/         NuGet MGremy.Pagination.Generator: Roslyn source generator (netstandard2.0)
 ├── MGremy.Platform.Abstractions/        NuGet MGremy.Platform.Abstractions: contracts of the platform (modules, services, actors, messaging, cache...)
+├── MGremy.Platform/                     NuGet MGremy.Platform: composes the modules in any host (activation, checks, schemas, versioned save)
+├── MGremy.Platform.AspNetCore/          NuGet MGremy.Platform.AspNetCore: serves the modules over HTTP (routes, versions, OpenAPI, permissions, problems)
 └── tests/
     ├── Directory.Build.props            Test settings: not packable, no XML docs, xUnit v3 stack for *.Tests
     ├── testconfig.json                  coverlet.MTP settings (Cobertura)
     ├── MGremy.Tests.Shared/             Test infrastructure: categories, conventions, PostgreSQL container, database
+    ├── MGremy.Platform.TestModules.Samples.*/  Fixture module "samples" (Contracts, Abstractions, Services, Host) of the platform tests
     ├── MGremy.Platform.Abstractions.Tests/
+    ├── MGremy.Platform.Tests/
+    ├── MGremy.Platform.AspNetCore.Tests/
     ├── MGremy.Specifications.Tests/
     └── MGremy.Pagination.Generator.Tests/
 ```
@@ -73,16 +78,21 @@ pnpm exec nx run-many -t build test pack -p 'MGremy.*'
 pnpm exec nx test MGremy.Pagination.Generator.Tests
 ```
 
-| Nx project                           | Targets                                            |
-| ------------------------------------ | -------------------------------------------------- |
-| `MGremy.Specifications`              | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Pagination`                  | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Pagination.Generator`        | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Platform.Abstractions`       | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Tests.Shared`                | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Platform.Abstractions.Tests` | `build`, `build:release`, `test`, `clean`, `watch` |
-| `MGremy.Specifications.Tests`        | `build`, `build:release`, `test`, `clean`, `watch` |
-| `MGremy.Pagination.Generator.Tests`  | `build`, `build:release`, `test`, `clean`, `watch` |
+| Nx project                              | Targets                                            |
+| --------------------------------------- | -------------------------------------------------- |
+| `MGremy.Specifications`                 | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Pagination`                     | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Pagination.Generator`           | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.Abstractions`          | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform`                       | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.AspNetCore`            | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Tests.Shared`                   | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.TestModules.Samples.*` | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.Abstractions.Tests`    | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Platform.Tests`                 | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Platform.AspNetCore.Tests`      | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Specifications.Tests`           | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Pagination.Generator.Tests`     | `build`, `build:release`, `test`, `clean`, `watch` |
 
 `pack` builds in Release and writes the `.nupkg` files to `dist/packages/dotnet`
 (`PackageOutputPath`). Only the published packages produce one: the other projects are
@@ -135,6 +145,13 @@ The conventions are the ones of the `MyApp` backend template:
 - Integration tests run on a PostgreSQL container (`ContainersFixture`, started lazily: a
   `Category=Unit` run needs no Docker) and join the `Database` collection.
 - A test asserts the expected behaviour and is never skipped.
+- Integration tests of the platform give each test a database of its own on the container
+  (`TestDatabase`), because their models create different schemas.
+- The HTTP tests of `MGremy.Platform.AspNetCore` run on a `TestServer` (no Docker, category
+  `Functional`) with a header-driven authentication and a fake `ICurrentUser`.
+- What a host loads cannot be observed from the test process, where an earlier test may have loaded
+  it: `MGremy.Platform.Tests` runs the host of the samples fixture in a fresh process and reads the
+  assemblies it printed.
 
 ## Pagination generator
 
@@ -177,10 +194,20 @@ suffixed), tracked in `AnalyzerReleases.*.md`. To read the generated code, build
 
 ## Platform packages
 
-`MGremy.Platform.Abstractions` holds the contracts shared by the modules of a modular monolith and
-by the hosts that compose them, and no logic: no ASP.NET Core, no EF Core, no messaging or caching
-library, only `Microsoft.Extensions.DependencyInjection.Abstractions`. One folder per concern, the
-folder being the namespace:
+Three packages for a modular monolith: its modules are activated by the configuration, and the hosts
+(an API, a Worker, a migrator) only compose them.
+
+| Package                        | Depends on                       | Content                                                |
+| ------------------------------ | -------------------------------- | ------------------------------------------------------ |
+| `MGremy.Platform.Abstractions` | the DI abstractions of .NET      | The contracts, with no logic                           |
+| `MGremy.Platform`              | Abstractions, EF Core Relational | Composition of the modules in any host, data helpers   |
+| `MGremy.Platform.AspNetCore`   | Platform, ASP.NET Core           | HTTP: routes, versions, OpenAPI, permissions, problems |
+
+### MGremy.Platform.Abstractions
+
+The contracts shared by the modules and by the hosts that compose them, and no logic: no ASP.NET
+Core, no EF Core, no messaging or caching library. One folder per concern, the folder being the
+namespace:
 
 | Namespace                                | Content                                                                    |
 | ---------------------------------------- | -------------------------------------------------------------------------- |
@@ -194,6 +221,103 @@ folder being the namespace:
 | `MGremy.Platform.Abstractions.Storage`   | `IFileStorageService`                                                      |
 
 Implementations live in other packages, chosen by each host.
+
+### MGremy.Platform
+
+| Namespace                   | Content                                                                               |
+| --------------------------- | ------------------------------------------------------------------------------------- |
+| `MGremy.Platform`           | `PlatformStartupException`: every problem found at startup, one sentence each         |
+| `MGremy.Platform.Modules`   | `AddModules`, `ModulesBuilder`, `ModuleCatalog`, `ModuleNames`, `AddModuleOwnership`  |
+| `MGremy.Platform.Messaging` | `MessageHandlerRegistration`, `ScheduleRegistration`: what the active modules consume |
+| `MGremy.Platform.Data`      | `UseModuleSchemas`, `SaveVersionedAsync`                                              |
+
+`AddModules` is the only entry point. It reads `Modules:<Id>:Enabled` for each declared module
+(`blog-posts` is `Modules:BlogPosts`), checks them all, then runs the delegates of the active ones:
+
+- The checks list every problem in one `PlatformStartupException`: id format (`^[a-z][a-z0-9-]*$`),
+  unique ids and configuration sections, reserved ids (`modules`, `health`), `Requires` and
+  `Optional` that are declared and not core, `Requires` that are active, permissions looking like
+  `<id>:<action>`, a valid `Enabled`, then the entities, queues and jobs claimed twice.
+- A disabled module is absent: its delegates never run, so it has no service, handler, schedule,
+  ownership or endpoint, and its implementation assembly is never loaded. A core module (`Core`) is
+  always active, a remote one (`Remote`) is reached through a client registered by the host.
+- Each module receives its own configuration section only. The order of declaration is free.
+- `IModuleState` and `IOptionalService<T>` find the module of a type by the name of its assembly:
+  `X.Contracts` and `X.Abstractions` belong to the module whose definition is in one of them.
+- The host builds its container with `ValidateOnBuild` and `ValidateScopes` in every environment,
+  and refuses to start when a `DbContext` has pending migrations (checked when the host starts, so
+  that the EF Core tools, which only build it, still work).
+
+```csharp
+// Host.Api or Host.Worker: the same declaration, a different composition
+builder.AddModules(m => m
+    .Core<UsersModuleDefinition>((s, cfg) => s.AddUsersServices(cfg))
+    .Module<BlogsModuleDefinition>((s, cfg) => s.AddBlogsServices(cfg), c => c.AddBlogsConsumers())
+    .Module<PostsModuleDefinition>((s, cfg) => s.AddPostsServices(cfg), c => c.AddPostsConsumers()));
+```
+
+```json
+{
+  "Modules": {
+    "Blogs": { "Enabled": true },
+    "Posts": { "Enabled": true, "PageSize": 20, "Schedules": { "PurgeDrafts": "0 4 * * *" } }
+  }
+}
+```
+
+- `Schedules:<CommandName>` overrides the cron expression a module passed to `Schedule<T>`.
+- `UseModuleSchemas()` (end of `OnModelCreating`) gives each entity the schema of the first
+  namespace segment below the namespace of the `DbContext` (`Models.UserGroups.Group` goes to
+  `user_groups`). An owned type goes with its owner, a schema set with `ToTable(name, schema)` is
+  kept, and the entities of an assembly without a `DbContext` are left alone.
+- `SaveVersionedAsync(entity, version)` saves on an entity with a `uint Version` property configured
+  with `IsRowVersion()` (`xmin` on PostgreSQL). It returns a `concurrency_conflict` error, and saves
+  nothing, when the entity changed since the caller read `version`.
+
+The host provides what the package does not: the `DbContext` (and its migrations), the messaging and
+scheduling libraries that read the `MessageHandlerRegistration` and `ScheduleRegistration`
+singletons, and the implementations of the other contracts (`IMessageBus`, `ICacheService`...).
+
+### MGremy.Platform.AspNetCore
+
+| Namespace                                  | Content                                                                                       |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| `MGremy.Platform.AspNetCore.Modules`       | `AddModules` and `UseModules`, `ModuleEndpointRouteBuilder`, `Core` / `Module` with endpoints |
+| `MGremy.Platform.AspNetCore.Authorization` | `ICurrentUser`, `RequirePermission`                                                           |
+| `MGremy.Platform.AspNetCore.Errors`        | `ServiceErrorResponse.ToProblem()`                                                            |
+
+- `AddModules` of a `WebApplicationBuilder` adds what the endpoints share: permissions, validation,
+  problem details (JSON whatever the `Accept` header, with `traceId`), API versions (header
+  `X-Api-Version` or query `api-version`, default `1.0`), a 409 for a `DbUpdateConcurrencyException`
+  and one OpenAPI document per active module, named after its id.
+- `UseModules()` handles errors, authenticates and authorizes, then maps `GET /modules` (the active
+  ids, for any authenticated user) and each active module below `/{id}`. Module endpoints require an
+  authenticated user unless they allow anonymous callers. A 500 says nothing of the exception.
+- `RequirePermission("blogs:write")` answers 401 to an anonymous caller and 403 to a user who is
+  unknown to the application or lacks the permission (`*` grants all). The host refuses to start
+  when an endpoint requires a permission no declared module defines, or when `UseModules` was not
+  called.
+- Endpoints taking a request that has a FluentValidation validator (registered, or found in the
+  assembly of the endpoint) are validated: a 400 `validation_failed` with `errors` made of a JSON
+  `pointer`, a stable `code` and the `params` of the rule, never the messages or the submitted
+  values.
+- Every module endpoint declares its API version (`.HasApiVersion(1.0)`): an endpoint without one
+  answers 400 `UnsupportedApiVersion` even to the default version.
+
+```csharp
+builder.Services.AddScoped<ICurrentUser, CurrentUser>();   // loads the user and the permissions of the request
+builder.AddModules(m => m
+    .Core<UsersModuleDefinition>((s, cfg) => s.AddUsersServices(cfg), e => e.MapUsersEndpoints())
+    .Module<BlogsModuleDefinition>((s, cfg) => s.AddBlogsServices(cfg),
+        e => e.MapBlogsEndpoints(withPosts: e.IsActive(PostsModule.Id))));
+
+var app = builder.Build();
+app.UseModules();
+app.MapOpenApi();                                          // serves the documents, development only for instance
+```
+
+The host provides the authentication (the default scheme), `ICurrentUser`, the middlewares that must
+run before the authentication (forwarded headers) and the route that serves the OpenAPI documents.
 
 ## Adding a package
 
