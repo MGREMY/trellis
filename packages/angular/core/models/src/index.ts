@@ -1,4 +1,4 @@
 export * from './lib/error';
-export * from './lib/pagination';
-export * from './lib/possible-filter';
-export * from './lib/table-filter-option';
+export * from './lib/iso-date';
+export * from './lib/platform';
+export * from './lib/slot';

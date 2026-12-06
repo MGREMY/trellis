@@ -64,7 +64,6 @@
         "./packages/angular/ng-primitives-extended/table/src/index.ts"
       ],
       "@mgremy/core": ["./packages/angular/core/src/index.ts"],
-      "@mgremy/core/guards": ["./packages/angular/core/guards/src/index.ts"],
       "@mgremy/core/models": ["./packages/angular/core/models/src/index.ts"],
       "@mgremy/core/pipes": ["./packages/angular/core/pipes/src/index.ts"],
       "@mgremy/core/resolvers": ["./packages/angular/core/resolvers/src/index.ts"],
@@ -73,6 +72,7 @@
       "@mgremy/plugin": ["./packages/angular/plugin/src/index.ts"],
       "@mgremy/styles": ["./packages/angular/styles/src/index.ts"],
       "@mgremy/trellis-plugin": ["./tools/trellis-plugin/src/index.ts"],
+      "@mgremy/core/translation": ["./packages/angular/core/translation/src/index.ts"],
       "@mgremy/core/validators": ["./packages/angular/core/validators/src/index.ts"]
     }
   },
