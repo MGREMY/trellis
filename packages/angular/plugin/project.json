@@ -38,6 +38,11 @@
           },
           {
             "input": "./packages/angular/plugin",
+            "glob": "migrations.json",
+            "output": "."
+          },
+          {
+            "input": "./packages/angular/plugin",
             "glob": "executors.json",
             "output": "."
           }

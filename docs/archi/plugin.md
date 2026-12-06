@@ -43,6 +43,23 @@ The templates are opinionated and made to work with the .NET backend template
 [my-app_back](https://github.com/MGREMY/my-app_back) (BFF gateway, session, `/app/` path); the
 generated application follows the frontend template `my-app_front`: change them together.
 
+## Migrations
+
+Breaking changes of the generated workspaces are shipped as Nx migrations, declared in
+`packages/angular/plugin/migrations.json` (referenced by `nx-migrations` in the `package.json`, and
+copied to the build output like `generators.json`). There is none yet.
+
+To add one:
+
+- add an entry to `generators` in `migrations.json`: `version` (the release version that ships it),
+  `description` and `implementation` (`./src/migrations/<version>/<name>`);
+- write `src/migrations/<version>/<name>.ts`, with a default export
+  `(tree: Tree) => void | Promise<void>` and its `<name>.spec.ts` next to it, run on a virtual tree
+  (`createTreeWithEmptyWorkspace` from `@nx/devkit/testing`);
+- remove `src/migrations/.gitkeep` with the first one.
+
+Users run them with `nx migrate @mgremy/plugin@<version>`, then `nx migrate --run-migrations`.
+
 ## Tests
 
 `preset.spec.ts` and `app.spec.ts` run the generators on a virtual tree
