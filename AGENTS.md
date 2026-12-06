@@ -90,15 +90,14 @@ pnpm exec nx run @mgremy/trellis:local-registry
 
 ```
 packages/                        Released together with one version (npm and NuGet)
-└── angular/
-    ├── core/                    @mgremy/core: services, guards, pipes, resolvers, validators, utils
-    ├── styles/                  @mgremy/styles: cva recipes + precompiled CSS (styles.css)
-    ├── ng-primitives/           @mgremy/ng-primitives: mg* directives on ng-primitives, one entry point per component
-    ├── ng-primitives-extended/  @mgremy/ng-primitives-extended: loader, navbar, table
-    └── plugin/                  @mgremy/plugin: Nx preset and Angular application generators
+├── angular/
+│   ├── core/                    @mgremy/core: services, guards, pipes, resolvers, validators, utils
+│   ├── styles/                  @mgremy/styles: cva recipes + precompiled CSS (styles.css)
+│   ├── ng-primitives/           @mgremy/ng-primitives: mg* directives on ng-primitives, one entry point per component
+│   ├── ng-primitives-extended/  @mgremy/ng-primitives-extended: loader, navbar, table
+│   └── plugin/                  @mgremy/plugin: Nx preset and Angular application generators
 └── dotnet/                      Published to NuGet (MGremy.slnx, see docs/archi/dotnet.md)
     ├── MGremy.Specifications/   Composable specifications (expression trees)
-    ├── MGremy.Pagination/       Runtime types of the pagination generator (shipped in its package)
     ├── MGremy.Pagination.Generator/  Roslyn pagination source generator
     └── tests/                   xUnit v3 test projects and MGremy.Tests.Shared
 apps/
@@ -107,7 +106,7 @@ apps/
 └── sandbox-back/                .NET sandbox: Sandbox.Api and its Aspire AppHost (local development)
 tools/
 ├── eslint/                      Shared ESLint config of the Angular projects
-└── trellis-plugin/            Local Nx plugin: documentation metadata sync generator, .NET release version actions
+└── trellis-plugin/              Local Nx plugin: documentation metadata sync generator, .NET release version actions
 docker/documentation/            Image of the documentation site (nginx)
 ```
 
@@ -123,7 +122,7 @@ documentation (app) ──► ng-primitives-extended ──► ng-primitives ─
         ├──► core               └──────────────────────────────────────┘
         └──► (sync generator output in tmp/)
 plugin, trellis-plugin (tooling) ──► tooling only
-MGremy.Pagination.Generator ──► MGremy.Pagination (packed in its lib/)   MGremy.Specifications (alone)
+MGremy.Specifications, MGremy.Pagination.Generator (independent, the application owns the pagination models)
 ```
 
 - Nx tags enforce the layers (`eslint.config.mjs`): `app` → `ui`, `core`; `ui` → `ui`; `core` →
@@ -151,6 +150,7 @@ much as for agents.
 | working on the documentation site, its pages, the playgrounds or the metadata generator         | [documentation.md](docs/archi/documentation.md)   |
 | writing a test, changing the test setup or the coverage                                         | [tests.md](docs/archi/tests.md)                   |
 | changing a GitHub workflow, Codecov, the release or the publication                             | [ci-and-release.md](docs/archi/ci-and-release.md) |
+| using or changing a sandbox, trying a generator or a migration (local registry)                 | [sandboxes.md](docs/archi/sandboxes.md)           |
 | adding or changing a .NET package, its tests, a `Directory.*.props` or the pagination generator | [dotnet.md](docs/archi/dotnet.md)                 |
 
 The [documentation site](apps/documentation/src/content) is the user-facing documentation
@@ -210,6 +210,9 @@ The essentials, always applicable. Details and recipes are in [tests.md](docs/ar
   `[--ng-icon__color:...]`, not `text-*` ([styles](docs/archi/styles.md#pitfalls)).
 - A new entry point needs its path in `tsconfig.base.json`, or the other projects cannot import it
   ([libraries](docs/archi/libraries.md#adding-an-entry-point)).
+- The pagination models (`PaginationServiceRequest`...) belong to the application, never to a
+  package: the generator finds them with `PaginationModelsNamespace`, and reports `PAG003` without
+  it ([.NET](docs/archi/dotnet.md#pagination-generator)).
 - .NET targets fail with `NETSDK1004` when `dotnet restore MGremy.slnx` was not run
   ([.NET](docs/archi/dotnet.md#pitfalls)).
 - `--coverage` passed to a .NET test target is forwarded to `dotnet test`, which fails on the

@@ -1,7 +1,8 @@
-# @mgremy
+# trellis
 
-Nx monorepo of the `@mgremy/*` Angular libraries, published on npm, and of their documentation site
-([doc.mgremy.xyz](https://doc.mgremy.xyz)).
+Nx monorepo of the `@mgremy/*` Angular libraries (npm), of the `MGremy.*` .NET packages (NuGet) and
+of their documentation site ([doc.mgremy.xyz](https://doc.mgremy.xyz)). Nx is only used here:
+applications get regular npm and NuGet packages.
 
 The libraries give an Angular application its foundations (configuration, BFF authentication, theme,
 translation...) and a set of styled, accessible components built on the headless
@@ -23,17 +24,24 @@ service...) are documented in [AGENTS.md](AGENTS.md) and, topic by topic, in
 | `@mgremy/ng-primitives-extended` | Components ng-primitives does not provide                                                                                 |
 | `@mgremy/plugin`                 | Nx preset and Angular application generator                                                                               |
 
-The packages are released together and always share the same version.
+| NuGet package                 | Content                                                                                                             |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `MGremy.Specifications`       | Composable specifications on expression trees                                                                       |
+| `MGremy.Pagination.Generator` | Source generator for filtering, sorting and paging EF Core queries; the pagination models belong to the application |
+
+The npm and NuGet packages are released together and always share the same version, independent from
+the ones of Angular and .NET ([compatibility](docs/archi/ci-and-release.md#compatibility)).
 
 ## Tech stack
 
 - **Framework**: Angular 22 (standalone, signals, zoneless)
 - **Headless components**: ng-primitives
 - **Styles**: Tailwind CSS 4 (classes prefixed `mg`, compiled once in `@mgremy/styles`), cva recipes
-- **Monorepo**: Nx 23, pnpm
+- **.NET**: .NET 11, Roslyn source generator, EF Core
+- **Monorepo**: Nx 24 (with `@nx/dotnet`), pnpm
 - **Packaging**: ng-packagr, secondary entry points
 - **Documentation**: AnalogJS (static site, Markdown pages), Shiki
-- **Tests**: Vitest with `@analogjs/vitest-angular`, v8 coverage
+- **Tests**: Vitest with `@analogjs/vitest-angular`, v8 coverage; xUnit v3, Shouldly, Testcontainers
 - **Quality**: ESLint, Prettier, dependency-cruiser, commitlint, Husky
 
 ## Using the libraries
@@ -106,14 +114,19 @@ and the GitHub workflows. The templates are opinionated: they expect the BFF gat
 
 - Node 22 (see `.nvmrc`)
 - pnpm, at the version of `packageManager` in `package.json` (`corepack enable`)
-- Docker, only to build the image of the documentation site
+- .NET SDK 11 (see `global.json`)
+- Docker, for the .NET integration tests (PostgreSQL) and the image of the documentation site
 
 ## Getting started
 
 ```bash
 pnpm install
+dotnet restore MGremy.slnx
 pnpm exec nx sync
 ```
+
+Restore again after changing a `.csproj` or a `Directory.*.props`: the Nx targets of the .NET
+projects run without restore. Rider opens `MGremy.slnx`.
 
 `nx sync` generates the metadata of the components (inputs, outputs, documentation) read by the
 documentation site, in `tmp/`. The build of the site runs it too.
@@ -130,6 +143,17 @@ their sources: a change in a component or a recipe shows up without building the
 After adding, moving or deleting a Markdown page, stop the server, delete `node_modules/.vite` and
 `apps/documentation/node_modules/.vite`, and start it again: Vite caches the list of the pages.
 
+### Run the sandboxes
+
+```bash
+pnpm exec nx serve sandbox-front                        # http://localhost:4300
+dotnet run --project apps/sandbox-back/Sandbox.AppHost  # Aspire dashboard
+```
+
+They use the packages from their sources. The front and the back are two separate processes. To try
+the generators and the migrations, use the local npm registry instead: see
+[docs/archi/sandboxes.md](docs/archi/sandboxes.md).
+
 ### Lint, test and build
 
 ```bash
@@ -140,12 +164,13 @@ pnpm run format                                  # Prettier
 pnpm run lint:deps                               # dependency rules
 ```
 
-The packages are built in `dist/packages/angular/<name>`.
+The Angular packages are built in `dist/packages/angular/<name>`.
+`pnpm exec nx run-many -t pack -p 'MGremy.*'` writes the NuGet packages to `dist/packages/dotnet`.
 
 ## Tests
 
-Each package has its Vitest tests next to the files they test (`*.spec.ts`). The Angular libraries
-run with `@analogjs/vitest-angular` on jsdom.
+Each Angular package has its Vitest tests next to the files they test (`*.spec.ts`), run with
+`@analogjs/vitest-angular` on jsdom. The .NET tests are in `packages/dotnet/tests`.
 
 ```bash
 pnpm exec nx run-many -t test --coverage --exclude='tag:dotnet'   # Angular, with coverage
@@ -204,20 +229,27 @@ See [docs/archi/ci-and-release.md](docs/archi/ci-and-release.md#trying-the-packa
 
 ```
 packages/
-└── angular/
-    ├── core/                    @mgremy/core
-    ├── styles/                  @mgremy/styles: recipes (src/lib) and library CSS (src/styles.css)
-    ├── ng-primitives/           @mgremy/ng-primitives: one folder per entry point (button, dialog...)
-    ├── ng-primitives-extended/  @mgremy/ng-primitives-extended
-    └── plugin/                  @mgremy/plugin: preset and app generators, with their templates
+├── angular/
+│   ├── core/                    @mgremy/core
+│   ├── styles/                  @mgremy/styles: recipes (src/lib) and library CSS (src/styles.css)
+│   ├── ng-primitives/           @mgremy/ng-primitives: one folder per entry point (button, dialog...)
+│   ├── ng-primitives-extended/  @mgremy/ng-primitives-extended
+│   └── plugin/                  @mgremy/plugin: preset and app generators, with their templates
+└── dotnet/
+    ├── MGremy.Specifications/
+    ├── MGremy.Pagination.Generator/
+    └── tests/                   xUnit projects and their shared infrastructure
 apps/
-└── documentation/           Documentation site
-    ├── src/content/         Markdown pages: documentation/ (guides), browse/ (components)
-    ├── src/playgrounds/     One playground per component
-    └── src/examples/        Additional examples
+├── documentation/           Documentation site
+│   ├── src/content/         Markdown pages: documentation/ (guides), browse/ (components)
+│   ├── src/playgrounds/     One playground per component
+│   └── src/examples/        Additional examples
+├── sandbox-front/           Angular sandbox (local development)
+└── sandbox-back/            .NET sandbox: API and Aspire AppHost (local development)
 tools/
 ├── eslint/                  Shared ESLint config of the Angular projects
-└── trellis-plugin/        Sync generator of the component metadata
+└── trellis-plugin/          Sync generator of the component metadata, .NET release version actions
+MGremy.slnx                  Solution of the .NET projects
 docker/documentation/        Image of the documentation site
 docs/archi/                  Architecture guides
 ```

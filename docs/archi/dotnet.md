@@ -18,7 +18,6 @@ packages/dotnet/
 ├── Directory.Build.props                Shared settings: net11.0, nullable, XML docs, version, package metadata, Nx tags
 ├── Directory.Packages.props             Central package management: every NuGet version
 ├── MGremy.Specifications/               NuGet MGremy.Specifications: composable specifications (expression trees)
-├── MGremy.Pagination/                   Runtime types of the generator (namespace MGremy.Pagination), not packed alone
 ├── MGremy.Pagination.Generator/         NuGet MGremy.Pagination.Generator: Roslyn source generator (netstandard2.0)
 └── tests/
     ├── Directory.Build.props            Test settings: not packable, no XML docs, xUnit v3 stack for *.Tests
@@ -40,11 +39,13 @@ The `@nx/dotnet` plugin entry of `nx.json` is scoped with `include` to `packages
 apps/sandbox-back/
 ├── Directory.Build.props      net11.0, not packable, NxTag dotnet + sandbox (no XML docs enforced)
 ├── Directory.Packages.props   Central package management of the sandbox (Aspire.Hosting.AppHost)
-├── Sandbox.Api/               ASP.NET Core minimal API, GET /health; references the packages
+├── Sandbox.Api/               ASP.NET Core minimal API, GET /health; references the packages, owns the pagination models (Requests/)
 └── Sandbox.AppHost/           Aspire AppHost (Aspire.AppHost.Sdk 17) starting Sandbox.Api
 ```
 
-`Sandbox.Api` references `MGremy.Specifications`, `MGremy.Pagination` and, as an analyzer
+It was written by hand (no .NET template exists yet), see [sandboxes](sandboxes.md).
+
+`Sandbox.Api` references `MGremy.Specifications` and, as an analyzer
 (`OutputItemType="Analyzer" ReferenceOutputAssembly="false"`), `MGremy.Pagination.Generator`.
 
 ```bash
@@ -72,7 +73,6 @@ pnpm exec nx test MGremy.Pagination.Generator.Tests
 | Nx project                          | Targets                                            |
 | ----------------------------------- | -------------------------------------------------- |
 | `MGremy.Specifications`             | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Pagination`                 | `build`, `build:release`, `pack`, `clean`, `watch` |
 | `MGremy.Pagination.Generator`       | `build`, `build:release`, `pack`, `clean`, `watch` |
 | `MGremy.Tests.Shared`               | `build`, `build:release`, `pack`, `clean`, `watch` |
 | `MGremy.Specifications.Tests`       | `build`, `build:release`, `test`, `clean`, `watch` |
@@ -135,39 +135,50 @@ The conventions are the ones of the `MyApp` backend template:
 `MGremy.Pagination.Generator` generates filtering, sorting and paging for the entities marked with
 `[PaginationHandlerFor<TEntity>]`. It is neutral: it knows no namespace of the consumer.
 
-| What                                                                                     | Where                                                    |
-| ---------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| `[PaginationHandlerFor<TEntity>]` (internal, generated in the consumer)                  | namespace `MGremy.Pagination`                            |
-| `PaginationRequest`, `FilterRequest`, `SortRequest`, `InvalidPaginationRequestException` | `MGremy.Pagination.dll`, in `lib/net11.0` of the package |
-| `{Entity}PaginationExtensions.ProcessPaginationRequest(...)` (public)                    | namespace of each class carrying the attribute           |
-| `{Entity}FilterBuilder`, `FilterExpressionHelper` (internal)                             | namespace `MGremy.Pagination.Generated.Filtering`        |
+| What                                                                                                          | Where                                                         |
+| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `[PaginationHandlerFor<TEntity>]` (internal, generated in the consumer)                                       | namespace `MGremy.Pagination`                                 |
+| `PaginationServiceRequest`, `FilterServiceRequest`, `SortServiceRequest`, `InvalidPaginationRequestException` | the application, in the namespace `PaginationModelsNamespace` |
+| `{Entity}PaginationExtensions.ProcessPaginationRequest(...)` (public)                                         | namespace of each class carrying the attribute                |
+| `{Entity}FilterBuilder`, `FilterExpressionHelper` (internal)                                                  | namespace `MGremy.Pagination.Generated.Filtering`             |
 
 Navigations are followed into classes of the assembly of the root entity only. The generated code
 calls EF Core (`CountAsync`): the consumer references EF Core.
 
-The runtime types are a real assembly rather than generated source so that they can be shared: a
-contracts project can expose `PaginationRequest` while another project runs the generator. For the
-same reason the package is not a `DevelopmentDependency`: a development dependency is restored
-without its compile assets and is not declared as a dependency of a consuming package.
+The models belong to the application, not to the package: it can change them, and expose them from
+its contracts project. It copies the four types of `apps/sandbox-back/Sandbox.Api/Requests` (the
+`mgremy-app` template will generate them) and gives their namespace once, in the `.csproj` or the
+`Directory.Build.props` of the projects running the generator:
+
+```xml
+<PaginationModelsNamespace>MyApp.Services.Abstractions.Requests</PaginationModelsNamespace>
+```
+
+The type and member names are fixed: the generated code uses them. A project referencing the
+generator with a `ProjectReference` also imports `build/MGremy.Pagination.Generator.props` by hand,
+as `Sandbox.Api` does.
 
 ```csharp
 using MGremy.Pagination;
+using MyApp.Services.Abstractions.Requests;
 
 [PaginationHandlerFor<User>]
 public sealed class UserGet(AppDbContext db)
 {
-    public Task<List<User>> ExecuteAsync(PaginationRequest request, CancellationToken ct) =>
+    public Task<List<User>> ExecuteAsync(PaginationServiceRequest request, CancellationToken ct) =>
         db.Users.ProcessPaginationRequest(request, out _).ToListAsync(ct);
 }
 ```
 
 The package holds `analyzers/dotnet/cs/MGremy.Pagination.Generator.dll` (no Roslyn dependency) and
-`lib/net11.0/MGremy.Pagination.dll` with its XML docs. Check it with
+`build/MGremy.Pagination.Generator.props`, which makes the property visible to the generator. It is
+a development dependency: nothing of it is left at runtime. Check it with
 `unzip -l dist/packages/dotnet/MGremy.Pagination.Generator.<version>.nupkg`.
 
 Diagnostics: `PAG001` (two properties with the same normalized name), `PAG002` (extensions class
-suffixed), tracked in `AnalyzerReleases.*.md`. To read the generated code, build the consumer with
-`-p:EmitCompilerGeneratedFiles=true` and look under its `obj/<configuration>/<tfm>/generated/`.
+suffixed), `PAG003` (models not found, nothing is generated), tracked in `AnalyzerReleases.*.md`. To
+read the generated code, build the consumer with `-p:EmitCompilerGeneratedFiles=true` and look under
+its `obj/<configuration>/<tfm>/generated/`.
 
 ## Adding a package
 

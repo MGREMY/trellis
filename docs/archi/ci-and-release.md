@@ -9,7 +9,7 @@
 | ---------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `pull_request.yml`     | Every pull request and push to `main` | Job `main`: format check, `lint:deps`, `dotnet restore`, `nx sync`, `nx affected -t lint typecheck build`, the tests of each affected stack with coverage, uploads the `coverage` artifact. Job `codecov`: opt-in, calls `reusable_codecov.yml`. |
 | `reusable_codecov.yml` | `workflow_call`                       | Downloads the `coverage` artifact and uploads the Cobertura files of each stack with its flag (`angular`, `dotnet`), authenticated with OIDC.                                                                                                    |
-| `publish.yml`          | A pushed tag `v*.*.*`                 | `dotnet restore`, `nx sync`, lint, test and build everything, then publishes every package to npm with provenance.                                                                                                                               |
+| `publish.yml`          | A pushed tag `v*.*.*`                 | `dotnet restore`, `nx sync`, lint, test and build everything, then publishes the npm packages with provenance and the NuGet packages to nuget.org.                                                                                               |
 
 `nrwl/nx-set-shas` gives the affected base: the base of the pull request, or on `main` the last
 commit with a successful run.
@@ -68,8 +68,7 @@ the last tag (`v<version>`), one workspace `CHANGELOG.md`.
 | `core`, `styles`, `ng-primitives`, `ng-primitives-extended`, `plugin` | their `package.json`, in the sources and in `dist` (default JS version actions) |
 | `MGremy.Specifications`, `MGremy.Pagination.Generator`                | the `<Version>` of `packages/dotnet/Directory.Build.props`                      |
 
-Never released: the sandboxes, the test projects, `MGremy.Tests.Shared` and `MGremy.Pagination` (not
-packable: its assembly ships inside the `MGremy.Pagination.Generator` package).
+Never released: the sandboxes, the test projects, and `MGremy.Tests.Shared`.
 
 ```bash
 pnpm run release
@@ -142,6 +141,10 @@ pnpm exec nx run-many -t nx-release-publish --all --registry=http://localhost:48
 
 Then create a workspace with `--registry=http://localhost:4873`
 (`npx create-nx-workspace --preset=@mgremy/plugin`). Revert the version bump afterwards.
+
+The registry only serves npm packages. For the NuGet ones, `dist/packages/dotnet` is the local
+source: run `pnpm exec nx run-many -t pack -p 'MGremy.*'`, then add the folder to the `nuget.config`
+of a test project. What to try where: [sandboxes](sandboxes.md#what-to-try-where).
 
 ## Docker
 

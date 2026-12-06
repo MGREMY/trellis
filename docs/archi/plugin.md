@@ -65,8 +65,10 @@ Users run them with `nx migrate @mgremy/plugin@<version>`, then `nx migrate --ru
 `preset.spec.ts` and `app.spec.ts` run the generators on a virtual tree
 (`createTreeWithEmptyWorkspace`) and check the files and the configuration they produce.
 
-To try a generator for real, publish the packages to the local registry and create a workspace from
-it ([ci-and-release.md](ci-and-release.md#trying-the-packages-locally)).
+To try a generator or a migration for real, publish the packages to the local registry and create a
+workspace from it: the `app` generator installs the `@mgremy/*` packages from the registry, see
+[sandboxes](sandboxes.md#what-to-try-where) and
+[ci-and-release.md](ci-and-release.md#trying-the-packages-locally).
 
 ## Pitfalls
 
