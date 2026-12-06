@@ -1,6 +1,6 @@
 ---
 name: 'Date Picker'
-sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/ng-primitives/date-picker'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/ng-primitives/date-picker'
 primitiveUrl: 'https://angularprimitives.com/primitives/date-picker'
 package: 'ng-primitives'
 ---

@@ -1,6 +1,6 @@
 ---
 name: 'Navbar'
-sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/ng-primitives-extended/navbar'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/ng-primitives-extended/navbar'
 package: 'ng-primitives-extended'
 ---
 

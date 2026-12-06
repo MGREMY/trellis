@@ -1,6 +1,6 @@
 ---
 name: 'Menu'
-sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/ng-primitives/menu'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/ng-primitives/menu'
 primitiveUrl: 'https://angularprimitives.com/primitives/menu'
 package: 'ng-primitives'
 ---

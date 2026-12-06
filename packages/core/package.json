@@ -2,7 +2,7 @@
   "name": "@mgremy/core",
   "version": "0.25.0",
   "repository": {
-    "url": "https://github.com/MGREMY/nx_source"
+    "url": "https://github.com/MGREMY/trellis"
   },
   "license": "Apache-2.0",
   "sideEffects": false,

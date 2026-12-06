@@ -55,7 +55,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
             mgButton
             variant="ghost"
             size="sm"
-            href="https://github.com/mgremy/nx_source"
+            href="https://github.com/mgremy/trellis"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub repository">

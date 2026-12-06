@@ -1,6 +1,6 @@
 ---
 name: Resolvers
-sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/core/resolvers'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/core/resolvers'
 ---
 
 # Resolvers

@@ -53,7 +53,7 @@ Local npm registry (Verdaccio, port 4873) to try the packages or the plugin befo
 [release](docs/archi/ci-and-release.md#trying-the-packages-locally):
 
 ```bash
-pnpm exec nx run @mgremy/nx_source:local-registry
+pnpm exec nx run @mgremy/trellis:local-registry
 ```
 
 ## Architecture
@@ -71,7 +71,7 @@ apps/
 └── documentation/               Documentation site (doc.mgremy.xyz)
 tools/
 ├── eslint/                      Shared ESLint config of the Angular projects
-└── nx-source-plugin/            Local Nx plugin: sync generator of the documentation metadata
+└── trellis-plugin/            Local Nx plugin: sync generator of the documentation metadata
 docker/documentation/            Image of the documentation site (nginx)
 ```
 
@@ -86,7 +86,7 @@ documentation (app) ──► ng-primitives-extended ──► ng-primitives ─
         │                       │                                      ▲
         ├──► core               └──────────────────────────────────────┘
         └──► (sync generator output in tmp/)
-plugin, nx-source-plugin (tooling) ──► tooling only
+plugin, trellis-plugin (tooling) ──► tooling only
 ```
 
 - Nx tags enforce the layers (`eslint.config.mjs`): `app` → `ui`, `core`; `ui` → `ui`; `core` →

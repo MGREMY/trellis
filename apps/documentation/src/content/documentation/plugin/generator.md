@@ -1,6 +1,6 @@
 ---
 name: Generators
-sourceUrl: 'https://github.com/mgremy/nx_source/tree/main/packages/plugin'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/plugin'
 ---
 
 # Generators

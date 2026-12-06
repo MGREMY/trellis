@@ -170,7 +170,7 @@ import { RouterLink } from '@angular/router';
         <div class="flex gap-5">
           <a
             class="hover:text-ink"
-            href="https://github.com/MGREMY/nx_source"
+            href="https://github.com/MGREMY/trellis"
             target="_blank"
             rel="noopener noreferrer">
             GitHub

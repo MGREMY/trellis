@@ -58,7 +58,7 @@ The root project has a Verdaccio registry (`.verdaccio/config.yml`, storage in
 `tmp/local-registry`):
 
 ```bash
-pnpm exec nx run @mgremy/nx_source:local-registry
+pnpm exec nx run @mgremy/trellis:local-registry
 pnpm exec nx run-many -t build --all
 pnpm exec nx release version <version> --dry-run=false --git-commit=false --git-tag=false
 pnpm exec nx run-many -t nx-release-publish --all --registry=http://localhost:4873
