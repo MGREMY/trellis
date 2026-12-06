@@ -1,6 +1,5 @@
-using MGremy.Pagination;
 using MGremy.Pagination.Generator.Tests.TestModels;
-using static MGremy.Pagination.FilterRequest;
+using static MGremy.Pagination.Generator.Tests.TestModels.FilterServiceRequest;
 using static MGremy.Pagination.Generator.Tests.TestInfrastructure.Requests;
 
 namespace MGremy.Pagination.Generator.Tests.Errors;

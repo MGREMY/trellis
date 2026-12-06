@@ -7,3 +7,4 @@ Rule ID | Category   | Severity | Notes
 --------|------------|----------|----------------------------------------------------------------
 PAG001  | Pagination | Warning  | Two properties normalize to the same filter/sort name
 PAG002  | Pagination | Info     | Extensions class suffixed: two paginated entities share a name
+PAG003  | Pagination | Error    | Models of the application not found (PaginationModelsNamespace)

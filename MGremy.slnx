@@ -1,6 +1,5 @@
 <Solution>
     <Folder Name="/Packages/">
-        <Project Path="packages/dotnet/MGremy.Pagination/MGremy.Pagination.csproj"/>
         <Project Path="packages/dotnet/MGremy.Pagination.Generator/MGremy.Pagination.Generator.csproj"/>
         <Project Path="packages/dotnet/MGremy.Specifications/MGremy.Specifications.csproj"/>
     </Folder>

@@ -1,7 +1,7 @@
-namespace MGremy.Pagination;
+namespace MGremy.Pagination.Generator.Tests.TestModels;
 
 /// <summary>
-///     Thrown when a <see cref="PaginationRequest" /> cannot be applied: unknown property or path, operator not supported
+///     Thrown when a <see cref="PaginationServiceRequest" /> cannot be applied: unknown property or path, operator not supported
 ///     by the property type, unparsable value, path too deep...
 /// </summary>
 /// <remarks>

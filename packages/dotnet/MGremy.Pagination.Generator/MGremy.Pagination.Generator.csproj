@@ -9,22 +9,14 @@
         <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
 
         <PackageId>MGremy.Pagination.Generator</PackageId>
-        <Description>Roslyn source generator producing filtering, sorting and paging (ProcessPaginationRequest) for the entities marked with [PaginationHandlerFor&lt;TEntity&gt;], with its runtime types (MGremy.Pagination).</Description>
+        <Description>Roslyn source generator producing filtering, sorting and paging (ProcessPaginationRequest) for the entities marked with [PaginationHandlerFor&lt;TEntity&gt;]. The pagination models belong to the application.</Description>
         <PackageTags>pagination;filtering;sorting;source-generator;roslyn;ef-core</PackageTags>
 
         <!-- The generator dll goes to analyzers/dotnet/cs, not lib/ -->
         <IncludeBuildOutput>false</IncludeBuildOutput>
-        <!-- No dependency: Roslyn is provided by the compiler, the runtime types are in lib/ of this package -->
+        <!-- Compile time only: Roslyn is provided by the compiler, the models by the application -->
         <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
-        <!--
-            Not a development dependency on purpose: the package also ships the runtime types (lib/net11.0) that the
-            generated code and the consumer's own contracts use. A development dependency is restored with
-            PrivateAssets=all and without the compile asset, so the generated code would not compile and a consuming
-            library would not declare the runtime dependency.
-        -->
-        <DevelopmentDependency>false</DevelopmentDependency>
-        <!-- lib/net11.0 holds the runtime types while the dependency groups are empty (SuppressDependenciesWhenPacking) -->
-        <NoWarn>$(NoWarn);NU5128</NoWarn>
+        <DevelopmentDependency>true</DevelopmentDependency>
     </PropertyGroup>
 
     <ItemGroup>
@@ -39,18 +31,8 @@
     </ItemGroup>
 
     <ItemGroup>
-        <!-- Built before packing, never referenced by the generator (different target framework) -->
-        <ProjectReference Include="../MGremy.Pagination/MGremy.Pagination.csproj"
-                          ReferenceOutputAssembly="false"
-                          SkipGetTargetFrameworkProperties="true"
-                          SetTargetFramework="TargetFramework=net11.0"
-                          PrivateAssets="all"/>
-    </ItemGroup>
-
-    <ItemGroup>
         <None Include="$(OutputPath)$(AssemblyName).dll" Pack="true" PackagePath="analyzers/dotnet/cs" Visible="false"/>
-        <None Include="../MGremy.Pagination/bin/$(Configuration)/net11.0/MGremy.Pagination.dll" Pack="true" PackagePath="lib/net11.0" Visible="false"/>
-        <None Include="../MGremy.Pagination/bin/$(Configuration)/net11.0/MGremy.Pagination.xml" Pack="true" PackagePath="lib/net11.0" Visible="false"/>
+        <None Include="build/MGremy.Pagination.Generator.props" Pack="true" PackagePath="build"/>
     </ItemGroup>
 
 </Project>

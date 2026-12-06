@@ -9,7 +9,7 @@ namespace MGremy.Pagination.Generator.Parser;
 ///     <para>
 ///         The emitted code is inserted in a generated <c>{Entity}FilterBuilder.Build</c> method and expects two locals in
 ///         scope: <c>property</c> (the member access <see cref="System.Linq.Expressions.Expression" />, already bound to the
-///         current target) and <c>request</c> (the <c>FilterRequest</c>), plus <c>optional</c> (whether the target was
+///         current target) and <c>request</c> (the <c>FilterServiceRequest</c>), plus <c>optional</c> (whether the target was
 ///         reached through a reference navigation, which can be missing) when emitted with
 ///         <c>throughReference: true</c>. It always ends with a <c>return</c> of the comparison expression.
 ///     </para>
@@ -170,8 +170,8 @@ public static class ScalarFilterEmitter
 
                      return request.FilterOperator switch
                      {
-                         FilterRequest.Operator.Equal => Expression.Equal(nullable, nullValue),
-                         FilterRequest.Operator.NotEqual => Expression.NotEqual(nullable, nullValue),
+                         FilterServiceRequest.Operator.Equal => Expression.Equal(nullable, nullValue),
+                         FilterServiceRequest.Operator.NotEqual => Expression.NotEqual(nullable, nullValue),
                          _ => throw new InvalidPaginationRequestException($"Operator {request.FilterOperator} needs a value for {request.PropertyName}"),
                      };
                  }
@@ -211,12 +211,12 @@ public static class ScalarFilterEmitter
 
                  return request.FilterOperator switch
                  {
-                     FilterRequest.Operator.Equal => Expression.Equal(property, value),
-                     FilterRequest.Operator.NotEqual => {{NotNullAnd(info, NotEqual, optional)}},
-                     FilterRequest.Operator.Contains => FilterExpressionHelper.Bind((string p, string v) => p.ToLower().Contains(v.ToLower()), property, value),
-                     FilterRequest.Operator.NotContains => {{NotNullAnd(info, "Expression.Not(FilterExpressionHelper.Bind((string p, string v) => p.ToLower().Contains(v.ToLower()), property, value))", optional)}},
-                     FilterRequest.Operator.StartWith => FilterExpressionHelper.Bind((string p, string v) => p.ToLower().StartsWith(v.ToLower()), property, value),
-                     FilterRequest.Operator.EndWith => FilterExpressionHelper.Bind((string p, string v) => p.ToLower().EndsWith(v.ToLower()), property, value),
+                     FilterServiceRequest.Operator.Equal => Expression.Equal(property, value),
+                     FilterServiceRequest.Operator.NotEqual => {{NotNullAnd(info, NotEqual, optional)}},
+                     FilterServiceRequest.Operator.Contains => FilterExpressionHelper.Bind((string p, string v) => p.ToLower().Contains(v.ToLower()), property, value),
+                     FilterServiceRequest.Operator.NotContains => {{NotNullAnd(info, "Expression.Not(FilterExpressionHelper.Bind((string p, string v) => p.ToLower().Contains(v.ToLower()), property, value))", optional)}},
+                     FilterServiceRequest.Operator.StartWith => FilterExpressionHelper.Bind((string p, string v) => p.ToLower().StartsWith(v.ToLower()), property, value),
+                     FilterServiceRequest.Operator.EndWith => FilterExpressionHelper.Bind((string p, string v) => p.ToLower().EndsWith(v.ToLower()), property, value),
                      _ => throw new InvalidPaginationRequestException($"Operator {request.FilterOperator} is not supported for {request.PropertyName}"),
                  };
                  """;
@@ -232,10 +232,10 @@ public static class ScalarFilterEmitter
         // of the switch and are rejected at runtime (Expression.GreaterThan on a Guid would throw anyway)
         var comparisons = info.Operators == OperatorSet.Comparable
             ? """
-              FilterRequest.Operator.GreaterThan => Expression.GreaterThan(property, value),
-              FilterRequest.Operator.GreaterThanOrEqual => Expression.GreaterThanOrEqual(property, value),
-              FilterRequest.Operator.LessThan => Expression.LessThan(property, value),
-              FilterRequest.Operator.LessThanOrEqual => Expression.LessThanOrEqual(property, value),
+              FilterServiceRequest.Operator.GreaterThan => Expression.GreaterThan(property, value),
+              FilterServiceRequest.Operator.GreaterThanOrEqual => Expression.GreaterThanOrEqual(property, value),
+              FilterServiceRequest.Operator.LessThan => Expression.LessThan(property, value),
+              FilterServiceRequest.Operator.LessThanOrEqual => Expression.LessThanOrEqual(property, value),
               """
             : string.Empty;
 
@@ -251,8 +251,8 @@ public static class ScalarFilterEmitter
 
                  return request.FilterOperator switch
                  {
-                     FilterRequest.Operator.Equal => Expression.Equal(property, value),
-                     FilterRequest.Operator.NotEqual => {{NotNullAnd(info, NotEqual, optional)}},
+                     FilterServiceRequest.Operator.Equal => Expression.Equal(property, value),
+                     FilterServiceRequest.Operator.NotEqual => {{NotNullAnd(info, NotEqual, optional)}},
                      {{comparisons}}
                      _ => throw new InvalidPaginationRequestException($"Operator {request.FilterOperator} is not supported for {request.PropertyName}"),
                  };
