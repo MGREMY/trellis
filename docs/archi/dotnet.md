@@ -5,8 +5,9 @@
 
 The `MGremy.*` NuGet packages live in `packages/dotnet`. Nx drives them through the official
 [`@nx/dotnet`](https://nx.dev/docs/technologies/dotnet/introduction) plugin: it reads the `.csproj`
-files with MSBuild and infers the projects, their dependencies and their targets. There is no
-`project.json` for them.
+files with MSBuild and infers the projects, their dependencies and their targets. The only
+`project.json` files are the ones of the two packages, holding their release configuration
+([release](ci-and-release.md#net-version-actions)).
 
 ## Layout
 
@@ -79,8 +80,8 @@ pnpm exec nx test MGremy.Pagination.Generator.Tests
 
 `pack` builds in Release and writes the `.nupkg` files to `dist/packages/dotnet`
 (`PackageOutputPath`). Only the two packages produce one: the other projects are `IsPackable=false`,
-so their `pack` does nothing. The .NET packages are not part of the Nx release yet
-(`release.projects` in `nx.json`).
+so their `pack` does nothing. The two packages are released with the npm packages, with the same
+version ([release](ci-and-release.md#release)).
 
 The tests can also run without Nx, like in any .NET repository:
 
@@ -102,7 +103,7 @@ see [tests](tests.md#coverage)). Those args assume a test project in `packages/d
 - **Versions**: central package management (`Directory.Packages.props`). A `PackageReference` never
   carries a `Version`; add a `PackageVersion` instead.
 - **Package version**: a single `<Version>` in `Directory.Build.props`, the same as the npm packages
-  (`packages/angular/*/package.json`). Change both together.
+  (`packages/angular/*/package.json`). `nx release` bumps both: never change it by hand.
 - **XML docs**: every public API has an XML doc comment (`CS1591` is an error in the packages). It
   says what the API does (purpose, parameters, return value, exceptions), never how it is
   implemented. Test projects are exempt.
@@ -176,7 +177,10 @@ suffixed), tracked in `AnalyzerReleases.*.md`. To read the generated code, build
    with `Conventions/TestConvention.Unit.cs`.
 3. Add both to `MGremy.slnx` (folders `/Packages/` and `/Tests/`), and any new NuGet version to
    `Directory.Packages.props`.
-4. `dotnet restore MGremy.slnx`, then `pnpm exec nx run-many -t build test pack -p 'MGremy.*'`.
+4. To publish it, add a `project.json` like the one of `MGremy.Specifications` (release
+   configuration) and its name to `release.projects` (`nx.json`) and to the `pack` step of
+   `publish.yml`.
+5. `dotnet restore MGremy.slnx`, then `pnpm exec nx run-many -t build test pack -p 'MGremy.*'`.
 
 ## Pitfalls
 

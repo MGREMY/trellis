@@ -62,6 +62,8 @@ it('applies the recipe of its variant', async () => {
 - **Core**: services through their token and a `TestBed` with their providers, HTTP with
   `HttpTestingController`.
 - **Plugin**: the generators on a virtual tree (`createTreeWithEmptyWorkspace`).
+- **Tools**: `tools/trellis-plugin` runs Vitest in node (`vitest.config.mts`), for instance the .NET
+  release version actions on a virtual tree. Workspace tooling: no Cobertura file, not in Codecov.
 
 Test our code, not ng-primitives, Angular or Tailwind. A test asserts the expected behaviour, never
 the current one, and is never skipped.

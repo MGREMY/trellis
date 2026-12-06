@@ -1,0 +1,11 @@
+{
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "name": "MGremy.Pagination.Generator",
+  "release": {
+    "version": {
+      "versionActions": "tools/trellis-plugin/src/release/dotnet-version-actions.ts",
+      "currentVersionResolver": "git-tag",
+      "fallbackCurrentVersionResolver": "disk"
+    }
+  }
+}

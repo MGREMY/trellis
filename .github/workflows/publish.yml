@@ -61,3 +61,15 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: true
+
+      # Same version as the npm packages (<Version> of packages/dotnet/Directory.Build.props, bumped by nx release).
+      # The .nupkg files land in dist/packages/dotnet; --skip-duplicate makes a re-run of the workflow harmless.
+      - name: Pack the NuGet packages
+        run: pnpm exec nx run-many -t pack -p MGremy.Specifications,MGremy.Pagination.Generator
+
+      - name: Publish to NuGet
+        run: >-
+          dotnet nuget push "dist/packages/dotnet/*.nupkg" --api-key "$NUGET_API_KEY" --source
+          https://api.nuget.org/v3/index.json --skip-duplicate
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
