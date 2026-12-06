@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>MGremy.Specifications</PackageId>
+        <Description>Composable, persistence-agnostic specifications: reusable predicates as expression trees, combined with And, Or and Not and applied to any IQueryable.</Description>
+        <PackageTags>specification;specification-pattern;linq;expression-trees;ef-core</PackageTags>
+    </PropertyGroup>
+
+</Project>

@@ -53,3 +53,10 @@ vitest.config.*.timestamp*
 
 # Dependency graph generation
 dependency-graph.svg
+
+# .NET (build outputs, test results; packages are packed into dist/packages/dotnet)
+**/bin/
+**/obj/
+/artifacts/
+**/TestResults/
+*.nupkg

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="../../MGremy.Specifications/MGremy.Specifications.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- Translation of composed specifications to SQL, without database (TestSpecifications/ProductDbContext) -->
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL"/>
+    </ItemGroup>
+
+</Project>

@@ -135,6 +135,9 @@ importers:
       '@nx/angular':
         specifier: 24.1.0
         version: 24.1.0(5714237e2cbcc2adb016c7d6e42505be)
+      '@nx/dotnet':
+        specifier: 24.1.0
+        version: 24.1.0(nx@24.1.0(@swc-node/register@1.11.1(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(@swc/core@1.15.18(@swc/helpers@0.5.19))(@swc/types@0.1.25)(supports-color@10.2.2)(typescript@6.0.3))(@swc/core@1.15.18(@swc/helpers@0.5.19))(typescript@6.0.3))
       '@nx/eslint':
         specifier: 24.1.0
         version: 24.1.0(2dded657241b15ba7e16da6346d5cd32)
@@ -2514,6 +2517,9 @@ packages:
     resolution: {integrity: sha512-PTKU2Er+++6KBcNe6+RWUt/FYs6snrxRW/k8pPIv3dl6Lrp2eObdRjnq1r5zjvsjDvDJ/CYDesQ4hPgSnk9mQg==}
     peerDependencies:
       nx: '>= 23 <= 25 || ^24.0.0-0'
+
+  '@nx/dotnet@24.1.0':
+    resolution: {integrity: sha512-zLgKT+NPwavJfbdFtFBJ2LS7Ex2qg+z1h24rTGjtqzZ3awT19MnfcSymvsQtfzYmTwgFl4/si5IyFVXTC940uQ==}
 
   '@nx/eslint-plugin@24.1.0':
     resolution: {integrity: sha512-SisjLrL8eV9dP+nc1KPtHHqkwbDT69xQYNvScx1YM4T/15nzf7SVAd6ooVmuOzTxct39MS5MwPnWPsfGv+6QIw==}
@@ -11563,6 +11569,14 @@ snapshots:
       semver: 7.8.6
       tslib: 2.8.1
       yargs-parser: 21.1.1
+
+  '@nx/dotnet@24.1.0(nx@24.1.0(@swc-node/register@1.11.1(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(@swc/core@1.15.18(@swc/helpers@0.5.19))(@swc/types@0.1.25)(supports-color@10.2.2)(typescript@6.0.3))(@swc/core@1.15.18(@swc/helpers@0.5.19))(typescript@6.0.3))':
+    dependencies:
+      '@nx/devkit': 24.1.0(nx@24.1.0(@swc-node/register@1.11.1(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.2)(@swc/core@1.15.18(@swc/helpers@0.5.19))(@swc/types@0.1.25)(supports-color@10.2.2)(typescript@6.0.3))(@swc/core@1.15.18(@swc/helpers@0.5.19))(typescript@6.0.3))
+      ignore: 7.0.14
+      tslib: 2.8.1
+    transitivePeerDependencies:
+      - nx
 
   '@nx/eslint-plugin@24.1.0(6fe1d63ed4fa89f4e6407a2b36696840)':
     dependencies:

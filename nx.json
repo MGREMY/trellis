@@ -6,7 +6,10 @@
       "default",
       "!{projectRoot}/eslint.config.mjs",
       "!{projectRoot}/**/*.spec.ts",
-      "!{projectRoot}/tsconfig.spec.json"
+      "!{projectRoot}/tsconfig.spec.json",
+      "!{projectRoot}/**/*.Tests/**/*",
+      "!{projectRoot}/**/bin/**/*",
+      "!{projectRoot}/**/obj/**/*"
     ],
     "sharedGlobals": []
   },
@@ -36,6 +39,10 @@
         "testMode": "run"
       },
       "include": ["packages/angular/**/*"]
+    },
+    {
+      "plugin": "@nx/dotnet",
+      "include": ["packages/dotnet/**", "apps/sandbox-back/**"]
     }
   ],
   "generators": {

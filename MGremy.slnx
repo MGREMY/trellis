@@ -1,0 +1,13 @@
+<Solution>
+    <Folder Name="/Packages/">
+        <Project Path="packages/dotnet/MGremy.Pagination/MGremy.Pagination.csproj"/>
+        <Project Path="packages/dotnet/MGremy.Pagination.Generator/MGremy.Pagination.Generator.csproj"/>
+        <Project Path="packages/dotnet/MGremy.Specifications/MGremy.Specifications.csproj"/>
+    </Folder>
+    <Folder Name="/Tests/">
+        <Project Path="packages/dotnet/tests/MGremy.Pagination.Generator.Tests/MGremy.Pagination.Generator.Tests.csproj"/>
+        <Project Path="packages/dotnet/tests/MGremy.Specifications.Tests/MGremy.Specifications.Tests.csproj"/>
+        <Project Path="packages/dotnet/tests/MGremy.Tests.Shared/MGremy.Tests.Shared.csproj"/>
+    </Folder>
+    <Folder Name="/Sandbox/"/>
+</Solution>
