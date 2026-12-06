@@ -90,6 +90,10 @@ dotnet test --solution MGremy.slnx --filter-trait "Category=Unit"   # unit tests
 dotnet test --solution MGremy.slnx --coverlet                 # with Cobertura coverage
 ```
 
+Through Nx, the `test` target always collects the coverage, into
+`coverage/packages/dotnet/<test project>/` (target options of the `@nx/dotnet` entry of `nx.json`,
+see [tests](tests.md#coverage)). Those args assume a test project in `packages/dotnet/tests/`.
+
 ## Conventions
 
 - **Settings**: `packages/dotnet/Directory.Build.props` holds every shared setting. A `.csproj` only

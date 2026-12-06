@@ -72,3 +72,11 @@ The coverage of each project is configured in its `vite.config.mts`: provider v8
 `text-summary`, `html` and `cobertura`, into `coverage/<project path>/`. Every source file counts,
 tested or not (`include: ['**/src/**/*.ts']`, specs, `test-setup.ts` and `index.ts` excluded). The
 CI uploads the Cobertura files to Codecov ([ci-and-release.md](ci-and-release.md#codecov)).
+
+The .NET tests ([dotnet.md](dotnet.md#tests)) always collect their coverage with coverlet.MTP: the
+`test` target options of the `@nx/dotnet` plugin entry (`nx.json`) add `--coverlet` and
+`--results-directory` to `dotnet test`, and `packages/dotnet/tests/testconfig.json` sets the
+Cobertura format and the measured assemblies. Reports land in
+`coverage/packages/dotnet/<test project>/coverage.cobertura.<timestamp>.xml` (the timestamp is
+coverlet's, delete the folder to drop the old ones). Do not pass `--coverage` to a .NET test target:
+`dotnet test` rejects the unknown option.
