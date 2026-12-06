@@ -6,3 +6,10 @@
 /.angular
 pnpm-lock.yaml
 dependency-graph.svg
+
+# .NET build outputs and test results
+**/bin
+**/obj
+**/TestResults
+# Parsed by the Roslyn release tracking analyzer: keep its exact table format
+packages/dotnet/**/AnalyzerReleases.*.md

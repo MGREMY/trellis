@@ -67,6 +67,7 @@
     "@ngx-translate/http-loader": "^18.0.0",
     "@nx/angular": "24.1.0",
     "@nx/devkit": "24.1.0",
+    "@nx/dotnet": "24.1.0",
     "@nx/eslint": "24.1.0",
     "@nx/eslint-plugin": "24.1.0",
     "@nx/js": "24.1.0",

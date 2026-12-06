@@ -1,0 +1,37 @@
+<Project>
+
+    <!--
+        Settings shared by every .NET project under packages/dotnet (tests/ adds its own on top, see
+        tests/Directory.Build.props). Package versions are in Directory.Packages.props (central package management).
+    -->
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <LangVersion>default</LangVersion>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+
+        <!-- XML doc comments on every public API: a missing one fails the build -->
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <WarningsAsErrors>$(WarningsAsErrors);CS1591</WarningsAsErrors>
+    </PropertyGroup>
+
+    <!-- Package metadata. The version is the one of the npm packages (packages/angular/*/package.json) -->
+    <PropertyGroup>
+        <Version>0.25.0</Version>
+        <Authors>MGREMY</Authors>
+        <Company>MGREMY</Company>
+        <Copyright>Copyright (c) MGREMY</Copyright>
+        <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+        <PackageProjectUrl>https://doc.mgremy.xyz</PackageProjectUrl>
+        <RepositoryUrl>https://github.com/MGREMY/trellis</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+        <PackageOutputPath>$(MSBuildThisFileDirectory)../../dist/packages/dotnet</PackageOutputPath>
+    </PropertyGroup>
+
+    <!-- Nx project tags, read by @nx/dotnet -->
+    <ItemGroup>
+        <NxTag Include="dotnet"/>
+        <NxTag Include="scope:dotnet"/>
+    </ItemGroup>
+
+</Project>

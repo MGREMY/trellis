@@ -10,11 +10,12 @@ preference.
 
 ## Overview
 
-Nx monorepo publishing the `@mgremy/*` Angular libraries to npm, with their documentation site:
+Nx monorepo publishing the `@mgremy/*` Angular libraries to npm and the `MGremy.*` .NET packages to
+NuGet, with their documentation site:
 
 | Concern       | Technology                                                                        |
 | ------------- | --------------------------------------------------------------------------------- |
-| Monorepo      | Nx 23, pnpm 11 (`packageManager`), Node 22 (`.nvmrc`)                             |
+| Monorepo      | Nx 24, pnpm 11 (`packageManager`), Node 22 (`.nvmrc`)                             |
 | Framework     | Angular 22: standalone, signals, zoneless, `OnPush`                               |
 | Headless UI   | [ng-primitives](https://angularprimitives.com)                                    |
 | Styles        | Tailwind 4 (prefix `mg`, precompiled), [cva](https://cva.style) recipes           |
@@ -23,6 +24,8 @@ Nx monorepo publishing the `@mgremy/*` Angular libraries to npm, with their docu
 | Documentation | AnalogJS (static, markdown content), Shiki                                        |
 | Quality       | ESLint (Nx flat config, angular-eslint), Prettier, dependency-cruiser, commitlint |
 | Release       | Nx release (fixed versions, conventional commits), npm with provenance            |
+| .NET          | .NET 11 (`global.json`), `@nx/dotnet`, central package management, NuGet          |
+| .NET tests    | xUnit v3 on Microsoft.Testing.Platform, Shouldly, NSubstitute, Testcontainers     |
 
 ## Commands
 
@@ -30,8 +33,13 @@ Run every command from the repository root.
 
 ```bash
 pnpm install
+dotnet restore MGremy.slnx
 pnpm exec nx sync
 ```
+
+The .NET projects are inferred by `@nx/dotnet` and their targets run without restore: run
+`dotnet restore MGremy.slnx` before Nx, and again after changing a `.csproj` or a
+`Directory.*.props` (see [.NET](docs/archi/dotnet.md#commands)). Rider opens `MGremy.slnx`.
 
 Lint, typecheck, test, build (one project with `nx run <project>:<target>`, the affected ones with
 `nx affected -t ...`):
@@ -41,6 +49,7 @@ pnpm exec nx run-many -t lint typecheck test build --all
 pnpm exec nx run-many -t test --all --coverage
 pnpm run format:check
 pnpm run lint:deps
+pnpm exec nx run-many -t build test pack -p 'MGremy.*'
 ```
 
 Documentation site (http://localhost:4200):
@@ -68,6 +77,11 @@ packages/                        Published to npm, released together
     ├── ng-primitives/           @mgremy/ng-primitives: mg* directives on ng-primitives, one entry point per component
     ├── ng-primitives-extended/  @mgremy/ng-primitives-extended: loader, navbar, table
     └── plugin/                  @mgremy/plugin: Nx preset and Angular application generators
+└── dotnet/                      Published to NuGet (MGremy.slnx, see docs/archi/dotnet.md)
+    ├── MGremy.Specifications/   Composable specifications (expression trees)
+    ├── MGremy.Pagination/       Runtime types of the pagination generator (shipped in its package)
+    ├── MGremy.Pagination.Generator/  Roslyn pagination source generator
+    └── tests/                   xUnit v3 test projects and MGremy.Tests.Shared
 apps/
 └── documentation/               Documentation site (doc.mgremy.xyz)
 tools/
@@ -88,10 +102,12 @@ documentation (app) ──► ng-primitives-extended ──► ng-primitives ─
         ├──► core               └──────────────────────────────────────┘
         └──► (sync generator output in tmp/)
 plugin, trellis-plugin (tooling) ──► tooling only
+MGremy.Pagination.Generator ──► MGremy.Pagination (packed in its lib/)   MGremy.Specifications (alone)
 ```
 
 - Nx tags enforce the layers (`eslint.config.mjs`): `app` → `ui`, `core`; `ui` → `ui`; `core` →
-  `core`; `tooling` → `tooling`.
+  `core`; `tooling` → `tooling`; `dotnet` → `dotnet` (`NxTag` items of
+  `packages/dotnet/Directory.Build.props`).
 - dependency-cruiser (`pnpm run lint:deps`) adds the folder rules: no cycle, packages and tools
   never import an app, an entry point uses another one through `@mgremy/<package>/<entry-point>`
   only (never its `src/lib`), apps never import package internals.
@@ -103,17 +119,18 @@ plugin, trellis-plugin (tooling) ──► tooling only
 Read the matching file before working on a topic. They are plain Markdown, written for humans as
 much as for agents.
 
-| Read before...                                                                                 | File                                              |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| adding a package or an entry point, changing a `package.json`, `ng-package.json` or a peer dep | [libraries.md](docs/archi/libraries.md)           |
-| writing or changing a style recipe, the library CSS, the dark mode or an animation             | [styles.md](docs/archi/styles.md)                 |
-| choosing a color or a shade, adding a variant, changing the colors                             | [palette.md](docs/archi/palette.md)               |
-| adding or changing an `mg*` directive, its config, its inputs or a component part              | [components.md](docs/archi/components.md)         |
-| touching a service, a guard, a pipe or any entry point of `@mgremy/core`                       | [core.md](docs/archi/core.md)                     |
-| changing the preset or the application generator, or their templates                           | [plugin.md](docs/archi/plugin.md)                 |
-| working on the documentation site, its pages, the playgrounds or the metadata generator        | [documentation.md](docs/archi/documentation.md)   |
-| writing a test, changing the test setup or the coverage                                        | [tests.md](docs/archi/tests.md)                   |
-| changing a GitHub workflow, Codecov, the release or the publication                            | [ci-and-release.md](docs/archi/ci-and-release.md) |
+| Read before...                                                                                  | File                                              |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| adding a package or an entry point, changing a `package.json`, `ng-package.json` or a peer dep  | [libraries.md](docs/archi/libraries.md)           |
+| writing or changing a style recipe, the library CSS, the dark mode or an animation              | [styles.md](docs/archi/styles.md)                 |
+| choosing a color or a shade, adding a variant, changing the colors                              | [palette.md](docs/archi/palette.md)               |
+| adding or changing an `mg*` directive, its config, its inputs or a component part               | [components.md](docs/archi/components.md)         |
+| touching a service, a guard, a pipe or any entry point of `@mgremy/core`                        | [core.md](docs/archi/core.md)                     |
+| changing the preset or the application generator, or their templates                            | [plugin.md](docs/archi/plugin.md)                 |
+| working on the documentation site, its pages, the playgrounds or the metadata generator         | [documentation.md](docs/archi/documentation.md)   |
+| writing a test, changing the test setup or the coverage                                         | [tests.md](docs/archi/tests.md)                   |
+| changing a GitHub workflow, Codecov, the release or the publication                             | [ci-and-release.md](docs/archi/ci-and-release.md) |
+| adding or changing a .NET package, its tests, a `Directory.*.props` or the pagination generator | [dotnet.md](docs/archi/dotnet.md)                 |
 
 The [documentation site](apps/documentation/src/content) is the user-facing documentation
 (installation, usage of each library, component pages).
@@ -172,6 +189,8 @@ The essentials, always applicable. Details and recipes are in [tests.md](docs/ar
   `[--ng-icon__color:...]`, not `text-*` ([styles](docs/archi/styles.md#pitfalls)).
 - A new entry point needs its path in `tsconfig.base.json`, or the other projects cannot import it
   ([libraries](docs/archi/libraries.md#adding-an-entry-point)).
+- .NET targets fail with `NETSDK1004` when `dotnet restore MGremy.slnx` was not run
+  ([.NET](docs/archi/dotnet.md#pitfalls)).
 
 <!-- nx configuration start-->
 <!-- Leave the start & end comments to automatically receive updates. -->
