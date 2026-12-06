@@ -4,15 +4,18 @@ import { injectPopoverState, NgpPopover, providePopoverState } from 'ng-primitiv
 
 import { computed, Directive, input } from '@angular/core';
 
+/** Default values of the popover inputs, overridable through the application config */
 export type MgPopoverConfig = {
   variant: PopoverVariant;
 };
 
+/** Provides and injects the popover config. Provide it to change the default values for a scope; inject it to read the values in effect */
 export const [provideMgPopoverConfig, injectMgPopoverConfig] = createMgConfig<MgPopoverConfig>(
   'popover',
   { variant: 'default' }
 );
 
+/** Root of the popover: a floating panel anchored to its trigger */
 @Directive({
   selector: '[mgPopover]',
   providers: [providePopoverState()],

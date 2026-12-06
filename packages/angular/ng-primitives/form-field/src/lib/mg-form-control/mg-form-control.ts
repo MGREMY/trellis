@@ -5,6 +5,7 @@ import { NgpFormControl } from 'ng-primitives/form-field';
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Form control of a form field, linked to its label, description and errors */
 @Directive({
   selector: '[mgFormControl]',
   host: {

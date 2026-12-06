@@ -85,6 +85,12 @@ export class PaginationContainer<TResult> {
   }
 }
 
+/**
+ * Creates a `PaginationContainer` loading pages of `TResult`.
+ *
+ * @param resourceOpts - Options of the underlying resource, without `params` (managed by the container)
+ * @returns The pagination container
+ */
 export function paginationContainer<TResult>(
   resourceOpts: Omit<
     RxResourceOptions<PaginationResponse<TResult>, PaginationRequest<TResult> | undefined>,

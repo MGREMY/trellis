@@ -14,6 +14,13 @@ function normalizeOptions(schema: PresetGeneratorSchema): NormalizedOptions {
   };
 }
 
+/**
+ * Generates a new Nx workspace configured for @mgremy Angular applications.
+ *
+ * @param tree The file tree of the workspace.
+ * @param options The generator options.
+ * @returns A callback that installs the dependencies and formats the workspace.
+ */
 export async function presetGenerator(tree: Tree, options: PresetGeneratorSchema) {
   const tasks: GeneratorCallback[] = [];
   const normalizedOptions = normalizeOptions(options);

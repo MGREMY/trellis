@@ -7,16 +7,19 @@ import { computed, Directive, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ControlValueAccessor } from '@angular/forms';
 
+/** Default values of the input otp inputs, overridable through the application config */
 export type MgInputOtpConfig = {
   variant: InputOtpVariant;
   size: InputOtpSize;
 };
 
+/** Provides and injects the input otp config. Provide it to change the default values for a scope; inject it to read the values in effect */
 export const [provideMgInputOtpConfig, injectMgInputOtpConfig] = createMgConfig<MgInputOtpConfig>(
   'input-otp',
   { variant: 'default', size: 'md' }
 );
 
+/** Root of the one-time password input, usable with Angular forms */
 @Directive({
   selector: '[mgInputOtp]',
   providers: [provideInputOtpState(), provideValueAccessor(MgInputOtp)],
@@ -80,14 +83,17 @@ export class MgInputOtp implements ControlValueAccessor {
       });
   }
 
+  /** Sets the value of the control from the Angular form. */
   writeValue(value: string | null | undefined): void {
     this.state().updateValue(value ?? '');
   }
 
+  /** Registers the callback to call when the value changes. */
   registerOnChange(fn: ChangeFn<string>): void {
     this.onChange = fn;
   }
 
+  /** Registers the callback to call when the control is touched. */
   registerOnTouched(fn: TouchedFn): void {
     this.onTouched = fn;
   }

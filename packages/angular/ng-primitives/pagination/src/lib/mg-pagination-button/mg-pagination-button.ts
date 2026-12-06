@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Button going to a given page of a pagination */
 @Directive({
   selector: '[mgPaginationButton]',
   providers: [providePaginationButtonState()],

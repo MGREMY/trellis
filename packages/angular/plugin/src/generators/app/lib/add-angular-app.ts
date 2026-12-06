@@ -11,6 +11,12 @@ import { getWorkspaceLayout, Tree } from '@nx/devkit';
 
 type ApplicationSchema = Parameters<typeof applicationGenerator>[1];
 
+/**
+ * Generates the base Angular application (standalone, zoneless, esbuild, Vitest).
+ *
+ * @param tree The file tree of the workspace.
+ * @param options The normalized generator options.
+ */
 export async function addAngularApp(tree: Tree, options: NormalizedOptions) {
   // eslint-disable-next-line @typescript-eslint/ban-ts-comment
   // @ts-ignore

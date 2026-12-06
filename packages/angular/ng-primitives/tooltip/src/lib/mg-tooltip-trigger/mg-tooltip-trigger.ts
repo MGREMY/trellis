@@ -6,6 +6,7 @@ import {
 
 import { Directive } from '@angular/core';
 
+/** Element that shows a tooltip on hover or focus */
 @Directive({
   selector: '[mgTooltipTrigger]',
   providers: [provideTooltipTriggerState()],

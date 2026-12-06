@@ -10,6 +10,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Calendar grid of a date picker */
 @Directive({
   selector: '[mgDatePickerGrid]',
   providers: [provideDatePickerGridState()],

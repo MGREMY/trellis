@@ -3,6 +3,7 @@ import { injectPasswordState, NgpPassword, providePasswordState } from 'ng-primi
 
 import { computed, Directive } from '@angular/core';
 
+/** Root of the password field: an input whose content can be revealed */
 @Directive({
   selector: '[mgPassword]',
   providers: [providePasswordState()],

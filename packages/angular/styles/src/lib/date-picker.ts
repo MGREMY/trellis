@@ -249,7 +249,11 @@ export const datePickerDateButton = cva(
   }
 );
 
+/** Props accepted by the `datePicker` recipe */
 export type DatePickerVariants = VariantProps<typeof datePicker>;
+/** Allowed values of the `variant` prop of the `datePicker` recipe */
 export type DatePickerVariant = NonNullable<DatePickerVariants['variant']>;
+/** Props accepted by the `dateRangePicker` recipe */
 export type DateRangePickerVariants = VariantProps<typeof dateRangePicker>;
+/** Allowed values of the `variant` prop of the `dateRangePicker` recipe */
 export type DateRangePickerVariant = NonNullable<DateRangePickerVariants['variant']>;

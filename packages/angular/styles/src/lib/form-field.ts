@@ -106,5 +106,7 @@ export const inputGroupAddon = cva(
   }
 );
 
+/** Props accepted by the `formField` recipe */
 export type FormFieldVariants = VariantProps<typeof formField>;
+/** Allowed values of the `variant` prop of the `formField` recipe */
 export type FormFieldVariant = NonNullable<FormFieldVariants['variant']>;

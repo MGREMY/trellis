@@ -5,6 +5,7 @@ import { NgpComboboxOption } from 'ng-primitives/combobox';
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Selectable option of a combobox */
 @Directive({
   selector: '[mgComboboxOption]',
   host: {

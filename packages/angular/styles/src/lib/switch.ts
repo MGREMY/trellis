@@ -72,5 +72,7 @@ export const switchThumb = cva(
   }
 );
 
+/** Props accepted by the `switchRoot` recipe */
 export type SwitchVariants = VariantProps<typeof switchRoot>;
+/** Allowed values of the `variant` prop of the `switch` recipe */
 export type SwitchVariant = NonNullable<SwitchVariants['variant']>;

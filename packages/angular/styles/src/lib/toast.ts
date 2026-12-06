@@ -48,5 +48,7 @@ export const toast = cva(
   }
 );
 
+/** Props accepted by the `toast` recipe */
 export type ToastVariants = VariantProps<typeof toast>;
+/** Allowed values of the `variant` prop of the `toast` recipe */
 export type ToastVariant = NonNullable<ToastVariants['variant']>;

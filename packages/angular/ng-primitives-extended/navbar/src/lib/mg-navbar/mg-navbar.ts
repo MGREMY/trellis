@@ -3,15 +3,18 @@ import { navbar, type NavbarVariant } from '@mgremy/styles';
 
 import { booleanAttribute, computed, Directive, input } from '@angular/core';
 
+/** Default values of the navbar, provided with {@link provideMgNavbarConfig}. */
 export type MgNavbarConfig = {
   variant: NavbarVariant;
 };
 
+/** Provides and injects the navbar configuration (`variant`). */
 export const [provideMgNavbarConfig, injectMgNavbarConfig] = createMgConfig<MgNavbarConfig>(
   'navbar',
   { variant: 'default' }
 );
 
+/** Navigation bar grouping a collapsible content and its items. */
 @Directive({
   selector: '[mgNavbar], nav[mgNavbar]',
   providers: [],

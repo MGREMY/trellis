@@ -22,5 +22,7 @@ export const input = cva(
   }
 );
 
+/** Props accepted by the `input` recipe */
 export type InputVariants = VariantProps<typeof input>;
+/** Allowed values of the `variant` prop of the `input` recipe */
 export type InputVariant = NonNullable<InputVariants['variant']>;

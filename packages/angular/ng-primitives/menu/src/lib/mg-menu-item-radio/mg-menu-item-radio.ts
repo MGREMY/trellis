@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Menu item selectable within a radio group */
 @Directive({
   selector: '[mgMenuItemRadio]',
   providers: [provideMenuItemRadioState()],

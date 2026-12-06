@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Description of a dialog, announced to assistive technologies */
 @Directive({
   selector: '[mgDialogDescription]',
   providers: [provideDialogDescriptionState()],

@@ -17,6 +17,7 @@ type FormItems<T> = [T] extends [boolean | number | string | null | undefined | 
     ? FormArray<FormItems<U>>
     : FormGroup<FormType<T>>;
 
+/** Typed form model matching `T`: a `FormGroup` of the non-function properties, a `FormArray` for arrays and a `FormControl` for primitives and dates. */
 export type FormType<T> = {
   [K in keyof ExcludeFuncType<T>]: FormItems<T[K]>;
 };

@@ -7,10 +7,12 @@ import { computed, Directive, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ControlValueAccessor } from '@angular/forms';
 
+/** Default values of the switch inputs, overridable through the application config */
 export type MgSwitchConfig = {
   variant: SwitchVariant;
 };
 
+/** Provides and injects the switch config. Provide it to change the default values for a scope; inject it to read the values in effect */
 export const [provideMgSwitchConfig, injectMgSwitchConfig] = createMgConfig<MgSwitchConfig>(
   'switch',
   { variant: 'default' }

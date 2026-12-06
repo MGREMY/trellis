@@ -4,6 +4,12 @@ import { generateFiles, getWorkspaceLayout, joinPathFragments, type Tree } from 
 
 import { readFileSync } from 'fs';
 
+/**
+ * Adds the @mgremy setup to the application: styles, font and minimal root component.
+ *
+ * @param tree The file tree of the workspace.
+ * @param options The normalized generator options.
+ */
 export function addMgremy(tree: Tree, options: NormalizedOptions) {
   const appDir = joinPathFragments(getWorkspaceLayout(tree).appsDir, options.name);
 

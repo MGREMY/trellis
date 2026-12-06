@@ -4,6 +4,7 @@ import { tableFooter } from '@mgremy/styles';
 
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 
+/** Footer row of a table, following the table variant. */
 @Component({
   selector: 'mg-table-footer, tr[mgTableFooter]',
   imports: [],

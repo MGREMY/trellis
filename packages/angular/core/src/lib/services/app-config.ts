@@ -3,10 +3,14 @@ import { RUNTIME_CONFIG } from './runtime-config';
 
 import { inject, Injectable, InjectionToken, Provider, Type } from '@angular/core';
 
+/** Injection token of the configuration service. */
 export const CONFIG_SERVICE = new InjectionToken<IConfigService>('CONFIG_SERVICE');
 
+/** Application configuration. */
 export interface IConfigService {
+  /** Base URL of the API */
   get apiUrl(): string;
+  /** Language used when the user has not chosen one */
   get defaultLanguage(): string;
 }
 
@@ -29,6 +33,12 @@ export class ConfigService implements IConfigService {
   }
 }
 
+/**
+ * Provides the configuration service.
+ *
+ * @param options.service - Custom implementation, `ConfigService` by default
+ * @returns The providers
+ */
 export function provideConfig(options?: { service?: Type<IConfigService> }): Provider[] {
   return [{ provide: CONFIG_SERVICE, useClass: options?.service ?? ConfigService }];
 }

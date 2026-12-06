@@ -102,7 +102,11 @@ export const dialogDescription = cva('mg:group/dialog-description mg:m-0 mg:text
   },
 });
 
+/** Props accepted by the `dialogOverlay` recipe */
 export type DialogOverlayVariants = VariantProps<typeof dialogOverlay>;
+/** Allowed values of the `mode` prop of the `dialogOverlay` recipe */
 export type DialogOverlayMode = NonNullable<DialogOverlayVariants['mode']>;
+/** Allowed values of the `variant` prop of the `dialogOverlay` recipe */
 export type DialogOverlayVariant = NonNullable<DialogOverlayVariants['variant']>;
+/** Allowed values of the `position` prop of the `dialogOverlay` recipe */
 export type DialogOverlayPosition = NonNullable<DialogOverlayVariants['position']>;

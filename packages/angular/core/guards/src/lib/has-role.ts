@@ -8,7 +8,9 @@ import {
   RouterStateSnapshot,
 } from '@angular/router';
 
+/** Route data read by `hasRoleGuard`, under the `hasRoleGuard` key. */
 export type HasRoleGuardData = {
+  /** Roles to check */
   roles: string[];
   /** `any` (default): at least one of the roles; `all`: every role */
   mode?: 'all' | 'any' | undefined;

@@ -73,5 +73,7 @@ export const navbarItem = cva(
   }
 );
 
+/** Props accepted by the `navbar` recipe */
 export type NavbarVariants = VariantProps<typeof navbar>;
+/** Allowed values of the `variant` prop of the `navbar` recipe */
 export type NavbarVariant = NonNullable<NavbarVariants['variant']>;

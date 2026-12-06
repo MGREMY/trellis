@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Current page, the last element of a breadcrumb */
 @Directive({
   selector: '[mgBreadcrumbPage]',
   providers: [provideBreadcrumbPageState()],

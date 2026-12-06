@@ -6,10 +6,12 @@ import { ChangeFn, provideValueAccessor, TouchedFn } from 'ng-primitives/utils';
 import { computed, Directive, input } from '@angular/core';
 import { ControlValueAccessor } from '@angular/forms';
 
+/** Default values of the combobox inputs, overridable through the application config */
 export type MgComboboxConfig = {
   variant: ComboboxVariant;
 };
 
+/** Provides and injects the combobox config. Provide it to change the default values for a scope; inject it to read the values in effect */
 export const [provideMgComboboxConfig, injectMgComboboxConfig] = createMgConfig<MgComboboxConfig>(
   'combobox',
   {
@@ -17,6 +19,7 @@ export const [provideMgComboboxConfig, injectMgComboboxConfig] = createMgConfig<
   }
 );
 
+/** Root of the combobox: an input with a list of options to pick from, usable with Angular forms */
 @Directive({
   selector: '[mgCombobox]',
   providers: [provideComboboxState(), provideValueAccessor(MgCombobox)],
@@ -70,18 +73,22 @@ export class MgCombobox<T> implements ControlValueAccessor {
       .subscribe((value) => this.onChangeFn?.(value));
   }
 
+  /** Sets the value of the control from the Angular form. */
   writeValue(value: T): void {
     this.state().value.set(value);
   }
 
+  /** Registers the callback to call when the value changes. */
   registerOnChange(fn: ChangeFn<T>): void {
     this.onChangeFn = fn;
   }
 
+  /** Registers the callback to call when the control is touched. */
   registerOnTouched(fn: TouchedFn): void {
     this.onTouchedFn = fn;
   }
 
+  /** Sets the disabled state of the control from the Angular form. */
   setDisabledState(value: boolean): void {
     this.state().disabled.set(value);
   }

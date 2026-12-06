@@ -1,10 +1,12 @@
 import baseConfig from '../../../eslint.config.mjs';
 import angular from '../../../tools/eslint/angular.config.mjs';
+import jsdoc from '../../../tools/eslint/jsdoc.config.mjs';
 
 import tseslint from 'typescript-eslint';
 
 export default [
   ...baseConfig,
+  ...jsdoc,
   ...angular,
   {
     files: ['**/*.ts'],

@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Link to an ancestor page in a breadcrumb */
 @Directive({
   selector: '[mgBreadcrumbLink]',
   providers: [provideBreadcrumbLinkState()],

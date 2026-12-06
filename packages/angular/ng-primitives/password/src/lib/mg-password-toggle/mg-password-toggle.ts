@@ -7,6 +7,7 @@ import {
 
 import { computed, Directive } from '@angular/core';
 
+/** Button that shows or hides the password */
 @Directive({
   selector: '[mgPasswordToggle]',
   providers: [providePasswordToggleState()],

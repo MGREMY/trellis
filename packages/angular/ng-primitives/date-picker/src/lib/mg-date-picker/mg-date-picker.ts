@@ -11,15 +11,18 @@ import { computed, Directive, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ControlValueAccessor } from '@angular/forms';
 
+/** Default values of the date picker inputs, overridable through the application config */
 export type MgDatePickerConfig = {
   variant: DatePickerVariant;
 };
 
+/** Provides and injects the date picker config. Provide it to change the default values for a scope; inject it to read the values in effect */
 export const [provideMgDatePickerConfig, injectMgDatePickerConfig] =
   createMgConfig<MgDatePickerConfig>('date-picker', {
     variant: 'default',
   });
 
+/** Root of the date picker: a calendar to select a date, usable with Angular forms */
 @Directive({
   selector: '[mgDatePicker]',
   providers: [provideDatePickerState(), provideValueAccessor(MgDatePicker)],
@@ -71,18 +74,22 @@ export class MgDatePicker<T = Date> implements ControlValueAccessor {
       .subscribe((value) => this.onChangedFn?.(value));
   }
 
+  /** Sets the value of the control from the Angular form. */
   writeValue(value: T): void {
     this.state().select(value, false, { emit: false });
   }
 
+  /** Registers the callback to call when the value changes. */
   registerOnChange(fn: ChangeFn<T | undefined>): void {
     this.onChangedFn = fn;
   }
 
+  /** Registers the callback to call when the control is touched. */
   registerOnTouched(fn: TouchedFn): void {
     this.onTouchedFn = fn;
   }
 
+  /** Sets the disabled state of the control from the Angular form. */
   setDisabledState(isDisabled: boolean): void {
     this.state().setDisabled(isDisabled);
   }

@@ -126,5 +126,7 @@ export const numberFieldDecrement = cva(
   }
 );
 
+/** Props accepted by the `numberField` recipe */
 export type NumberFieldVariants = VariantProps<typeof numberField>;
+/** Allowed values of the `variant` prop of the `numberField` recipe */
 export type NumberFieldVariant = NonNullable<NumberFieldVariants['variant']>;

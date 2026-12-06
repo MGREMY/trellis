@@ -5,6 +5,7 @@ import { injectMenuItemState, NgpMenuItem, provideMenuItemState } from 'ng-primi
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Item of a menu that triggers an action */
 @Directive({
   selector: '[mgMenuItem]',
   providers: [provideMenuItemState()],

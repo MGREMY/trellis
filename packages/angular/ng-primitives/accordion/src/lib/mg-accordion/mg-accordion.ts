@@ -4,10 +4,12 @@ import { injectAccordionState, NgpAccordion, provideAccordionState } from 'ng-pr
 
 import { computed, Directive, input } from '@angular/core';
 
+/** Default values of the accordion inputs, overridable through the application config */
 export type MgAccordionConfig = {
   variant: AccordionVariant;
 };
 
+/** Provides and injects the accordion config. Provide it to change the default values for a scope; inject it to read the values in effect */
 export const [provideMgAccordionConfig, injectMgAccordionConfig] =
   createMgConfig<MgAccordionConfig>('accordion', { variant: 'default' });
 

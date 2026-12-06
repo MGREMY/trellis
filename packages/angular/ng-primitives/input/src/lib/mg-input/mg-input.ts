@@ -4,10 +4,12 @@ import { injectInputState, NgpInput, provideInputState } from 'ng-primitives/inp
 
 import { computed, Directive, input } from '@angular/core';
 
+/** Default values of the input inputs, overridable through the application config */
 export type MgInputConfig = {
   variant: InputVariant;
 };
 
+/** Provides and injects the input config. Provide it to change the default values for a scope; inject it to read the values in effect */
 export const [provideMgInputConfig, injectMgInputConfig] = createMgConfig<MgInputConfig>('input', {
   variant: 'default',
 });

@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Button that opens and closes its accordion item */
 @Directive({
   selector: '[mgAccordionTrigger]',
   providers: [provideAccordionTriggerState()],

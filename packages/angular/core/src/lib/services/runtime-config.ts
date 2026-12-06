@@ -23,12 +23,18 @@ export const ZRuntimeConfig = z.object({
   DEFAULT_LANGUAGE: ZRuntimeValue,
 });
 
+/** Runtime configuration values, as validated by `ZRuntimeConfig`. */
 export type RuntimeConfig = z.infer<typeof ZRuntimeConfig>;
 
+/** Injection token of the runtime configuration, optional. */
 export const RUNTIME_CONFIG = new InjectionToken<RuntimeConfig>('RUNTIME_CONFIG');
 
 /**
  * Loads and validates the runtime configuration, before bootstrapping the application.
+ *
+ * @param url - Location of the configuration file, `assets/config.json` by default
+ * @returns The validated configuration
+ * @throws When the file cannot be loaded (non-2xx response) or does not match `ZRuntimeConfig`
  *
  * @example
   loadRuntimeConfig()
@@ -50,6 +56,12 @@ export async function loadRuntimeConfig(url = 'assets/config.json'): Promise<Run
   return ZRuntimeConfig.parse(await response.json());
 }
 
+/**
+ * Provides the runtime configuration loaded by `loadRuntimeConfig`.
+ *
+ * @param value - The runtime configuration
+ * @returns The provider
+ */
 export function provideRuntimeConfig(value: RuntimeConfig): ValueProvider {
   return { provide: RUNTIME_CONFIG, useValue: value };
 }

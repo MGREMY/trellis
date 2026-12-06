@@ -40,6 +40,13 @@ function normalizeOptions(schema: AppGeneratorSchema): NormalizedOptions {
   };
 }
 
+/**
+ * Generates an Angular application wired to the @mgremy libraries and ready to run behind the BFF gateway.
+ *
+ * @param tree The file tree of the workspace.
+ * @param options The generator options.
+ * @returns A callback that installs the dependencies and formats the workspace.
+ */
 export async function appGenerator(tree: Tree, options: AppGeneratorSchema) {
   const tasks: GeneratorCallback[] = [];
   const normalizedOptions = normalizeOptions(options);

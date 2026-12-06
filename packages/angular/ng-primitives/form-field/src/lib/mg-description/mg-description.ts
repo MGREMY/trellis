@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Help text describing a form control */
 @Directive({
   selector: '[mgDescription]',
   providers: [provideDescriptionState()],

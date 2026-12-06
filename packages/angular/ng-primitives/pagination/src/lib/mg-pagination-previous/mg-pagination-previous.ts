@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Button going to the previous page of a pagination */
 @Directive({
   selector: '[mgPaginationPrevious]',
   providers: [providePaginationPreviousState()],

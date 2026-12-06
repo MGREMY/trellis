@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Separator displayed between two breadcrumb items */
 @Directive({
   selector: '[mgBreadcrumbSeparator]',
   providers: [provideBreadcrumbSeparatorState()],

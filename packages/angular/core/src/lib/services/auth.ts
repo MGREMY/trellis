@@ -14,7 +14,9 @@ import {
 } from '@angular/core';
 import { catchError, map, Observable, of, tap } from 'rxjs';
 
+/** Injection token of the authentication service. */
 export const AUTH_SERVICE = new InjectionToken<IAuthService>('AUTH_SERVICE');
+/** Injection token of the BFF endpoints (`AuthConfig`). */
 export const AUTH_CONFIG = new InjectionToken<AuthConfig>('AUTH_CONFIG');
 
 /** BFF endpoints. The session lives in an HttpOnly cookie handled by the BFF: the browser never sees a token. */
@@ -35,25 +37,37 @@ export interface BffUser {
   logoutUrl: string;
 }
 
+/** Authentication state of the user, backed by the BFF session. */
 export interface IAuthService {
+  /** The session's user, `undefined` when anonymous */
   readonly user: Signal<BffUser | undefined>;
+  /** Whether a user is signed in */
   readonly isAuthenticated: Signal<boolean>;
 
   /** Loads the session's user; called by an app initializer, never errors */
   init(): Observable<void>;
 
+  /**
+   * Tells whether the user has the given role(s). Always `false` for an anonymous user.
+   *
+   * @param roles - A role, or the roles to check
+   * @param mode - `any` (default): at least one role; `all`: every role
+   * @returns `true` when the check passes
+   */
   hasRoles(roles: string): boolean;
   hasRoles(roles: string[], mode: 'any' | 'all'): boolean;
 
   /** Redirects to the BFF login, coming back to `routerUrl` (an app route) or, by default, to the current page */
   login(routerUrl?: string): void;
 
+  /** Redirects to the BFF logout; does nothing when anonymous */
   logout(): void;
 
   /** Forgets the user without calling the BFF (e.g. after a 401 from the API) */
   clear(): void;
 }
 
+/** Default `IAuthService`, backed by the BFF session. */
 @Injectable()
 export class AuthService implements IAuthService {
   private readonly _http = inject(HttpClient);
@@ -85,8 +99,11 @@ export class AuthService implements IAuthService {
     );
   }
 
+  /** @inheritdoc */
   hasRoles(roles: string): boolean;
+  /** @inheritdoc */
   hasRoles(roles: string[], mode: 'any' | 'all'): boolean;
+  /** @inheritdoc */
   hasRoles(roles: string | string[], mode: 'any' | 'all' = 'any'): boolean {
     const userRoles = this._user()?.roles ?? [];
 
@@ -99,6 +116,7 @@ export class AuthService implements IAuthService {
       : roles.every((role) => userRoles.includes(role));
   }
 
+  /** @inheritdoc */
   login(routerUrl?: string): void {
     const location = this._document.location;
     const returnUrl =
@@ -109,11 +127,13 @@ export class AuthService implements IAuthService {
     location.href = `${this._config.loginUrl}?returnUrl=${encodeURIComponent(returnUrl)}`;
   }
 
+  /** @inheritdoc */
   logout(): void {
     const user = this._user();
     if (user) this._document.location.href = user.logoutUrl;
   }
 
+  /** @inheritdoc */
   clear(): void {
     this._user.set(undefined);
   }

@@ -5,6 +5,7 @@ import { NgpInputOtpSlot } from 'ng-primitives/input-otp';
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Visual slot displaying one character of a one-time password */
 @Directive({
   selector: '[mgInputOtpSlot]',
   providers: [],

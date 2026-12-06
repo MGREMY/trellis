@@ -86,5 +86,7 @@ export const submenuTrigger = cva('mg:group/submenu-trigger', {
   },
 });
 
+/** Props accepted by the `menu` recipe */
 export type MenuVariants = VariantProps<typeof menu>;
+/** Allowed values of the `variant` prop of the `menu` recipe */
 export type MenuVariant = NonNullable<MenuVariants['variant']>;

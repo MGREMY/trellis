@@ -5,6 +5,7 @@ import { NgpMenuItemIndicator } from 'ng-primitives/menu';
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Indicator displayed when a checkbox or radio menu item is selected */
 @Directive({
   selector: '[mgMenuItemIndicator]',
   host: {

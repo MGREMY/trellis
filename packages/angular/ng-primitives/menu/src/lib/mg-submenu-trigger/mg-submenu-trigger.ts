@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Menu item that opens a nested menu */
 @Directive({
   selector: '[mgSubmenuTrigger]',
   providers: [provideSubmenuTriggerState()],

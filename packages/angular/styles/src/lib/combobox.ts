@@ -137,5 +137,7 @@ export const comboboxOption = cva(
   }
 );
 
+/** Props accepted by the `combobox` recipe */
 export type ComboboxVariants = VariantProps<typeof combobox>;
+/** Allowed values of the `variant` prop of the `combobox` recipe */
 export type ComboboxVariant = NonNullable<ComboboxVariants['variant']>;

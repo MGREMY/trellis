@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Marker standing for the hidden items of a breadcrumb */
 @Directive({
   selector: '[mgBreadcrumbEllipsis]',
   providers: [provideBreadcrumbEllipsisState()],

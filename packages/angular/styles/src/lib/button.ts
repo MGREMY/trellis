@@ -82,6 +82,9 @@ export const button = cva(
   }
 );
 
+/** Props accepted by the `button` recipe */
 export type ButtonVariants = VariantProps<typeof button>;
+/** Allowed values of the `variant` prop of the `button` recipe */
 export type ButtonVariant = NonNullable<ButtonVariants['variant']>;
+/** Allowed values of the `size` prop of the `button` recipe */
 export type ButtonSize = NonNullable<ButtonVariants['size']>;

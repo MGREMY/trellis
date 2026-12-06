@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Content shown in an avatar while its image is loading or when it failed to load */
 @Directive({
   selector: '[mgAvatarFallback]',
   providers: [provideAvatarFallbackState()],

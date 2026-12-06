@@ -5,6 +5,7 @@ import { NgpInputOtpInput } from 'ng-primitives/input-otp';
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Hidden input receiving the typed characters of a one-time password */
 @Directive({
   selector: '[mgInputOtpInput]',
   providers: [],

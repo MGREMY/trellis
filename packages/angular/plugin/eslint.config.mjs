@@ -1,9 +1,11 @@
 import baseConfig from '../../../eslint.config.mjs';
+import jsdoc from '../../../tools/eslint/jsdoc.config.mjs';
 
 import jsonParser from 'jsonc-eslint-parser';
 
 export default [
   ...baseConfig,
+  ...jsdoc,
   {
     files: ['**/*.ts'],
     rules: {

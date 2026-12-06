@@ -3,6 +3,7 @@ import { injectTooltipState, NgpTooltip, provideTooltipState } from 'ng-primitiv
 
 import { computed, Directive } from '@angular/core';
 
+/** Root of the tooltip: a short hint displayed next to its trigger */
 @Directive({
   selector: '[mgTooltip]',
   providers: [provideTooltipState()],

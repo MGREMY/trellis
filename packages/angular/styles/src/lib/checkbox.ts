@@ -66,6 +66,9 @@ export const checkbox = cva(
   }
 );
 
+/** Props accepted by the `checkbox` recipe */
 export type CheckboxVariants = VariantProps<typeof checkbox>;
+/** Allowed values of the `variant` prop of the `checkbox` recipe */
 export type CheckboxVariant = NonNullable<CheckboxVariants['variant']>;
+/** Allowed values of the `size` prop of the `checkbox` recipe */
 export type CheckboxSize = NonNullable<CheckboxVariants['size']>;

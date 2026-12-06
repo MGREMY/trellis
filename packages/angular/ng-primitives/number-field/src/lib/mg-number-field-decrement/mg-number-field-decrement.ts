@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Button that decreases the value of a number field */
 @Directive({
   selector: '[mgNumberFieldDecrement]',
   providers: [provideNumberFieldDecrementState()],

@@ -51,5 +51,7 @@ export const tableFooter = cva('mg:group/table-footer mg:border-t mg:font-medium
   },
 });
 
+/** Props accepted by the `table` recipe */
 export type TableVariants = VariantProps<typeof table>;
+/** Allowed values of the `variant` prop of the `table` recipe */
 export type TableVariant = NonNullable<TableVariants['variant']>;

@@ -99,6 +99,9 @@ export const inputOtpSlot = cva(
   }
 );
 
+/** Props accepted by the `inputOtp` recipe */
 export type InputOtpVariants = VariantProps<typeof inputOtp>;
+/** Allowed values of the `variant` prop of the `inputOtp` recipe */
 export type InputOtpVariant = NonNullable<InputOtpVariants['variant']>;
+/** Allowed values of the `size` prop of the `inputOtp` recipe */
 export type InputOtpSize = NonNullable<InputOtpVariants['size']>;

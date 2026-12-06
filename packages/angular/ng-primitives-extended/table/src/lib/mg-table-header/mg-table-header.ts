@@ -4,6 +4,7 @@ import { tableHeader } from '@mgremy/styles';
 
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 
+/** Header row of a table, following the table variant. */
 @Component({
   selector: 'mg-table-header, tr[mgTableHeader]',
   imports: [],

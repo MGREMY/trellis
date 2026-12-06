@@ -7,6 +7,7 @@ import {
 
 import { computed, Directive } from '@angular/core';
 
+/** Arrow of a tooltip pointing at its trigger */
 @Directive({
   selector: '[mgTooltipArrow]',
   providers: [provideTooltipArrowState()],

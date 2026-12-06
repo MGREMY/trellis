@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Item of an accordion: a trigger and the content it reveals */
 @Directive({
   selector: '[mgAccordionItem]',
   providers: [provideAccordionItemState()],

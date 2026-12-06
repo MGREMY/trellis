@@ -6,6 +6,7 @@ import {
 
 import { Directive } from '@angular/core';
 
+/** Input of a password field */
 @Directive({
   selector: '[mgPasswordInput]',
   providers: [providePasswordInputState()],

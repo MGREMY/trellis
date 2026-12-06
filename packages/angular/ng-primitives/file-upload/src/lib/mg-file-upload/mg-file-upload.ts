@@ -8,13 +8,16 @@ import {
 
 import { computed, Directive, input } from '@angular/core';
 
+/** Default values of the file upload inputs, overridable through the application config */
 export type MgFileUploadConfig = {
   variant: FileUploadVariant;
 };
 
+/** Provides and injects the file upload config. Provide it to change the default values for a scope; inject it to read the values in effect */
 export const [provideMgFileUploadConfig, injectMgFileUploadConfig] =
   createMgConfig<MgFileUploadConfig>('file-upload', { variant: 'default' });
 
+/** Root of the file upload: selects files by browsing or by drag and drop */
 @Directive({
   selector: '[mgFileUpload]',
   providers: [provideFileUploadState()],

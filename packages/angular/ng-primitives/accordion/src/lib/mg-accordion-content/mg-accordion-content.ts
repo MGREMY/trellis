@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Collapsible panel of an accordion item, shown when the item is open */
 @Directive({
   selector: '[mgAccordionContent]',
   providers: [provideAccordionContentState()],

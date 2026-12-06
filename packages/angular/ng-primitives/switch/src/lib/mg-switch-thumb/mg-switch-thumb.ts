@@ -9,6 +9,7 @@ import {
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Thumb of a switch */
 @Directive({
   selector: '[mgSwitchThumb]',
   providers: [provideSwitchThumbState()],

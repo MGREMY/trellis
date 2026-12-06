@@ -85,5 +85,7 @@ export const accordionContent = cva(
   }
 );
 
+/** Props accepted by the `accordion` recipe */
 export type AccordionVariants = VariantProps<typeof accordion>;
+/** Allowed values of the `variant` prop of the `accordion` recipe */
 export type AccordionVariant = NonNullable<AccordionVariants['variant']>;

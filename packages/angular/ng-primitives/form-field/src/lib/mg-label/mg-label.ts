@@ -5,6 +5,7 @@ import { injectLabelState, NgpLabel, provideLabelState } from 'ng-primitives/for
 
 import { computed, Directive, inject } from '@angular/core';
 
+/** Label of a form control */
 @Directive({
   selector: '[mgLabel]',
   providers: [provideLabelState()],
