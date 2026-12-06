@@ -30,6 +30,32 @@ packages/dotnet/
 The `@nx/dotnet` plugin entry of `nx.json` is scoped with `include` to `packages/dotnet/**` and
 `apps/sandbox-back/**`: .NET projects elsewhere are not seen by Nx.
 
+## Sandbox
+
+`apps/sandbox-back` is a minimal backend for local development, tried together with
+`apps/sandbox-front` (`pnpm exec nx serve sandbox-front`, port 4300):
+
+```
+apps/sandbox-back/
+├── Directory.Build.props      net11.0, not packable, NxTag dotnet + sandbox (no XML docs enforced)
+├── Directory.Packages.props   Central package management of the sandbox (Aspire.Hosting.AppHost)
+├── Sandbox.Api/               ASP.NET Core minimal API, GET /health; references the packages
+└── Sandbox.AppHost/           Aspire AppHost (Aspire.AppHost.Sdk 17) starting Sandbox.Api
+```
+
+`Sandbox.Api` references `MGremy.Specifications`, `MGremy.Pagination` and, as an analyzer
+(`OutputItemType="Analyzer" ReferenceOutputAssembly="false"`), `MGremy.Pagination.Generator`.
+
+```bash
+dotnet run --project apps/sandbox-back/Sandbox.AppHost                          # Aspire dashboard
+dotnet run --project apps/sandbox-back/Sandbox.Api --urls http://localhost:5199 # API alone
+```
+
+The AppHost never launches the front: front and back are two separate processes (never add
+`AddNpmApp`, `AddJavaScriptApp` or `AddViteApp`). The sandboxes are not in the Nx release, not in
+Codecov and not in the documentation. They are in the solution (folder `/Sandbox/`) and in Nx
+(`Sandbox.Api`, `Sandbox.AppHost`: `build`, `clean`, `watch`).
+
 ## Commands
 
 Restore once (and after any change of a `.csproj` or of a `Directory.*.props`) before running Nx:

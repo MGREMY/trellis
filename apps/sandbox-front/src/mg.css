@@ -1,0 +1,5 @@
+/*
+ * CSS of @mgremy/styles, from its sources (compiled by its own Tailwind, prefixed "mg"), as the documentation site does:
+ * the sandbox uses the libraries through the tsconfig paths, not the published packages.
+ */
+@import '../../../packages/angular/styles/src/styles.css';

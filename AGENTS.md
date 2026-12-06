@@ -58,6 +58,14 @@ Documentation site (http://localhost:4200):
 pnpm exec nx serve documentation
 ```
 
+Sandboxes for local development (not released, not in Codecov, not in the documentation). The front
+and the back are two separate processes: the Aspire AppHost never launches the front.
+
+```bash
+pnpm exec nx serve sandbox-front                    # http://localhost:4300
+dotnet run --project apps/sandbox-back/Sandbox.AppHost
+```
+
 Local npm registry (Verdaccio, port 4873) to try the packages or the plugin before a release, see
 [release](docs/archi/ci-and-release.md#trying-the-packages-locally):
 
@@ -83,7 +91,9 @@ packages/                        Published to npm, released together
     ├── MGremy.Pagination.Generator/  Roslyn pagination source generator
     └── tests/                   xUnit v3 test projects and MGremy.Tests.Shared
 apps/
-└── documentation/               Documentation site (doc.mgremy.xyz)
+├── documentation/               Documentation site (doc.mgremy.xyz)
+├── sandbox-front/               Angular sandbox using the libraries from their sources (local development)
+└── sandbox-back/                .NET sandbox: Sandbox.Api and its Aspire AppHost (local development)
 tools/
 ├── eslint/                      Shared ESLint config of the Angular projects
 └── trellis-plugin/            Local Nx plugin: sync generator of the documentation metadata

@@ -38,7 +38,7 @@
         "testTargetName": "test",
         "testMode": "run"
       },
-      "include": ["packages/angular/**/*"]
+      "include": ["packages/angular/**/*", "apps/sandbox-front/**/*"]
     },
     {
       "plugin": "@nx/dotnet",

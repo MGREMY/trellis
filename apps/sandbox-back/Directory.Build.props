@@ -1,0 +1,21 @@
+<Project>
+
+    <!--
+        Settings shared by the sandbox projects, for local development only: never packed nor released, and neither
+        documented nor tested for coverage. The packages (packages/dotnet) keep their own Directory.Build.props.
+    -->
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <LangVersion>default</LangVersion>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <IsPackable>false</IsPackable>
+    </PropertyGroup>
+
+    <!-- Nx project tags, read by @nx/dotnet -->
+    <ItemGroup>
+        <NxTag Include="dotnet"/>
+        <NxTag Include="sandbox"/>
+    </ItemGroup>
+
+</Project>
