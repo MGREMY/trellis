@@ -1,11 +1,11 @@
 using Microsoft.CodeAnalysis;
 using MGremy.Pagination.Generator.Tests.TestInfrastructure;
-using static MGremy.Pagination.FilterRequest;
+using static MGremy.Pagination.Generator.Tests.TestModels.FilterServiceRequest;
 using static MGremy.Pagination.Generator.Tests.TestInfrastructure.Requests;
 
 namespace MGremy.Pagination.Generator.Tests.Diagnostics;
 
-/// <summary>Diagnostics reported by the generator: PAG001 (name collision) and PAG002 (renamed extensions class).</summary>
+/// <summary>Diagnostics reported by the generator: PAG001 (name collision), PAG002 (renamed extensions class) and PAG003 (models not found).</summary>
 public sealed partial class PaginationDiagnosticTests
 {
     [Trait(TestCategory.Name, TestCategory.Unit)]
@@ -210,6 +210,41 @@ public sealed partial class PaginationDiagnosticTests
                 [MGremy.Pagination.PaginationHandlerFor<User>]
                 public sealed class UserExport;
                 """);
+
+            result.Diagnostics.ShouldBeEmpty();
+            result.CompilationErrors.ShouldBeEmpty();
+        }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData("")]
+        [InlineData("Unknown.Namespace")]
+        public void Generator_ModelsNotFound_ReportsPag003AndGeneratesNoExtensions(string? modelsNamespace)
+        {
+            var result = GeneratorRunner.Run(
+                """
+                namespace Sample;
+
+                public class User
+                {
+                    public Guid Id { get; set; }
+                }
+
+                [MGremy.Pagination.PaginationHandlerFor<User>]
+                public sealed class UserHandler;
+                """, modelsNamespace);
+
+            var diagnostic = result.Diagnostics.ShouldHaveSingleItem();
+            diagnostic.Id.ShouldBe("PAG003");
+            diagnostic.Severity.ShouldBe(DiagnosticSeverity.Error);
+            diagnostic.GetMessage().ShouldContain("PaginationServiceRequest");
+            result.GeneratedSource.ShouldNotContain("UserPaginationExtensions");
+        }
+
+        [Fact]
+        public void Generator_NoHandlerAndNoModels_ReportsNothing()
+        {
+            var result = GeneratorRunner.Run("namespace Sample; public class User;", null);
 
             result.Diagnostics.ShouldBeEmpty();
             result.CompilationErrors.ShouldBeEmpty();

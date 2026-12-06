@@ -1,13 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+    <!-- Like an application: its own pagination models (TestModels/), and the props the package brings -->
+    <Import Project="../../MGremy.Pagination.Generator/build/MGremy.Pagination.Generator.props"/>
+
+    <PropertyGroup>
+        <PaginationModelsNamespace>MGremy.Pagination.Generator.Tests.TestModels</PaginationModelsNamespace>
+    </PropertyGroup>
+
     <ItemGroup>
         <!--
             The generator runs on this project (TestModels/ declares [PaginationHandlerFor<TEntity>] handlers) and is also
             referenced as a library, so the diagnostics tests can run it in memory with CSharpGeneratorDriver.
         -->
         <ProjectReference Include="../../MGremy.Pagination.Generator/MGremy.Pagination.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="true"/>
-        <!-- The generated code uses the pagination requests and exception -->
-        <ProjectReference Include="../../MGremy.Pagination/MGremy.Pagination.csproj"/>
     </ItemGroup>
 
     <ItemGroup>

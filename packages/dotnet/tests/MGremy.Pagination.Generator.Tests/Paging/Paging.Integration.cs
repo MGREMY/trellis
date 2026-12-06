@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using MGremy.Pagination;
 using MGremy.Pagination.Generator.Tests.TestInfrastructure;
 using MGremy.Pagination.Generator.Tests.TestModels;
 using MGremy.Tests.Shared.Containers;
@@ -34,7 +33,7 @@ public sealed partial class PagingTests
         [Fact]
         public async Task ProcessPaginationRequest_Count_CountsFilteredRowsBeforePaging()
         {
-            var request = Page(1, 2, [Asc("age")], [Filter("age", FilterRequest.Operator.GreaterThanOrEqual, "20")]);
+            var request = Page(1, 2, [Asc("age")], [Filter("age", FilterServiceRequest.Operator.GreaterThanOrEqual, "20")]);
 
             var names = await Db.Authors.ProcessPaginationRequest(request, out var countAsync).Select(x => x.Name).ToListAsync(Ct);
             var count = await countAsync(Ct);

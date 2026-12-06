@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using MGremy.Pagination.Generator.Tests.TestInfrastructure;
 using MGremy.Tests.Shared.Containers;
-using static MGremy.Pagination.FilterRequest;
+using static MGremy.Pagination.Generator.Tests.TestModels.FilterServiceRequest;
 using static MGremy.Pagination.Generator.Tests.TestModels.PaginationTestData;
 
 namespace MGremy.Pagination.Generator.Tests.Filters;

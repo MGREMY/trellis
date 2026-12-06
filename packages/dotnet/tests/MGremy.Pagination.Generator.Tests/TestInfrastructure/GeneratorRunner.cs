@@ -1,9 +1,11 @@
 using System.Collections.Immutable;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 using System.Runtime.ExceptionServices;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
-using MGremy.Pagination;
+using Microsoft.CodeAnalysis.Diagnostics;
+using MGremy.Pagination.Generator.Tests.TestModels;
 
 namespace MGremy.Pagination.Generator.Tests.TestInfrastructure;
 
@@ -20,7 +22,7 @@ internal static class GeneratorRunner
         global using System.Threading.Tasks;
         """;
 
-    // Every assembly of the test host (framework, EF Core, MGremy.Pagination...)
+    // Every assembly of the test host (framework, EF Core, this project and its pagination models...)
     private static readonly Lazy<MetadataReference[]> References = new(() =>
         ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
         .Split(Path.PathSeparator)
@@ -28,7 +30,8 @@ internal static class GeneratorRunner
         .ToArray());
 
     /// <param name="source">Entities and handlers decorated with <c>[MGremy.Pagination.PaginationHandlerFor&lt;TEntity&gt;]</c>.</param>
-    public static Result Run(string source)
+    /// <param name="modelsNamespace">Value of the MSBuild property <c>PaginationModelsNamespace</c>, null when it is not set.</param>
+    public static Result Run(string source, string? modelsNamespace = "MGremy.Pagination.Generator.Tests.TestModels")
     {
         var parseOptions = CSharpParseOptions.Default.WithLanguageVersion(LanguageVersion.Latest);
         var compilation = CSharpCompilation.Create(
@@ -38,7 +41,8 @@ internal static class GeneratorRunner
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, nullableContextOptions: NullableContextOptions.Enable));
 
         CSharpGeneratorDriver
-            .Create([new PaginationGenerator().AsSourceGenerator()], parseOptions: parseOptions)
+            .Create([new PaginationGenerator().AsSourceGenerator()], parseOptions: parseOptions,
+                optionsProvider: new BuildProperties(modelsNamespace))
             .RunGeneratorsAndUpdateCompilation(compilation, out var output, out var diagnostics);
 
         return new Result(diagnostics, output);
@@ -79,7 +83,7 @@ internal static class GeneratorRunner
         /// <param name="typeName">Full name of an entity of the compiled source.</param>
         /// <param name="rows">Instances of that entity (from <see cref="Create"/>).</param>
         /// <param name="request">Pagination request passed to the generated code.</param>
-        public List<object> Paginate(string typeName, IEnumerable<object> rows, PaginationRequest request)
+        public List<object> Paginate(string typeName, IEnumerable<object> rows, PaginationServiceRequest request)
         {
             var type = Assembly.GetType(typeName, throwOnError: true)!;
             var items = rows.ToArray();
@@ -109,6 +113,25 @@ internal static class GeneratorRunner
                 throw new InvalidOperationException(string.Join(Environment.NewLine, emit.Diagnostics));
 
             return Assembly.Load(stream.ToArray());
+        }
+    }
+
+    /// <summary>MSBuild properties visible to the generator.</summary>
+    private sealed class BuildProperties(string? modelsNamespace) : AnalyzerConfigOptionsProvider
+    {
+        public override AnalyzerConfigOptions GlobalOptions { get; } = new Options(modelsNamespace);
+
+        public override AnalyzerConfigOptions GetOptions(SyntaxTree tree) => GlobalOptions;
+
+        public override AnalyzerConfigOptions GetOptions(AdditionalText textFile) => GlobalOptions;
+
+        private sealed class Options(string? modelsNamespace) : AnalyzerConfigOptions
+        {
+            public override bool TryGetValue(string key, [NotNullWhen(true)] out string? value)
+            {
+                value = key == "build_property.PaginationModelsNamespace" ? modelsNamespace : null;
+                return value is not null;
+            }
         }
     }
 }

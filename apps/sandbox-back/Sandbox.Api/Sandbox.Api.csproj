@@ -1,8 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
+    <!-- Brought by the NuGet package; imported by hand because the sandbox references the project -->
+    <Import Project="../../../packages/dotnet/MGremy.Pagination.Generator/build/MGremy.Pagination.Generator.props"/>
+
+    <PropertyGroup>
+        <PaginationModelsNamespace>Sandbox.Api.Requests</PaginationModelsNamespace>
+    </PropertyGroup>
+
     <ItemGroup>
         <ProjectReference Include="../../../packages/dotnet/MGremy.Specifications/MGremy.Specifications.csproj"/>
-        <ProjectReference Include="../../../packages/dotnet/MGremy.Pagination/MGremy.Pagination.csproj"/>
         <ProjectReference Include="../../../packages/dotnet/MGremy.Pagination.Generator/MGremy.Pagination.Generator.csproj"
                           OutputItemType="Analyzer"
                           ReferenceOutputAssembly="false"/>

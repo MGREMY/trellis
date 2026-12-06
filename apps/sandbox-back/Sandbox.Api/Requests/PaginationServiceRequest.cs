@@ -1,4 +1,4 @@
-namespace MGremy.Pagination;
+namespace Sandbox.Api.Requests;
 
 /// <summary>
 ///     Request for one page of a paginated list: the filters to apply, the sorts, and the page to return.
@@ -6,9 +6,9 @@ namespace MGremy.Pagination;
 /// <param name="PageNumber">Number of the requested page, starting at 1.</param>
 /// <param name="PageSize">Maximum number of items in a page.</param>
 /// <param name="SortRequests">Sorts to apply, in order of priority (the first one is the main sort).</param>
-/// <param name="FilterRequests">Filters to apply, combined from left to right with their own <see cref="FilterRequest.FilterLogic" />.</param>
-public sealed record PaginationRequest(
+/// <param name="FilterRequests">Filters to apply, combined from left to right with their own <see cref="FilterServiceRequest.FilterLogic" />.</param>
+public sealed record PaginationServiceRequest(
     int PageNumber,
     int PageSize,
-    IEnumerable<SortRequest> SortRequests,
-    IEnumerable<FilterRequest> FilterRequests);
+    IEnumerable<SortServiceRequest> SortRequests,
+    IEnumerable<FilterServiceRequest> FilterRequests);

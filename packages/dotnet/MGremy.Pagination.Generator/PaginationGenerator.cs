@@ -45,7 +45,7 @@ namespace MGremy.Pagination.Generator;
 //
 //   internal static class UserFilterBuilder
 //   {
-//       public static Expression Build(Expression target, string path, FilterRequest request, int depth, bool optional)
+//       public static Expression Build(Expression target, string path, FilterServiceRequest request, int depth, bool optional)
 //       {
 //           // "role.name" -> head = "role", rest = "name"
 //           switch (head)
@@ -111,7 +111,11 @@ namespace MGremy.Pagination.Generator;
 ///         Property paths are dotted and case-insensitive (<c>"role.name"</c>, <c>"Posts.Tags.Label"</c>,
 ///         <c>"user_name"</c>). Filters on references become joins, filters on collections become
 ///         <c>EXISTS (...)</c> (or <c>NOT EXISTS</c> with <c>$none</c> / <c>$all</c>). Sorting only follows
-///         references. Any invalid request throws <c>MGremy.Pagination.InvalidPaginationRequestException</c>.
+///         references. Any invalid request throws the <c>InvalidPaginationRequestException</c> of the application.
+///     </para>
+///     <para>
+///         The models (<see cref="ModelNames" />) belong to the application, which gives their namespace with the
+///         MSBuild property <c>PaginationModelsNamespace</c>.
 ///     </para>
 /// </remarks>
 // ReSharper disable once ClassNeverInstantiated.Global
@@ -127,6 +131,15 @@ public class PaginationGenerator : IIncrementalGenerator
 
     /// <summary>Namespace of the generated filter builders and helper (internal plumbing).</summary>
     private const string GeneratedNamespace = "MGremy.Pagination.Generated.Filtering";
+
+    /// <summary>MSBuild property holding the namespace of the models, visible to the compiler (see build/*.props).</summary>
+    private const string ModelsNamespaceOption = "build_property.PaginationModelsNamespace";
+
+    /// <summary>Models declared by the application and used by the generated code.</summary>
+    private static readonly string[] ModelNames =
+    [
+        "PaginationServiceRequest", "FilterServiceRequest", "SortServiceRequest", "InvalidPaginationRequestException"
+    ];
 
     /// <summary>Two properties of an entity normalize to the same path segment: only the first one is usable.</summary>
     private static readonly DiagnosticDescriptor LabelCollision = new(
@@ -144,6 +157,15 @@ public class PaginationGenerator : IIncrementalGenerator
         "Paginated entity '{0}' has the same name as another paginated entity: its extensions are generated as '{1}'",
         "Pagination",
         DiagnosticSeverity.Info,
+        true);
+
+    /// <summary>The models of the application cannot be found: nothing is generated.</summary>
+    private static readonly DiagnosticDescriptor ModelsNotFound = new(
+        "PAG003",
+        "Pagination models not found",
+        "Pagination models not found ({0}): declare them in the application and set the MSBuild property 'PaginationModelsNamespace' to their namespace (current value: '{1}')",
+        "Pagination",
+        DiagnosticSeverity.Error,
         true);
 
     /// <summary>Source of the <c>[PaginationHandlerFor&lt;TEntity&gt;]</c> attribute, added to the compilation.</summary>
@@ -343,9 +365,22 @@ public class PaginationGenerator : IIncrementalGenerator
                         ctx.Attributes[0].AttributeClass!.TypeArguments[0]))
                 .Collect();
 
-        // Step 3: generate the builders and the entry points from the list of roots.
-        context.RegisterImplementationSourceOutput(classProvider, (spc, targets) =>
+        // Step 3: find the models of the application. The result is two strings, compared by value: step 4 only runs
+        // again when they change, not at every edit.
+        var modelsProvider = context.AnalyzerConfigOptionsProvider
+            .Select(static (options, _) =>
+                options.GlobalOptions.TryGetValue(ModelsNamespaceOption, out var value) ? value.Trim() : "")
+            .Combine(context.CompilationProvider)
+            .Select(static (x, _) => (
+                Namespace: x.Left,
+                Missing: string.Join(", ", ModelNames.Where(name =>
+                    x.Left.Length == 0 || x.Right.GetTypeByMetadataName($"{x.Left}.{name}") is null))));
+
+        // Step 4: generate the builders and the entry points from the list of roots.
+        context.RegisterImplementationSourceOutput(classProvider.Combine(modelsProvider), (spc, source) =>
         {
+            var (targets, models) = source;
+
             // Several services can paginate the same entity: generate it once
             var roots = targets
                 .Select(x => x.Entity)
@@ -353,6 +388,13 @@ public class PaginationGenerator : IIncrementalGenerator
                 .ToArray();
 
             if (roots.Length == 0) return;
+
+            if (models.Missing.Length > 0)
+            {
+                spc.ReportDiagnostic(Diagnostic.Create(ModelsNotFound, targets[0].Class.Locations.FirstOrDefault(),
+                    models.Missing, models.Namespace));
+                return;
+            }
 
             // Breadth-first walk of the navigation graph: every entity reachable from a root gets its own
             // filter builder, generated once (cycles stop here) and reused by every entity pointing to it.
@@ -383,7 +425,7 @@ public class PaginationGenerator : IIncrementalGenerator
             // Builder names are all known before emitting, because a builder calls the builders of its navigations
             foreach (var pair in builderNames)
                 spc.AddSource($"{pair.Value}.g.cs",
-                    EmitFilterBuilder(pair.Key, pair.Value, builderNames, spc.ReportDiagnostic));
+                    EmitFilterBuilder(pair.Key, pair.Value, builderNames, models.Namespace, spc.ReportDiagnostic));
 
             // Public entry points, one per root, in the namespace of each class annotated for it. Two roots with the
             // same simple name (Billing.Invoice / Sales.Invoice) could generate the same class in one namespace: the
@@ -415,7 +457,7 @@ public class PaginationGenerator : IIncrementalGenerator
 
                 foreach (var @namespace in namespaces)
                     spc.AddSource($"{builderNames[root]}.paginationHandler{(@namespace is null ? "" : "." + @namespace)}.g.cs",
-                        EmitPaginationExtensions(root, builderNames[root], extensionsName, @namespace));
+                        EmitPaginationExtensions(root, builderNames[root], extensionsName, @namespace, models.Namespace));
             }
         });
     }
@@ -466,11 +508,13 @@ public class PaginationGenerator : IIncrementalGenerator
     /// <param name="entity">Entity the builder filters.</param>
     /// <param name="builderName">Generated class name.</param>
     /// <param name="builderNames">Builder name of every reachable entity, used for navigation cases.</param>
+    /// <param name="modelsNamespace">Namespace of the models of the application.</param>
     /// <param name="report">Reports the name collisions (PAG001).</param>
     private static string EmitFilterBuilder(
         ITypeSymbol entity,
         string builderName,
         Dictionary<ITypeSymbol, string> builderNames,
+        string modelsNamespace,
         Action<Diagnostic> report)
     {
         var entityFullName = entity.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
@@ -532,8 +576,8 @@ public class PaginationGenerator : IIncrementalGenerator
                                             var nullReference = Expression.Constant(null, reference.Type);
                                             switch (request.FilterOperator)
                                             {
-                                                case FilterRequest.Operator.Equal: return Expression.Equal(reference, nullReference);
-                                                case FilterRequest.Operator.NotEqual: return Expression.NotEqual(reference, nullReference);
+                                                case FilterServiceRequest.Operator.Equal: return Expression.Equal(reference, nullReference);
+                                                case FilterServiceRequest.Operator.NotEqual: return Expression.NotEqual(reference, nullReference);
                                             }
                                         }
 
@@ -642,7 +686,7 @@ $$"""
 using System;
 using System.Globalization;
 using System.Linq.Expressions;
-using MGremy.Pagination;
+using global::{{modelsNamespace}};
 
 namespace {{GeneratedNamespace}};
 
@@ -656,7 +700,7 @@ internal static class {{builderName}}
     /// <param name="depth">Number of navigations already followed, limited to FilterExpressionHelper.MaxDepth</param>
     /// <param name="optional">Whether <paramref name="target"/> was reached through a reference, which can be missing (null)</param>
     /// <exception cref="InvalidPaginationRequestException">Unknown path, unsupported operator or invalid value</exception>
-    public static Expression Build(Expression target, string path, FilterRequest request, int depth, bool optional)
+    public static Expression Build(Expression target, string path, FilterServiceRequest request, int depth, bool optional)
     {
         // Each navigation adds 1: stops paths such as posts.author.posts.author... (allowed by cycles)
         if (depth > FilterExpressionHelper.MaxDepth)
@@ -688,7 +732,13 @@ internal static class {{builderName}}
     /// <param name="builderName">Name of the root entity filter builder.</param>
     /// <param name="extensionsName">Name of the generated public class (suffixed on name collision).</param>
     /// <param name="namespace">Namespace of the generated class (the one of an annotated class), null for the global one.</param>
-    private static string EmitPaginationExtensions(ITypeSymbol entity, string builderName, string extensionsName, string? @namespace)
+    /// <param name="modelsNamespace">Namespace of the models of the application.</param>
+    private static string EmitPaginationExtensions(
+        ITypeSymbol entity,
+        string builderName,
+        string extensionsName,
+        string? @namespace,
+        string modelsNamespace)
     {
         var entityFullName = entity.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
 
@@ -722,7 +772,7 @@ using System.Linq.Expressions;
 using System.Threading;
 using System.Threading.Tasks;
 using {{GeneratedNamespace}};
-using MGremy.Pagination;
+using global::{{modelsNamespace}};
 using Microsoft.EntityFrameworkCore;
 
 using t1 = {{entityFullName}};
@@ -739,7 +789,7 @@ public static class {{extensionsName}}
     /// <param name="request">Pagination request</param>
     /// <param name="countAsync">Counts the filtered rows (before paging), to compute the number of pages</param>
     /// <exception cref="InvalidPaginationRequestException">Unknown property, unsupported operator or invalid value</exception>
-    public static IQueryable<t1> ProcessPaginationRequest(this IQueryable<t1> query, PaginationRequest request, out Func<CancellationToken, Task<int>> countAsync)
+    public static IQueryable<t1> ProcessPaginationRequest(this IQueryable<t1> query, PaginationServiceRequest request, out Func<CancellationToken, Task<int>> countAsync)
     {
         // Order matters: count after filtering but before paging, page after sorting
         return query
@@ -752,7 +802,7 @@ public static class {{extensionsName}}
     private static IQueryable<t1> ApplyPagination(this IQueryable<t1> query, int pageNumber, int pageSize) => query.Skip((pageNumber - 1) * pageSize).Take(pageSize);
 
     /// <summary>First request is an OrderBy, the following ones are ThenBy. Without request, the order is the database one.</summary>
-    private static IQueryable<t1> ApplySorting(this IQueryable<t1> query, IEnumerable<SortRequest> requests)
+    private static IQueryable<t1> ApplySorting(this IQueryable<t1> query, IEnumerable<SortServiceRequest> requests)
     {
         bool hasFirstSort = false;
 
@@ -793,7 +843,7 @@ public static class {{extensionsName}}
     ///     [A, B(Or), C(And)] gives ((A OR B) AND C): left to right, without operator precedence.
     ///     A with Filters [B, C(Or)] gives (A AND/OR (B OR C)), the logic between A and the group being the one of B.
     /// </remarks>
-    private static IQueryable<t1> ApplyFiltering(this IQueryable<t1> query, IEnumerable<FilterRequest> requests, out Func<CancellationToken, Task<int>> countAsync)
+    private static IQueryable<t1> ApplyFiltering(this IQueryable<t1> query, IEnumerable<FilterServiceRequest> requests, out Func<CancellationToken, Task<int>> countAsync)
     {
         // The root lambda parameter, shared by every filter so they can be combined in a single Where
         var param = Expression.Parameter(typeof(t1), "x");
@@ -818,7 +868,7 @@ public static class {{extensionsName}}
         return query;
 
         // One filter request and its nested group, recursively
-        static Expression BuildFilterExpression(FilterRequest request, ParameterExpression param)
+        static Expression BuildFilterExpression(FilterServiceRequest request, ParameterExpression param)
         {
             var comparision = {{builderName}}.Build(param, FilterExpressionHelper.NormalizePath(request.PropertyName), request, 0, false);
 
@@ -845,11 +895,11 @@ public static class {{extensionsName}}
     }
 
     /// <summary>left AND right / left OR right.</summary>
-    private static Expression CombineExpressions(Expression left, Expression right, FilterRequest.Logic logic) =>
+    private static Expression CombineExpressions(Expression left, Expression right, FilterServiceRequest.Logic logic) =>
         logic switch
         {
-            FilterRequest.Logic.And => Expression.AndAlso(left, right),
-            FilterRequest.Logic.Or => Expression.OrElse(left, right),
+            FilterServiceRequest.Logic.And => Expression.AndAlso(left, right),
+            FilterServiceRequest.Logic.Or => Expression.OrElse(left, right),
             _ => throw new InvalidPaginationRequestException($"Filter logic {logic} is not supported"),
         };
 }
