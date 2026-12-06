@@ -1,6 +1,6 @@
 ---
 name: 'Accordion'
-sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/ng-primitives/accordion'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/ng-primitives/accordion'
 primitiveUrl: 'https://angularprimitives.com/primitives/accordion'
 package: 'ng-primitives'
 ---

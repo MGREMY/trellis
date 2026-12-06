@@ -1,6 +1,6 @@
 ---
 name: Validators
-sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/core/validators'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/core/validators'
 ---
 
 # Validators

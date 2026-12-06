@@ -140,7 +140,7 @@ pnpm run format                                  # Prettier
 pnpm run lint:deps                               # dependency rules
 ```
 
-The packages are built in `dist/packages/<name>`.
+The packages are built in `dist/packages/angular/<name>`.
 
 ## Tests
 
@@ -199,11 +199,12 @@ See [docs/archi/ci-and-release.md](docs/archi/ci-and-release.md#trying-the-packa
 
 ```
 packages/
-├── core/                    @mgremy/core
-├── styles/                  @mgremy/styles: recipes (src/lib) and library CSS (src/styles.css)
-├── ng-primitives/           @mgremy/ng-primitives: one folder per entry point (button, dialog...)
-├── ng-primitives-extended/  @mgremy/ng-primitives-extended
-└── plugin/                  @mgremy/plugin: preset and app generators, with their templates
+└── angular/
+    ├── core/                    @mgremy/core
+    ├── styles/                  @mgremy/styles: recipes (src/lib) and library CSS (src/styles.css)
+    ├── ng-primitives/           @mgremy/ng-primitives: one folder per entry point (button, dialog...)
+    ├── ng-primitives-extended/  @mgremy/ng-primitives-extended
+    └── plugin/                  @mgremy/plugin: preset and app generators, with their templates
 apps/
 └── documentation/           Documentation site
     ├── src/content/         Markdown pages: documentation/ (guides), browse/ (components)

@@ -5,17 +5,17 @@
 
 ## Packages
 
-| Package                          | Folder                            | Nx tag    | Build                                       |
-| -------------------------------- | --------------------------------- | --------- | ------------------------------------------- |
-| `@mgremy/core`                   | `packages/core`                   | `core`    | `@nx/angular:package`                       |
-| `@mgremy/styles`                 | `packages/styles`                 | `ui`      | `build-css` (Tailwind CLI), then ng-packagr |
-| `@mgremy/ng-primitives`          | `packages/ng-primitives`          | `ui`      | `@nx/angular:package`                       |
-| `@mgremy/ng-primitives-extended` | `packages/ng-primitives-extended` | `ui`      | `@nx/angular:package`                       |
-| `@mgremy/plugin`                 | `packages/plugin`                 | `tooling` | `@nx/js:tsc`                                |
+| Package                          | Folder                                    | Nx tag    | Build                                       |
+| -------------------------------- | ----------------------------------------- | --------- | ------------------------------------------- |
+| `@mgremy/core`                   | `packages/angular/core`                   | `core`    | `@nx/angular:package`                       |
+| `@mgremy/styles`                 | `packages/angular/styles`                 | `ui`      | `build-css` (Tailwind CLI), then ng-packagr |
+| `@mgremy/ng-primitives`          | `packages/angular/ng-primitives`          | `ui`      | `@nx/angular:package`                       |
+| `@mgremy/ng-primitives-extended` | `packages/angular/ng-primitives-extended` | `ui`      | `@nx/angular:package`                       |
+| `@mgremy/plugin`                 | `packages/angular/plugin`                 | `tooling` | `@nx/js:tsc`                                |
 
-Every package builds into `dist/packages/<name>` and is published from there (`nx-release-publish`
-target). The versions are fixed: every package always has the same version, released together (see
-[ci-and-release.md](ci-and-release.md)).
+Every package builds into `dist/packages/angular/<name>` and is published from there
+(`nx-release-publish` target). The versions are fixed: every package always has the same version,
+released together (see [ci-and-release.md](ci-and-release.md)).
 
 ## Entry points
 
@@ -23,9 +23,9 @@ A library is split into secondary entry points, one per component or feature, so
 only bundles what it imports:
 
 ```
-packages/ng-primitives/
+packages/angular/ng-primitives/
 ├── src/index.ts                 Primary entry point: @mgremy/ng-primitives (createMgConfig)
-├── ng-package.json              Package build (dest dist/packages/ng-primitives)
+├── ng-package.json              Package build (dest dist/packages/angular/ng-primitives)
 ├── package.json                 Name, version, peerDependencies
 └── button/
     ├── ng-package.json          { "lib": { "entryFile": "src/index.ts" } }
@@ -45,7 +45,7 @@ Inside an entry point, files import each other with relative paths.
 
 1. Create the folder with `ng-package.json`, `README.md`, `src/index.ts` and `src/lib/<file>/`.
 2. Add its path to `tsconfig.base.json`:
-   `"@mgremy/ng-primitives/<name>": ["./packages/ng-primitives/<name>/src/index.ts"]`.
+   `"@mgremy/ng-primitives/<name>": ["./packages/angular/ng-primitives/<name>/src/index.ts"]`.
 3. Export the public API from `src/index.ts` only.
 4. For a component: its recipe in `@mgremy/styles` ([styles.md](styles.md)), its page and playground
    in the documentation ([documentation.md](documentation.md)).
@@ -62,8 +62,8 @@ Inside an entry point, files import each other with relative paths.
 
 `@mgremy/styles` is both a TypeScript library (the recipes) and a CSS file:
 
-- `build-css` compiles `packages/styles/src/styles.css` with the Tailwind CLI into
-  `dist/packages/styles/styles.css`, before ng-packagr;
+- `build-css` compiles `packages/angular/styles/src/styles.css` with the Tailwind CLI into
+  `dist/packages/angular/styles/styles.css`, before ng-packagr;
 - `ng-package.json` sets `deleteDestPath: false`, so that ng-packagr keeps that file (it refuses
   assets outside the project);
 - the `exports` map adds a `style` condition to `.`: `@import '@mgremy/styles'` resolves to

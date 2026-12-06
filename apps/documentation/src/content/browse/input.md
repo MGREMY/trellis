@@ -1,6 +1,6 @@
 ---
 name: 'Input'
-sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/ng-primitives/input'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/ng-primitives/input'
 primitiveUrl: 'https://angularprimitives.com/primitives/input'
 package: 'ng-primitives'
 ---

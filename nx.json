@@ -35,7 +35,7 @@
         "testTargetName": "test",
         "testMode": "run"
       },
-      "include": ["packages/**/*"]
+      "include": ["packages/angular/**/*"]
     }
   ],
   "generators": {
@@ -54,7 +54,7 @@
     }
   },
   "release": {
-    "projects": ["packages/**"],
+    "projects": ["packages/angular/**"],
     "projectsRelationship": "fixed",
     "version": {
       "preVersionCommand": "pnpm exec nx run-many --target=build",

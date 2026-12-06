@@ -1,0 +1,62 @@
+{
+  "name": "plugin",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/angular/plugin/src",
+  "projectType": "library",
+  "release": {
+    "version": {
+      "manifestRootsToUpdate": ["dist/{projectRoot}", "{projectRoot}"],
+      "currentVersionResolver": "git-tag",
+      "fallbackCurrentVersionResolver": "disk"
+    }
+  },
+  "tags": ["tooling"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/packages/angular/plugin",
+        "main": "packages/angular/plugin/src/index.ts",
+        "tsConfig": "packages/angular/plugin/tsconfig.lib.json",
+        "assets": [
+          "packages/angular/plugin/*.md",
+          {
+            "input": "./packages/angular/plugin/src",
+            "glob": "**/!(*.ts)",
+            "output": "./src"
+          },
+          {
+            "input": "./packages/angular/plugin/src",
+            "glob": "**/*.d.ts",
+            "output": "./src"
+          },
+          {
+            "input": "./packages/angular/plugin",
+            "glob": "generators.json",
+            "output": "."
+          },
+          {
+            "input": "./packages/angular/plugin",
+            "glob": "executors.json",
+            "output": "."
+          }
+        ]
+      }
+    },
+    "nx-release-publish": {
+      "options": {
+        "packageRoot": "dist/{projectRoot}"
+      }
+    },
+    "test": {
+      "outputs": [
+        "{projectRoot}/{options.coverage.reportsDirectory}",
+        "{workspaceRoot}/coverage/packages/angular/plugin"
+      ],
+      "options": {
+        "coverage.reportsDirectory": "../../../coverage/packages/angular/plugin"
+      }
+    }
+  }
+}

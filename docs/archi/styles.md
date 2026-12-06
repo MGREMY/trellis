@@ -5,8 +5,9 @@
 
 ## How the components are styled
 
-- Each component has a [cva](https://cva.style) recipe in `packages/styles/src/lib/<component>.ts`,
-  one export per part (`accordion`, `accordionItem`, `accordionTrigger`, `accordionContent`).
+- Each component has a [cva](https://cva.style) recipe in
+  `packages/angular/styles/src/lib/<component>.ts`, one export per part (`accordion`,
+  `accordionItem`, `accordionTrigger`, `accordionContent`).
 - The `mg*` directive computes the classes of its recipe and binds them to its host
   (`'[class]': 'classes()'`), see [components.md](components.md).
 - The CSS of every class used by the recipes is compiled once, in `@mgremy/styles` (`styles.css`):
@@ -16,7 +17,7 @@
 
 ## The library CSS
 
-`packages/styles/src/styles.css`:
+`packages/angular/styles/src/styles.css`:
 
 ```css
 @layer theme, base, components, utilities;
@@ -56,8 +57,8 @@
   border when it wants one.
 - Prettier sorts the classes of every string given to `cva` against the library theme (override in
   `prettier.config.mjs`). In VS Code, the Tailwind CSS IntelliSense extension completes them
-  (`.vscode/settings.json`: `cva` as a class function, `packages/styles/src/styles.css` as the
-  stylesheet of the recipes).
+  (`.vscode/settings.json`: `cva` as a class function, `packages/angular/styles/src/styles.css` as
+  the stylesheet of the recipes).
 
 ## Theme
 

@@ -1,6 +1,6 @@
 ---
 name: 'Button'
-sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/ng-primitives/button'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/ng-primitives/button'
 primitiveUrl: 'https://angularprimitives.com/primitives/button'
 package: 'ng-primitives'
 ---

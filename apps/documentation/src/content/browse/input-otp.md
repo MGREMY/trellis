@@ -1,6 +1,6 @@
 ---
 name: 'Input (OTP)'
-sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/ng-primitives/input-otp'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/ng-primitives/input-otp'
 primitiveUrl: 'https://angularprimitives.com/primitives/input-otp'
 package: 'ng-primitives'
 ---

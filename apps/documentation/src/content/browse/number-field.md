@@ -1,6 +1,6 @@
 ---
 name: 'Number Field'
-sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/ng-primitives/number-field'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/ng-primitives/number-field'
 primitiveUrl: 'https://angularprimitives.com/primitives/number-field'
 package: 'ng-primitives'
 ---

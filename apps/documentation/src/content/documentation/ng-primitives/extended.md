@@ -1,7 +1,7 @@
 ---
 name: Extended
 order: 3
-sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/ng-primitives-extended'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/ng-primitives-extended'
 ---
 
 # Extended
