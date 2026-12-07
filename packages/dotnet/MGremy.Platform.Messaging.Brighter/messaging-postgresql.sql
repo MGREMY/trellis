@@ -41,6 +41,7 @@ CREATE TABLE IF NOT EXISTS messaging.inbox
     handled_at timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (message_id, queue)
 );
+CREATE INDEX IF NOT EXISTS idx_inbox_handled_at ON messaging.inbox (handled_at);
 
 -- The queues the Workers created: AMQP cannot list them, and the queue of a disabled module must be found again
 CREATE TABLE IF NOT EXISTS messaging.known_queues

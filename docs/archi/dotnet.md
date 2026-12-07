@@ -410,7 +410,8 @@ Limits:
 - A foreign message with invalid AMQP properties blocks its queue: Brighter cannot reject it. Remove
   it by hand, and let only the application write to its exchanges.
 - The Workers sharing a database must have the same active modules.
-- The inbox is never purged.
+- A duplicate received more than 30 days after the message was handled is handled again: the inbox
+  forgets it.
 
 Brighter 10.8.2 needs workarounds, each explained where it is (`SweeperLock`, `OriginTracer`,
 `RabbitMqProducer`, `RabbitMqChannel`, `ProducerRegistry`, `MessagingOutbox`, `MessageProcessor`).

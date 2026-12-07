@@ -182,6 +182,7 @@ public static class BrighterMessagingServiceCollectionExtensions
                 ServiceLifetime.Singleton);
 
         services.AddHostedService<ServiceActivatorHostedService>();
+        services.AddHostedService(sp => new InboxCleaner(databaseConnectionString, sp.GetRequiredService<ILogger<InboxCleaner>>()));
         brighter
             .UseOutboxSweeper(x =>
             {
