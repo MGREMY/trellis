@@ -88,7 +88,8 @@
       "MGremy.Platform.AspNetCore",
       "MGremy.Platform.Caching",
       "MGremy.Platform.Storage",
-      "MGremy.Platform.Realtime.Redis"
+      "MGremy.Platform.Realtime.Redis",
+      "MGremy.Platform.Scheduling.Quartz"
     ],
     "projectsRelationship": "fixed",
     "version": {

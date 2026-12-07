@@ -26,6 +26,7 @@ packages/dotnet/
 ├── MGremy.Platform.Caching/             NuGet MGremy.Platform.Caching: one cache per module (FusionCache, Redis)
 ├── MGremy.Platform.Storage/             NuGet MGremy.Platform.Storage: file storage on the local disk
 ├── MGremy.Platform.Realtime.Redis/      NuGet MGremy.Platform.Realtime.Redis: realtime signals on Redis publish/subscribe
+├── MGremy.Platform.Scheduling.Quartz/   NuGet MGremy.Platform.Scheduling.Quartz: schedules of the modules on Quartz.NET and PostgreSQL
 └── tests/
     ├── Directory.Build.props            Test settings: not packable, no XML docs, xUnit v3 stack for *.Tests
     ├── testconfig.json                  coverlet.MTP settings (Cobertura)
@@ -37,6 +38,7 @@ packages/dotnet/
     ├── MGremy.Platform.Caching.Tests/
     ├── MGremy.Platform.Storage.Tests/
     ├── MGremy.Platform.Realtime.Redis.Tests/
+    ├── MGremy.Platform.Scheduling.Quartz.Tests/
     ├── MGremy.Specifications.Tests/
     └── MGremy.Pagination.Generator.Tests/
 ```
@@ -84,27 +86,29 @@ pnpm exec nx run-many -t build test pack -p 'MGremy.*'
 pnpm exec nx test MGremy.Pagination.Generator.Tests
 ```
 
-| Nx project                              | Targets                                            |
-| --------------------------------------- | -------------------------------------------------- |
-| `MGremy.Specifications`                 | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Pagination`                     | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Pagination.Generator`           | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Platform.Abstractions`          | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Platform`                       | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Platform.AspNetCore`            | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Platform.Caching`               | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Platform.Storage`               | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Platform.Realtime.Redis`        | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Tests.Shared`                   | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Platform.TestModules.Samples.*` | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Platform.Abstractions.Tests`    | `build`, `build:release`, `test`, `clean`, `watch` |
-| `MGremy.Platform.Tests`                 | `build`, `build:release`, `test`, `clean`, `watch` |
-| `MGremy.Platform.AspNetCore.Tests`      | `build`, `build:release`, `test`, `clean`, `watch` |
-| `MGremy.Platform.Caching.Tests`         | `build`, `build:release`, `test`, `clean`, `watch` |
-| `MGremy.Platform.Storage.Tests`         | `build`, `build:release`, `test`, `clean`, `watch` |
-| `MGremy.Platform.Realtime.Redis.Tests`  | `build`, `build:release`, `test`, `clean`, `watch` |
-| `MGremy.Specifications.Tests`           | `build`, `build:release`, `test`, `clean`, `watch` |
-| `MGremy.Pagination.Generator.Tests`     | `build`, `build:release`, `test`, `clean`, `watch` |
+| Nx project                                | Targets                                            |
+| ----------------------------------------- | -------------------------------------------------- |
+| `MGremy.Specifications`                   | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Pagination`                       | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Pagination.Generator`             | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.Abstractions`            | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform`                         | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.AspNetCore`              | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.Caching`                 | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.Storage`                 | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.Realtime.Redis`          | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.Scheduling.Quartz`       | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Tests.Shared`                     | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.TestModules.Samples.*`   | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.Abstractions.Tests`      | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Platform.Tests`                   | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Platform.AspNetCore.Tests`        | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Platform.Caching.Tests`           | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Platform.Storage.Tests`           | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Platform.Realtime.Redis.Tests`    | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Platform.Scheduling.Quartz.Tests` | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Specifications.Tests`             | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Pagination.Generator.Tests`       | `build`, `build:release`, `test`, `clean`, `watch` |
 
 `pack` builds in Release and writes the `.nupkg` files to `dist/packages/dotnet`
 (`PackageOutputPath`). Only the published packages produce one: the other projects are
@@ -209,14 +213,15 @@ suffixed), tracked in `AnalyzerReleases.*.md`. To read the generated code, build
 Packages for a modular monolith: its modules are activated by the configuration, and the hosts (an
 API, a Worker, a migrator) only compose them.
 
-| Package                          | Depends on                        | Content                                                            |
-| -------------------------------- | --------------------------------- | ------------------------------------------------------------------ |
-| `MGremy.Platform.Abstractions`   | the DI abstractions of .NET       | The contracts, with no logic                                       |
-| `MGremy.Platform`                | Abstractions, EF Core Relational  | Composition of the modules in any host, data helpers               |
-| `MGremy.Platform.AspNetCore`     | Platform, ASP.NET Core            | HTTP: routes, versions, OpenAPI, permissions, problems             |
-| `MGremy.Platform.Caching`        | Platform, FusionCache             | One cache per module on FusionCache: memory, Redis and a backplane |
-| `MGremy.Platform.Storage`        | Abstractions                      | File storage on the local disk                                     |
-| `MGremy.Platform.Realtime.Redis` | Abstractions, StackExchange.Redis | Realtime signals on Redis publish/subscribe                        |
+| Package                             | Depends on                        | Content                                                                   |
+| ----------------------------------- | --------------------------------- | ------------------------------------------------------------------------- |
+| `MGremy.Platform.Abstractions`      | the DI abstractions of .NET       | The contracts, with no logic                                              |
+| `MGremy.Platform`                   | Abstractions, EF Core Relational  | Composition of the modules in any host, data helpers                      |
+| `MGremy.Platform.AspNetCore`        | Platform, ASP.NET Core            | HTTP: routes, versions, OpenAPI, permissions, problems                    |
+| `MGremy.Platform.Caching`           | Platform, FusionCache             | One cache per module on FusionCache: memory, Redis and a backplane        |
+| `MGremy.Platform.Storage`           | Abstractions                      | File storage on the local disk                                            |
+| `MGremy.Platform.Realtime.Redis`    | Abstractions, StackExchange.Redis | Realtime signals on Redis publish/subscribe                               |
+| `MGremy.Platform.Scheduling.Quartz` | Platform, Quartz.NET, Npgsql      | Sends the scheduled commands of the modules, on Quartz.NET and PostgreSQL |
 
 ### MGremy.Platform.Abstractions
 
@@ -352,6 +357,20 @@ folder are followed: only the application writes there.
 `services.AddRedisRealtimeSignal(connectionString)` registers `IRealtimeSignal` on Redis
 publish/subscribe. Nothing is stored: an instance that is not subscribed misses the signal. The
 callbacks of a subscription run one after the other, and one that throws is logged.
+
+### MGremy.Platform.Scheduling.Quartz
+
+`services.AddQuartzScheduling<AppDbContext>(connectionString)` runs the schedules the modules
+declare with `Schedule<TCommand>(cron)`. A job has no logic: it sends its command as
+`SystemActor("blogs.purge-drafts")` and saves the context, which releases the command. The jobs are
+stored in PostgreSQL: one Worker runs each of them, and a run missed while every Worker was down is
+caught up once. At startup, the jobs of the modules no longer active are deleted.
+
+- The cron has five fields, in UTC. Restricting both the day of the month and the day of the week is
+  refused: Quartz cannot express it.
+- The package never creates its tables: copy `quartz-postgresql.sql` (folder `sql` of the package)
+  into a migration of the application. It creates them in the `quartz` schema, and a Worker refuses
+  to start without them. A Quartz upgrade that changes the tables needs a new migration.
 
 ## Adding a package
 

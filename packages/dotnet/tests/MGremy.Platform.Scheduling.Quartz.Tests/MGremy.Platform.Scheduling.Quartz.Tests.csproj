@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="../../MGremy.Platform.Scheduling.Quartz/MGremy.Platform.Scheduling.Quartz.csproj"/>
+
+        <PackageReference Include="Microsoft.Extensions.Hosting"/>
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL"/>
+
+        <!-- The script of the package, which the tests run as the migration of an application would -->
+        <None Include="../../MGremy.Platform.Scheduling.Quartz/quartz-postgresql.sql" Link="quartz-postgresql.sql" CopyToOutputDirectory="PreserveNewest"/>
+    </ItemGroup>
+
+</Project>
