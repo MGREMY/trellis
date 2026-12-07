@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="../../Common/Sandbox.Common/Sandbox.Common.csproj"/>
+        <ProjectReference Include="$(MGremyPackages)MGremy.Platform/MGremy.Platform.csproj"/>
+        <ProjectReference Include="$(MGremyPackages)MGremy.Specifications/MGremy.Specifications.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Proxies"/>
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- Scripts run by SqlScriptMigration, embedded as "SqlScripts/<MigrationId>/<Before|After>/<path>.sql" -->
+        <EmbeddedResource Include="SqlScripts\**\*.sql"
+                          LogicalName="SqlScripts/$([System.String]::Copy('%(RecursiveDir)').Replace('\', '/'))%(Filename)%(Extension)"/>
+    </ItemGroup>
+
+</Project>

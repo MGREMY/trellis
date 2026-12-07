@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="$(MGremyPackages)MGremy.Pagination/MGremy.Pagination.csproj"/>
+        <ProjectReference Include="$(MGremyPackages)MGremy.Platform.Abstractions/MGremy.Platform.Abstractions.csproj"/>
+        <ProjectReference Include="$(MGremyPackages)MGremy.Platform.AspNetCore/MGremy.Platform.AspNetCore.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="FluentValidation"/>
+    </ItemGroup>
+
+</Project>

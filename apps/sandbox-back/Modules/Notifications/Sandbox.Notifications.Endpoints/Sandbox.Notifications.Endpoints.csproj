@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../../../Modules/Notifications/Sandbox.Notifications.Abstractions/Sandbox.Notifications.Abstractions.csproj"/>
+        <ProjectReference Include="../../../Common/Sandbox.Common.Http/Sandbox.Common.Http.csproj"/>
+        <ProjectReference Include="$(MGremyPackages)MGremy.Platform.AspNetCore/MGremy.Platform.AspNetCore.csproj"/>
+    </ItemGroup>
+
+</Project>

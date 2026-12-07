@@ -30,11 +30,49 @@
         <Project Path="packages/dotnet/tests/MGremy.Platform.Messaging.Brighter.Tests/MGremy.Platform.Messaging.Brighter.Tests.csproj"/>
     </Folder>
     <Folder Name="/Sandbox/">
-        <Project Path="apps/sandbox-back/Sandbox.Api/Sandbox.Api.csproj"/>
         <Project Path="apps/sandbox-back/Sandbox.AppHost/Sandbox.AppHost.csproj"/>
         <Project Path="apps/sandbox-back/Sandbox.ServiceDefaults/Sandbox.ServiceDefaults.csproj"/>
         <Project Path="apps/sandbox-back/Sandbox.ServiceDefaults.Http/Sandbox.ServiceDefaults.Http.csproj"/>
+        <Project Path="apps/sandbox-back/Host/Sandbox.Host.Api/Sandbox.Host.Api.csproj"/>
         <Project Path="apps/sandbox-back/Host/Sandbox.Host.Gateway/Sandbox.Host.Gateway.csproj"/>
+        <Project Path="apps/sandbox-back/Host/Sandbox.Host.Migrator/Sandbox.Host.Migrator.csproj"/>
+        <Project Path="apps/sandbox-back/Host/Sandbox.Host.Worker/Sandbox.Host.Worker.csproj"/>
+        <Project Path="apps/sandbox-back/Domain/Sandbox.Domain/Sandbox.Domain.csproj"/>
+        <Project Path="apps/sandbox-back/Common/Sandbox.Common/Sandbox.Common.csproj"/>
+        <Project Path="apps/sandbox-back/Common/Sandbox.Common.Http/Sandbox.Common.Http.csproj"/>
+    </Folder>
+    <Folder Name="/Sandbox/Modules/Blogs/">
+        <Project Path="apps/sandbox-back/Modules/Blogs/Sandbox.Blogs.Contracts/Sandbox.Blogs.Contracts.csproj"/>
+        <Project Path="apps/sandbox-back/Modules/Blogs/Sandbox.Blogs.Abstractions/Sandbox.Blogs.Abstractions.csproj"/>
+        <Project Path="apps/sandbox-back/Modules/Blogs/Sandbox.Blogs.Services/Sandbox.Blogs.Services.csproj"/>
+        <Project Path="apps/sandbox-back/Modules/Blogs/Sandbox.Blogs.Endpoints/Sandbox.Blogs.Endpoints.csproj"/>
+    </Folder>
+    <Folder Name="/Sandbox/Modules/Notifications/">
+        <Project Path="apps/sandbox-back/Modules/Notifications/Sandbox.Notifications.Contracts/Sandbox.Notifications.Contracts.csproj"/>
+        <Project Path="apps/sandbox-back/Modules/Notifications/Sandbox.Notifications.Abstractions/Sandbox.Notifications.Abstractions.csproj"/>
+        <Project Path="apps/sandbox-back/Modules/Notifications/Sandbox.Notifications.Services/Sandbox.Notifications.Services.csproj"/>
+        <Project Path="apps/sandbox-back/Modules/Notifications/Sandbox.Notifications.Endpoints/Sandbox.Notifications.Endpoints.csproj"/>
+        <Project Path="apps/sandbox-back/Modules/Notifications/Sandbox.Notifications.Consumers/Sandbox.Notifications.Consumers.csproj"/>
+    </Folder>
+    <Folder Name="/Sandbox/Modules/Posts/">
+        <Project Path="apps/sandbox-back/Modules/Posts/Sandbox.Posts.Contracts/Sandbox.Posts.Contracts.csproj"/>
+        <Project Path="apps/sandbox-back/Modules/Posts/Sandbox.Posts.Abstractions/Sandbox.Posts.Abstractions.csproj"/>
+        <Project Path="apps/sandbox-back/Modules/Posts/Sandbox.Posts.Services/Sandbox.Posts.Services.csproj"/>
+        <Project Path="apps/sandbox-back/Modules/Posts/Sandbox.Posts.Endpoints/Sandbox.Posts.Endpoints.csproj"/>
+        <Project Path="apps/sandbox-back/Modules/Posts/Sandbox.Posts.Consumers/Sandbox.Posts.Consumers.csproj"/>
+    </Folder>
+    <Folder Name="/Sandbox/Modules/Roles/">
+        <Project Path="apps/sandbox-back/Modules/Roles/Sandbox.Roles.Contracts/Sandbox.Roles.Contracts.csproj"/>
+        <Project Path="apps/sandbox-back/Modules/Roles/Sandbox.Roles.Abstractions/Sandbox.Roles.Abstractions.csproj"/>
+        <Project Path="apps/sandbox-back/Modules/Roles/Sandbox.Roles.Services/Sandbox.Roles.Services.csproj"/>
+        <Project Path="apps/sandbox-back/Modules/Roles/Sandbox.Roles.Endpoints/Sandbox.Roles.Endpoints.csproj"/>
+        <Project Path="apps/sandbox-back/Modules/Roles/Sandbox.Roles.Consumers/Sandbox.Roles.Consumers.csproj"/>
+    </Folder>
+    <Folder Name="/Sandbox/Modules/Users/">
+        <Project Path="apps/sandbox-back/Modules/Users/Sandbox.Users.Contracts/Sandbox.Users.Contracts.csproj"/>
+        <Project Path="apps/sandbox-back/Modules/Users/Sandbox.Users.Abstractions/Sandbox.Users.Abstractions.csproj"/>
+        <Project Path="apps/sandbox-back/Modules/Users/Sandbox.Users.Services/Sandbox.Users.Services.csproj"/>
+        <Project Path="apps/sandbox-back/Modules/Users/Sandbox.Users.Endpoints/Sandbox.Users.Endpoints.csproj"/>
     </Folder>
     <Folder Name="/Sandbox/Tests/">
         <Project Path="apps/sandbox-back/Tests/Sandbox.Tests.Shared/Sandbox.Tests.Shared.csproj"/>

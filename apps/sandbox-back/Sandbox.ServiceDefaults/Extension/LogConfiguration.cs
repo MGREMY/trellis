@@ -2,6 +2,7 @@ using System.Globalization;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Serilog;
+using Serilog.Extensions.Logging;
 using Serilog.Sinks.OpenTelemetry;
 using Serilog.Sinks.SystemConsole.Themes;
 
@@ -56,7 +57,8 @@ internal static class LogConfiguration
                     });
 
             builder.Logging.ClearProviders();
-            builder.Logging.AddSerilog(loggerConfiguration.CreateLogger());
+            // Not AddSerilog: it adds a filter that accepts everything, and the Logging section would have no effect
+            builder.Logging.AddProvider(new SerilogLoggerProvider(loggerConfiguration.CreateLogger(), dispose: true));
 
             return builder;
         }

@@ -10,6 +10,8 @@
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
         <IsPackable>false</IsPackable>
+        <!-- The packages are used from their sources -->
+        <MGremyPackages>$(MSBuildThisFileDirectory)../../packages/dotnet/</MGremyPackages>
     </PropertyGroup>
 
     <!-- Nx project tags, read by @nx/dotnet -->

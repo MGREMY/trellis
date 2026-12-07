@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="../../../Modules/Notifications/Sandbox.Notifications.Abstractions/Sandbox.Notifications.Abstractions.csproj"/>
+        <ProjectReference Include="../../../Domain/Sandbox.Domain/Sandbox.Domain.csproj"/>
+        <ProjectReference Include="$(MGremyPackages)MGremy.Platform.Abstractions/MGremy.Platform.Abstractions.csproj"/>
+    </ItemGroup>
+
+</Project>
