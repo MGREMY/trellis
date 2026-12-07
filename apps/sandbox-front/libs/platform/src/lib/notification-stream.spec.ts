@@ -68,9 +68,13 @@ describe('NOTIFICATION_STREAM', () => {
   it('tries again when the first connection fails', async () => {
     hub.start.mockRejectedValueOnce(new Error('offline'));
     connect();
+    await vi.waitFor(() => expect(hub.start).toHaveBeenCalledOnce());
+    expect(connected).not.toHaveBeenCalled();
 
-    await vi.waitFor(() => expect(connected).toHaveBeenCalledOnce());
+    await vi.advanceTimersByTimeAsync(1000);
+
     expect(hub.start).toHaveBeenCalledTimes(2);
+    expect(connected).toHaveBeenCalledOnce();
   });
 
   it('connects again when the connection closes, and says it', async () => {
