@@ -14,8 +14,8 @@ export interface BellItem {
 }
 
 /**
- * The only subscriber of the notifications: the stored ones at startup, then those pushed in real time. The module of each
- * one describes it.
+ * The only subscriber of the notifications: the stored ones, then those pushed in real time. The module of each one
+ * describes it.
  */
 @Injectable()
 export class NotificationCenter {
@@ -37,20 +37,15 @@ export class NotificationCenter {
   readonly failed = this._failed.asReadonly();
 
   constructor() {
-    this._stream
+    this._stream.messages
       .pipe(takeUntilDestroyed(this._destroyRef))
       .subscribe((message) => void this._receive(message));
 
-    this._api
-      .list()
+    this._loadStored();
+    // Those sent while the stream was not connected
+    this._stream.connected
       .pipe(takeUntilDestroyed(this._destroyRef))
-      .subscribe({
-        next: (notifications) => void this._addStored(notifications),
-        error: (error: unknown) => {
-          this._failed.set(true);
-          console.error('The notifications could not be loaded', error);
-        },
-      });
+      .subscribe(() => this._loadStored());
   }
 
   markRead(id: string): void {
@@ -66,6 +61,22 @@ export class NotificationCenter {
           )
         )
       );
+  }
+
+  private _loadStored(): void {
+    this._api
+      .list()
+      .pipe(takeUntilDestroyed(this._destroyRef))
+      .subscribe({
+        next: (notifications) => {
+          this._failed.set(false);
+          void this._addStored(notifications);
+        },
+        error: (error: unknown) => {
+          this._failed.set(true);
+          console.error('The notifications could not be loaded', error);
+        },
+      });
   }
 
   private async _addStored(notifications: readonly StoredNotification[]): Promise<void> {

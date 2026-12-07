@@ -4,6 +4,7 @@ import { FakeServer } from './fake-server';
 import { HttpBackend } from '@angular/common/http';
 import { EnvironmentProviders, inject, makeEnvironmentProviders } from '@angular/core';
 import { NOTIFICATION_STREAM } from '@sandbox/platform';
+import { NEVER } from 'rxjs';
 
 const ALL_MODULES = ['blogs', 'posts'];
 const ALL_PERMISSIONS = ['blogs:read', 'blogs:write', 'posts:read'];
@@ -25,6 +26,9 @@ export function provideFakeBack(search = document.location.search): EnvironmentP
         new FakeServer(list('modules', ALL_MODULES), list('permissions', ALL_PERMISSIONS)),
     },
     { provide: HttpBackend, useClass: FakeBackend },
-    { provide: NOTIFICATION_STREAM, useFactory: () => inject(FakeServer).notifications },
+    {
+      provide: NOTIFICATION_STREAM,
+      useFactory: () => ({ messages: inject(FakeServer).notifications, connected: NEVER }),
+    },
   ]);
 }

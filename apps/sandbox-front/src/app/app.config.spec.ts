@@ -3,11 +3,12 @@ import { App } from './app';
 import { appConfig } from './app.config';
 import { bootstrap } from './bootstrap';
 
+import { HttpClient } from '@angular/common/http';
 import { ApplicationRef, mergeApplicationConfig } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { NOTIFICATION_STREAM, provideConfig } from '@sandbox/platform';
-import { Subject } from 'rxjs';
+import { firstValueFrom, Subject } from 'rxjs';
 
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -35,6 +36,7 @@ function stubNetwork(answers: Record<string, () => Response> = {}): void {
 /** Starts the real application on the simulated backend */
 async function start(url: string, query = '') {
   const pushed = new Subject<unknown>();
+  const connected = new Subject<void>();
   history.replaceState(null, '', `/app${url}`);
   stubNetwork();
 
@@ -44,13 +46,13 @@ async function start(url: string, query = '') {
       providers: [
         provideConfig(config),
         provideFakeBack(query),
-        { provide: NOTIFICATION_STREAM, useValue: pushed },
+        { provide: NOTIFICATION_STREAM, useValue: { messages: pushed, connected } },
       ],
     })
   );
   await app.whenStable();
 
-  return { pushed, router: app.injector.get(Router) };
+  return { connected, pushed, router: app.injector.get(Router) };
 }
 
 const text = (selector: string) => document.querySelector(selector)?.textContent?.trim();
@@ -271,6 +273,17 @@ describe('application', () => {
         `/app${BLOG}`
       );
       expect(unread()).toBe('2');
+    });
+
+    it('reads the list again at each connection, for those sent before it', async () => {
+      const { connected } = await start('/');
+      await until(() => expect(unread()).toBe('1'));
+      const http = app?.injector.get(HttpClient);
+      await firstValueFrom(http!.post('/api/blogs', { name: 'Created elsewhere' }));
+
+      connected.next();
+
+      await until(() => expect(unread()).toBe('2'));
     });
 
     it('never puts in the bell one that is not persistent', async () => {
