@@ -1,19 +1,10 @@
-import { MgButton } from '@mgremy/ng-primitives/button';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-
-/** Sandbox page: tries the `@mgremy/*` libraries from their sources */
 @Component({
   selector: 'app-root',
-  imports: [MgButton],
-  templateUrl: './app.html',
+  imports: [RouterOutlet],
+  template: '<router-outlet />',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class App {
-  protected readonly count = signal(0);
-  protected readonly label = computed(() => `Clicked ${this.count()} times`);
-
-  protected increment(): void {
-    this.count.update((count) => count + 1);
-  }
-}
+export class App {}

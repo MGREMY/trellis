@@ -1,0 +1,27 @@
+{
+  "nav": { "title": "Blogs", "list": "All blogs", "new": "New blog" },
+  "fields": {
+    "name": "Name",
+    "description": "Description",
+    "created_at": "Created on",
+    "post_count": "Posts"
+  },
+  "list": { "title": "Blogs" },
+  "detail": { "edit": "Edit", "overview": "Overview", "no_description": "No description" },
+  "summary": { "title": "Table of contents", "empty": "This blog has no post" },
+  "form": {
+    "new_title": "New blog",
+    "edit_title": "Edit the blog",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saved": "“{{ name }}” is saved"
+  },
+  "notif": {
+    "blog_created": "The blog “{{ name }}” has been created",
+    "export_ready": "The export of the blogs is ready"
+  },
+  "errors": {
+    "not_found": "This blog does not exist",
+    "name_taken": "Another blog already has this name"
+  }
+}

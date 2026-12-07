@@ -4,7 +4,7 @@
   "projectType": "application",
   "prefix": "app",
   "sourceRoot": "apps/sandbox-front/src",
-  "tags": ["app"],
+  "tags": ["sandbox-app"],
   "targets": {
     "build": {
       "executor": "@angular/build:application",
@@ -14,18 +14,43 @@
         "outputPath": "dist/apps/sandbox-front",
         "browser": "apps/sandbox-front/src/main.ts",
         "tsConfig": "apps/sandbox-front/tsconfig.app.json",
-        "assets": [{ "glob": "**/*", "input": "apps/sandbox-front/public" }],
-        "styles": ["apps/sandbox-front/src/styles.css", "apps/sandbox-front/src/mg.css"]
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/sandbox-front/public"
+          }
+        ],
+        "styles": ["apps/sandbox-front/src/styles.css", "apps/sandbox-front/src/mg.css"],
+        "baseHref": "/app/"
       },
       "configurations": {
         "production": {
           "budgets": [
-            { "type": "initial", "maximumWarning": "500kb", "maximumError": "1mb" },
-            { "type": "anyComponentStyle", "maximumWarning": "4kb", "maximumError": "8kb" }
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kb",
+              "maximumError": "8kb"
+            }
           ],
           "outputHashing": "all"
         },
         "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "fileReplacements": [
+            {
+              "replace": "apps/sandbox-front/libs/platform/src/environments/environment.ts",
+              "with": "apps/sandbox-front/libs/platform/src/environments/environment.development.ts"
+            }
+          ]
+        },
+        "gateway": {
           "optimization": false,
           "extractLicenses": false,
           "sourceMap": true
@@ -40,8 +65,15 @@
         "port": 4300
       },
       "configurations": {
-        "production": { "buildTarget": "sandbox-front:build:production" },
-        "development": { "buildTarget": "sandbox-front:build:development" }
+        "production": {
+          "buildTarget": "sandbox-front:build:production"
+        },
+        "development": {
+          "buildTarget": "sandbox-front:build:development"
+        },
+        "gateway": {
+          "buildTarget": "sandbox-front:build:gateway"
+        }
       }
     },
     "typecheck": {
@@ -50,7 +82,9 @@
       "inputs": [
         "default",
         "^production",
-        { "externalDependencies": ["@angular/compiler-cli", "typescript"] }
+        {
+          "externalDependencies": ["@angular/compiler-cli", "typescript"]
+        }
       ],
       "options": {
         "command": "ngc -p apps/sandbox-front/tsconfig.app.json --noEmit"

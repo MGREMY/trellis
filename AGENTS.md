@@ -73,7 +73,7 @@ Sandboxes for local development (not released, not in Codecov, not in the docume
 and the back are two separate processes: the Aspire AppHost never launches the front.
 
 ```bash
-pnpm exec nx serve sandbox-front                    # http://localhost:4300
+pnpm exec nx serve sandbox-front                    # http://localhost:4300/app/
 dotnet run --project apps/sandbox-back/Sandbox.AppHost
 ```
 
@@ -103,7 +103,8 @@ packages/                        Released together with one version (npm and NuG
     └── tests/                   xUnit v3 test projects and MGremy.Tests.Shared
 apps/
 ├── documentation/               Documentation site (doc.mgremy.xyz)
-├── sandbox-front/               Angular sandbox using the libraries from their sources (local development)
+├── sandbox-front/               Modular Angular sandbox using the libraries from their sources (local development)
+│   └── libs/                    Its platform, its shell and its modules, one Nx project per library
 └── sandbox-back/                .NET sandbox: Sandbox.Api and its Aspire AppHost (local development)
 tools/
 ├── eslint/                      Shared ESLint config of the Angular projects
