@@ -21,6 +21,7 @@ pnpm add @mgremy/core
 | [@mgremy/core](/documentation/core/auth)                    | `createAuth`, `createAuthorization`, `createConfig`, `createErrorHandling`, `paginated`, guards |
 | [@mgremy/core](/documentation/core/services)                | Services: storage, theme                                                                        |
 | [@mgremy/core/translation](/documentation/core/translation) | `provideTranslation`, `httpSource`                                                              |
+| [@mgremy/core/modules](/documentation/core/modules)         | `provideAppModules`, `moduleRoutes`, navigation, breadcrumb, slots, notifications, search       |
 | [@mgremy/core/models](/documentation/core/models)           | Zod schemas of the contracts of the platform                                                    |
 | [@mgremy/core/pipes](/documentation/core/pipes)             | `arrayFilter`, `localizedDate`, `enumKeyValuePair`, `firstLetterUpper`                          |
 | [@mgremy/core/resolvers](/documentation/core/resolvers)     | `paramResolver`                                                                                 |

@@ -9,6 +9,7 @@
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `@mgremy/core`             | `createAuth`, `createAuthorization`, `createConfig`, `createErrorHandling`, `paginated`, the guards and interceptors, storage, theme, `uniqueId` |
 | `@mgremy/core/translation` | `provideTranslation`, `httpSource`, `TranslationService` (needs the optional peer `@ngx-translate/core`)                                         |
+| `@mgremy/core/modules`     | The module mechanism: `provideAppModules`, `moduleRoutes`, navigation, breadcrumb, slots, notifications, search                                  |
 | `@mgremy/core/pipes`       | `arrayFilter`, `localizedDate`, `enumKeyValuePair`, `firstLetterUpper`                                                                           |
 | `@mgremy/core/resolvers`   | `paramResolver`                                                                                                                                  |
 | `@mgremy/core/validators`  | `controlMatchValidator`                                                                                                                          |
@@ -80,7 +81,8 @@ keys of the handlers (`RequirementOf<typeof authorization>`).
 `authenticatedGuard`, `anonymousGuard(options?)` and `authorizedGuard(requirement, options?)` take
 no argument at call time, so they fit `canMatch` (to be preferred: the code of the route is not
 downloaded) and `canActivate`. An anonymous user goes to the login, then comes back; a signed-in
-user lacking a right is sent to the forbidden page without changing the URL.
+user lacking a right is sent to the forbidden page with `skipLocationChange`: a direct load of
+`/blogs` keeps its URL, a click inside the application keeps the URL of the previous page.
 
 ### Errors
 
@@ -110,6 +112,27 @@ the interceptors.
 `@mgremy/core/models` holds Zod schemas (`BffUserSchema`, `ZProblemDetails`, `PlatformErrors`,
 `isoDate`, `PermissionsSchema`, `ActiveModulesSchema`, `NotificationEnvelopeSchema`, `UserSchema`,
 `RoleSchema`, `defineSlot`): types are inferred from them, with `isoDate` as the codec of the dates.
+
+### Modules
+
+`@mgremy/core/modules` runs a modular application; `apps/sandbox-front` is its reference use
+([sandboxes](sandboxes.md)).
+
+- An `AppModule` is a light descriptor of the main bundle: everything else goes through `import()`.
+  `provideAppModules()` declares the modules of the build, under `APP_MODULES`.
+- `ModuleRegistry` (internal) is the only place deciding what is active: declared, returned by
+  `GET /api/modules`, and every `requires` active. It loads once the user is known, and a failure
+  stops the startup. An anonymous user has no active module: `moduleRoutes()` goes under
+  `authenticatedGuard`.
+- The navigation, the slots, the search and the notifications start from `registry.accessible()`,
+  which applies the `requirement` of the module: an entry can only add to it.
+- An inactive module does not match (404), and this is checked before its requirement.
+- The entry point never imports `@mgremy/core/translation`: `moduleSources()` only returns
+  `TranslationSource` functions.
+- `defineSlot` is in `@mgremy/core/models`: the `model` library of a module declares a slot without
+  depending on the mechanism.
+- Notification handlers and search providers are created once, outside the routes: they do not see
+  the services provided by the routes of their module.
 
 ## Documentation
 
