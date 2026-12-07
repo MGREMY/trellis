@@ -45,8 +45,9 @@ packages/dotnet/
     └── MGremy.Pagination.Generator.Tests/
 ```
 
-The `@nx/dotnet` plugin entry of `nx.json` is scoped with `include` to `packages/dotnet/**` and
-`apps/sandbox-back/**`: .NET projects elsewhere are not seen by Nx.
+`nx.json` has two `@nx/dotnet` entries: `packages/dotnet/**`, whose tests collect the coverage, and
+`apps/sandbox-back/**`, whose tests do not (the sandbox stays out of Codecov). .NET projects
+elsewhere are not seen by Nx.
 
 ## Sandbox
 
@@ -55,10 +56,14 @@ The `@nx/dotnet` plugin entry of `nx.json` is scoped with `include` to `packages
 
 ```
 apps/sandbox-back/
-├── Directory.Build.props      net11.0, not packable, NxTag dotnet + sandbox (no XML docs enforced)
-├── Directory.Packages.props   Central package management of the sandbox (Aspire.Hosting.AppHost)
-├── Sandbox.Api/               ASP.NET Core minimal API, GET /health; references the packages
-└── Sandbox.AppHost/           Aspire AppHost (Aspire.AppHost.Sdk 17) starting Sandbox.Api
+├── Directory.Build.props         net11.0, not packable, NxTag dotnet + sandbox (no XML docs enforced)
+├── Directory.Packages.props      Central package management of the sandbox
+├── Sandbox.Api/                  ASP.NET Core minimal API, GET /health; references the packages
+├── Sandbox.AppHost/              Aspire AppHost (Aspire.AppHost.Sdk 17)
+├── Sandbox.ServiceDefaults/      Logs, OpenTelemetry and health checks of every host, without ASP.NET Core
+├── Sandbox.ServiceDefaults.Http/ Its HTTP part: ASP.NET Core instrumentation and health endpoints
+├── Host/Sandbox.Host.Gateway/    BFF: OIDC session, CSRF, reverse proxy (a socket from another origin is refused)
+└── Tests/                        Tests of the sandbox and their shared infrastructure
 ```
 
 It was written by hand (no .NET template exists yet), see [sandboxes](sandboxes.md).

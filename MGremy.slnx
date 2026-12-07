@@ -32,5 +32,12 @@
     <Folder Name="/Sandbox/">
         <Project Path="apps/sandbox-back/Sandbox.Api/Sandbox.Api.csproj"/>
         <Project Path="apps/sandbox-back/Sandbox.AppHost/Sandbox.AppHost.csproj"/>
+        <Project Path="apps/sandbox-back/Sandbox.ServiceDefaults/Sandbox.ServiceDefaults.csproj"/>
+        <Project Path="apps/sandbox-back/Sandbox.ServiceDefaults.Http/Sandbox.ServiceDefaults.Http.csproj"/>
+        <Project Path="apps/sandbox-back/Host/Sandbox.Host.Gateway/Sandbox.Host.Gateway.csproj"/>
+    </Folder>
+    <Folder Name="/Sandbox/Tests/">
+        <Project Path="apps/sandbox-back/Tests/Sandbox.Tests.Shared/Sandbox.Tests.Shared.csproj"/>
+        <Project Path="apps/sandbox-back/Tests/Host/Sandbox.Host.Gateway.Tests/Sandbox.Host.Gateway.Tests.csproj"/>
     </Folder>
 </Solution>

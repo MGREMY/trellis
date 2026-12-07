@@ -42,7 +42,7 @@
     },
     {
       "plugin": "@nx/dotnet",
-      "include": ["packages/dotnet/**", "apps/sandbox-back/**"],
+      "include": ["packages/dotnet/**"],
       "options": {
         "test": {
           "outputs": ["{workspaceRoot}/coverage/packages/dotnet/{projectName}"],
@@ -54,6 +54,17 @@
               "--results-directory",
               "../../../../coverage/packages/dotnet/{projectName}"
             ]
+          }
+        }
+      }
+    },
+    {
+      "plugin": "@nx/dotnet",
+      "include": ["apps/sandbox-back/**"],
+      "options": {
+        "test": {
+          "options": {
+            "args": ["--no-build", "--no-restore"]
           }
         }
       }
