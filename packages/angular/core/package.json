@@ -12,9 +12,13 @@
     "@angular/forms": "^22.0.0",
     "@angular/router": "^22.0.0",
     "@ngx-translate/core": "^18.0.0",
-    "@ngx-translate/http-loader": "^18.0.0",
     "rxjs": "^7.8.0",
     "zod": "^4.4.3"
+  },
+  "peerDependenciesMeta": {
+    "@ngx-translate/core": {
+      "optional": true
+    }
   },
   "publishConfig": {
     "access": "public"

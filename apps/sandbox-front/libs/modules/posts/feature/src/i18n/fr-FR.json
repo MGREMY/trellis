@@ -1,0 +1,12 @@
+{
+  "nav": { "title": "Articles" },
+  "fields": { "title": "Titre", "published_at": "Publié le", "draft": "Brouillon" },
+  "list": { "title": "Articles" },
+  "tab": {
+    "title": "Articles",
+    "empty": "Ce blog n'a aucun article",
+    "failed": "Les articles n'ont pas pu être chargés"
+  },
+  "notif": { "post_published": "« {{ title }} » a été publié" },
+  "errors": { "blog_not_found": "Le blog de ces articles n'existe pas" }
+}

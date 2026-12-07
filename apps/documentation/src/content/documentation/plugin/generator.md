@@ -48,10 +48,13 @@ Based on the **@nx/angular:application** generator, it adds:
 
 - **@mgremy/core**, **@mgremy/ng-primitives** and **@mgremy/styles**, with Tailwind (PostCSS) and
   the global stylesheet importing them;
-- an **app.config.ts** providing every [service](/documentation/core/services) of **@mgremy/core**
-  (environment, runtime config, storage, theme, translation, auth through a BFF);
-- the runtime configuration (`assets/config.json`) and the translation files (`i18n/en-US.json`,
-  `i18n/fr-FR.json`);
+- a **platform.ts** creating the [configuration](/documentation/core/config), the
+  [authentication](/documentation/core/auth) (through a BFF) and the
+  [error handling](/documentation/core/errors) (a toast) of **@mgremy/core**, and an
+  **app.config.ts** providing them with the [storage and theme](/documentation/core/services) and
+  the [translations](/documentation/core/translation); the authorization is up to you;
+- the runtime configuration (`assets/config.json`, with `apiUrl` and `defaultLanguage`) and the
+  translation files (`i18n/en-US.json`, `i18n/fr-FR.json`);
 - a Docker image served by nginx, which fills the runtime configuration from the environment
   variables of the container, and its GitHub workflow when the workspace uses the `github` CI;
 - the coverage provider of the tests (`test --coverage`).

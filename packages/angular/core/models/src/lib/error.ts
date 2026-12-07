@@ -1,30 +1,30 @@
 import * as z from 'zod';
 
-const ZParamValue = z.union([z.string(), z.number(), z.boolean(), z.null()]);
-const ZParams = z.record(z.string(), ZParamValue);
-
-/** Schema of one validation error of a `ProblemResponse`: where it applies (`pointer`), its stable `code`, its `params` and a `detail` text. */
-export const ZValidationError = z.object({
-  pointer: z.string(),
-  code: z.string(),
-  params: ZParams.optional(),
-  detail: z.string(),
+/**
+ * Schema of an RFC 9457 problem. Every member is optional and the extension members are kept: extend it with those of
+ * your API.
+ *
+ * @example
+  export const ZApiProblem = ZProblemDetails.extend({ code: z.string().optional() });
+ */
+export const ZProblemDetails = z.looseObject({
+  type: z.string().optional(),
+  title: z.string().nullish(),
+  status: z.number().nullish(),
+  detail: z.string().nullish(),
+  instance: z.string().nullish(),
 });
 
-/** One validation error of a `ProblemResponse`. */
-export type ValidationError = z.infer<typeof ZValidationError>;
+/** An RFC 9457 problem, with its extension members. */
+export type ProblemDetails = z.output<typeof ZProblemDetails>;
 
-/** RFC 9457 ProblemDetails, as returned by the API (with its `code`, `params` and `errors` extensions) */
-export const ZProblemResponse = z.object({
-  type: z.string(),
-  title: z.string(),
-  status: z.number(),
-  instance: z.string().optional(),
-  traceId: z.string().optional(),
-  code: z.string().optional(),
-  params: ZParams.optional(),
-  errors: z.array(ZValidationError).optional(),
-});
-
-/** RFC 9457 ProblemDetails returned by the API. */
-export type ProblemResponse = z.infer<typeof ZProblemResponse>;
+/** Error codes shared by every module of the back. The codes of a module are prefixed by its id (`blogs.not_found`). */
+export const PlatformErrors = {
+  NotFound: 'not_found',
+  NotEmpty: 'not_empty',
+  ValidationFailed: 'validation_failed',
+  InvalidPaginationRequest: 'invalid_pagination_request',
+  ConcurrencyConflict: 'concurrency_conflict',
+  ServiceUnavailable: 'service_unavailable',
+  CsrfTokenInvalid: 'csrf_token_invalid',
+} as const;

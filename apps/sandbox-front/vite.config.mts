@@ -16,7 +16,8 @@ export default defineConfig(() => ({
     globals: true,
     environment: 'jsdom',
     setupFiles: ['src/test-setup.ts'],
-    include: ['**/*.spec.ts'],
+    // The libraries of libs/ are projects of their own
+    include: ['src/**/*.spec.ts'],
     reporters: ['default'],
     // The sandbox is not part of Codecov: no Cobertura file, nothing written to coverage/
     coverage: {

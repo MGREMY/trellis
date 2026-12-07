@@ -1,0 +1,52 @@
+<div role="search">
+  <input
+    #field
+    mgInput
+    type="search"
+    autocomplete="off"
+    class="w-full"
+    [attr.aria-label]="'shell.search.label' | translate"
+    [placeholder]="'shell.search.label' | translate"
+    [value]="text()"
+    (input)="text.set(field.value)" />
+
+  @if (query(); as query) {
+    <div
+      class="absolute z-10 mt-1 flex w-full min-w-72 flex-col gap-3 rounded-lg border border-neutral-200 bg-white p-3 text-sm shadow-md dark:border-white/10 dark:bg-neutral-900"
+      role="region"
+      [attr.aria-label]="'shell.search.results' | translate">
+      @if (searchableModule()) {
+        <div
+          class="flex gap-2"
+          role="group"
+          [attr.aria-label]="'shell.search.scope' | translate">
+          @for (option of scopes; track option) {
+            <button
+              mgButton
+              size="sm"
+              type="button"
+              [variant]="scope() === option ? 'primary' : 'default'"
+              [attr.aria-pressed]="scope() === option"
+              (click)="chosenScope.set(option)">
+              {{ 'shell.search.' + option | translate }}
+            </button>
+          }
+        </div>
+      }
+
+      @for (source of sources(); track source.module.id) {
+        <app-search-group
+          [source]="source"
+          [query]="query"
+          [scope]="scope()"
+          (selected)="clear()" />
+      } @empty {
+        <p role="status">
+          {{
+            (loaded.isLoading() ? 'shell.search.loading' : 'shell.search.unavailable') | translate
+          }}
+        </p>
+      }
+    </div>
+  }
+</div>

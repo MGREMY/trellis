@@ -1,8 +1,5 @@
-import { IEnvironment } from '@mgremy/core';
-
 /** Build-time defaults: `apiUrl` and `defaultLanguage` can be overridden at runtime (assets/config.json) */
-export const environment: IEnvironment = {
-  production: true,
+export const environment = {
   apiUrl: '/api',
   defaultLanguage: 'fr-FR',
 };

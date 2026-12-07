@@ -1,0 +1,32 @@
+import { environment } from '../environments/environment';
+import { ErrorToast } from './error-toast';
+
+import { createAuth, createConfig, createErrorHandling } from '@mgremy/core';
+import { ZProblemDetails } from '@mgremy/core/models';
+
+import { NgpToastManager } from 'ng-primitives/toast';
+
+import { inject } from '@angular/core';
+import * as z from 'zod';
+
+/** Configuration of the application: the build-time environment, overridden by assets/config.json */
+export const { loadConfig, provideConfig, injectConfig } = createConfig({
+  schema: z.object({ apiUrl: z.string(), defaultLanguage: z.string() }),
+  environment,
+});
+
+/** Authentication through the BFF session */
+export const { provideAuth, injectAuth, authenticatedGuard, anonymousGuard } = createAuth();
+
+/** Tells the user, with a toast, that a request failed */
+export const { provideErrorHandling } = createErrorHandling({
+  parse: (response) => ZProblemDetails.safeParse(response.error).data,
+  notify: (error, response) => {
+    // No session (an anonymous visitor) or an expired one: bffInterceptor goes to the login when needed
+    if (response.status === 401) return;
+
+    inject(NgpToastManager).show(ErrorToast, {
+      context: { message: error?.title ?? response.statusText },
+    });
+  },
+});

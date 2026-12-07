@@ -24,6 +24,8 @@ export default [
           ignoredFiles: [
             '{projectRoot}/eslint.config.{js,cjs,mjs,ts,cts,mts}',
             '{projectRoot}/vitest.config.{js,ts,mjs,mts}',
+            // Helpers of the specs, left out of the build
+            '{projectRoot}/src/**/*.testing.ts',
           ],
         },
       ],

@@ -1,18 +1,19 @@
-import { environment } from '../environments/environment';
 import { appRoutes } from './app.routes';
+import { injectConfig, provideAuth, provideErrorHandling } from './platform';
 
 import {
-  provideAuthConfig,
-  provideConfig,
-  provideEnvironmentConfig,
+  bffInterceptor,
+  errorInterceptor,
   provideStorageConfig,
   provideThemeConfig,
-  provideTranslationConfig,
 } from '@mgremy/core';
+import { httpSource, provideTranslation } from '@mgremy/core/translation';
 
 import { provideNgIconsConfig } from '@ng-icons/core';
 
-import { provideHttpClient, withXsrfConfiguration } from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import localeEn from '@angular/common/locales/en';
+import localeFr from '@angular/common/locales/fr';
 import {
   ApplicationConfig,
   provideBrowserGlobalErrorListeners,
@@ -24,22 +25,24 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZonelessChangeDetection(),
     provideBrowserGlobalErrorListeners(),
-    // The BFF session is a cookie: the anti-forgery header is required on unsafe requests
-    provideHttpClient(
-      withXsrfConfiguration({
-        headerName: 'X-XSRF-TOKEN',
-        cookieName: 'XSRF-TOKEN',
-      })
-    ),
+    // The BFF session is a cookie: Angular sends its anti-forgery header, which has the names of the BFF,
+    // on unsafe requests. The configuration is provided by main.ts once loaded.
+    provideHttpClient(withInterceptors([errorInterceptor, bffInterceptor])),
     provideRouter(appRoutes, withComponentInputBinding()),
     provideNgIconsConfig({
       size: '16px',
     }),
-    provideEnvironmentConfig({ value: environment }),
-    provideConfig(),
     provideStorageConfig(),
     provideThemeConfig(),
-    provideTranslationConfig(),
-    provideAuthConfig(),
+    provideTranslation(() => ({
+      languages: [
+        { code: 'en-US', locale: localeEn },
+        { code: 'fr-FR', locale: localeFr },
+      ],
+      defaultLanguage: injectConfig().defaultLanguage,
+      sources: [httpSource()],
+    })),
+    provideAuth(),
+    provideErrorHandling(),
   ],
 };

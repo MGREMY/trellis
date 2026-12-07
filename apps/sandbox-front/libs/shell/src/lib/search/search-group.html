@@ -1,0 +1,30 @@
+<section [attr.aria-label]="source().provider.label | translate">
+  <h3 class="text-xs text-neutral-500 uppercase dark:text-neutral-400">
+    {{ source().provider.label | translate }}
+  </h3>
+  @if (results.isLoading()) {
+    <p role="status">{{ 'shell.search.loading' | translate }}</p>
+  } @else if (results.error()) {
+    <p role="alert">{{ 'shell.search.failed' | translate }}</p>
+  } @else {
+    <ul>
+      @for (item of items(); track $index) {
+        <li>
+          <a
+            class="block rounded px-2 py-1 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+            [routerLink]="item.link"
+            (click)="selected.emit()">
+            {{ item.title }}
+            @if (item.description) {
+              <span class="block text-xs text-neutral-500 dark:text-neutral-400">{{
+                item.description
+              }}</span>
+            }
+          </a>
+        </li>
+      } @empty {
+        <li class="px-2">{{ 'shell.search.empty' | translate }}</li>
+      }
+    </ul>
+  }
+</section>
