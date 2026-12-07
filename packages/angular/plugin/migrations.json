@@ -1,4 +1,21 @@
 {
   "$schema": "../../../node_modules/nx/schemas/migrations-schema.json",
-  "generators": {}
+  "generators": {
+    "0.26.0-generic-auth": {
+      "version": "0.26.0",
+      "description": "Moves the guards, the roles and the application setup to the generic factories of @mgremy/core (createConfig, createAuth, createAuthorization)",
+      "implementation": "./src/migrations/0.26.0/generic-auth"
+    }
+  },
+  "packageJsonUpdates": {
+    "0.26.0": {
+      "version": "0.26.0",
+      "packages": {
+        "@mgremy/core": { "version": "0.26.0", "alwaysAddToPackageJson": false },
+        "@mgremy/styles": { "version": "0.26.0", "alwaysAddToPackageJson": false },
+        "@mgremy/ng-primitives": { "version": "0.26.0", "alwaysAddToPackageJson": false },
+        "@mgremy/ng-primitives-extended": { "version": "0.26.0", "alwaysAddToPackageJson": false }
+      }
+    }
+  }
 }
