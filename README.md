@@ -32,6 +32,7 @@ service...) are documented in [AGENTS.md](AGENTS.md) and, topic by topic, in
 | `MGremy.Platform`              | Composes the modules of a modular monolith in a host: activation by configuration, startup checks, schemas |
 | `MGremy.Platform.AspNetCore`   | Serves the modules over HTTP: routes, API versions, OpenAPI, permissions, problem details                  |
 | `MGremy.Platform.Caching`      | One cache per module on FusionCache: memory, Redis and a backplane                                         |
+| `MGremy.Platform.Storage`      | File storage on the local disk                                                                             |
 
 The npm and NuGet packages are released together and always share the same version, independent from
 the ones of Angular and .NET ([compatibility](docs/archi/ci-and-release.md#compatibility)).
@@ -246,6 +247,7 @@ packages/
     ├── MGremy.Platform/
     ├── MGremy.Platform.AspNetCore/
     ├── MGremy.Platform.Caching/
+    ├── MGremy.Platform.Storage/
     └── tests/                   xUnit projects and their shared infrastructure
 apps/
 ├── documentation/           Documentation site

@@ -24,6 +24,7 @@ packages/dotnet/
 ├── MGremy.Platform/                     NuGet MGremy.Platform: composes the modules in any host (activation, checks, schemas, versioned save)
 ├── MGremy.Platform.AspNetCore/          NuGet MGremy.Platform.AspNetCore: serves the modules over HTTP (routes, versions, OpenAPI, permissions, problems)
 ├── MGremy.Platform.Caching/             NuGet MGremy.Platform.Caching: one cache per module (FusionCache, Redis)
+├── MGremy.Platform.Storage/             NuGet MGremy.Platform.Storage: file storage on the local disk
 └── tests/
     ├── Directory.Build.props            Test settings: not packable, no XML docs, xUnit v3 stack for *.Tests
     ├── testconfig.json                  coverlet.MTP settings (Cobertura)
@@ -33,6 +34,7 @@ packages/dotnet/
     ├── MGremy.Platform.Tests/
     ├── MGremy.Platform.AspNetCore.Tests/
     ├── MGremy.Platform.Caching.Tests/
+    ├── MGremy.Platform.Storage.Tests/
     ├── MGremy.Specifications.Tests/
     └── MGremy.Pagination.Generator.Tests/
 ```
@@ -89,12 +91,14 @@ pnpm exec nx test MGremy.Pagination.Generator.Tests
 | `MGremy.Platform`                       | `build`, `build:release`, `pack`, `clean`, `watch` |
 | `MGremy.Platform.AspNetCore`            | `build`, `build:release`, `pack`, `clean`, `watch` |
 | `MGremy.Platform.Caching`               | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.Storage`               | `build`, `build:release`, `pack`, `clean`, `watch` |
 | `MGremy.Tests.Shared`                   | `build`, `build:release`, `pack`, `clean`, `watch` |
 | `MGremy.Platform.TestModules.Samples.*` | `build`, `build:release`, `pack`, `clean`, `watch` |
 | `MGremy.Platform.Abstractions.Tests`    | `build`, `build:release`, `test`, `clean`, `watch` |
 | `MGremy.Platform.Tests`                 | `build`, `build:release`, `test`, `clean`, `watch` |
 | `MGremy.Platform.AspNetCore.Tests`      | `build`, `build:release`, `test`, `clean`, `watch` |
 | `MGremy.Platform.Caching.Tests`         | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Platform.Storage.Tests`         | `build`, `build:release`, `test`, `clean`, `watch` |
 | `MGremy.Specifications.Tests`           | `build`, `build:release`, `test`, `clean`, `watch` |
 | `MGremy.Pagination.Generator.Tests`     | `build`, `build:release`, `test`, `clean`, `watch` |
 
@@ -207,6 +211,7 @@ API, a Worker, a migrator) only compose them.
 | `MGremy.Platform`              | Abstractions, EF Core Relational | Composition of the modules in any host, data helpers               |
 | `MGremy.Platform.AspNetCore`   | Platform, ASP.NET Core           | HTTP: routes, versions, OpenAPI, permissions, problems             |
 | `MGremy.Platform.Caching`      | Platform, FusionCache            | One cache per module on FusionCache: memory, Redis and a backplane |
+| `MGremy.Platform.Storage`      | Abstractions                     | File storage on the local disk                                     |
 
 ### MGremy.Platform.Abstractions
 
@@ -330,6 +335,12 @@ The host calls `services.AddRedisCaching(connectionString)` once. A module calls
 `services.AddModuleCache()` in its own registration and injects
 `[FromKeyedServices(BlogsModule.Id)] ICacheService`: its keys and tags are prefixed with its id, so
 two modules never share an entry. Entries live five minutes by default.
+
+### MGremy.Platform.Storage
+
+`services.AddLocalFileStorage(dataPath)` registers `IFileStorageService` on a folder of the disk. A
+name resolving outside the folder is refused with an `ArgumentException`. Symbolic links inside the
+folder are followed: only the application writes there.
 
 ## Adding a package
 

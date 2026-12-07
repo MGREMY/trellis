@@ -86,7 +86,8 @@
       "MGremy.Platform",
       "MGremy.Platform.Abstractions",
       "MGremy.Platform.AspNetCore",
-      "MGremy.Platform.Caching"
+      "MGremy.Platform.Caching",
+      "MGremy.Platform.Storage"
     ],
     "projectsRelationship": "fixed",
     "version": {
