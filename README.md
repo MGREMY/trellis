@@ -24,15 +24,16 @@ service...) are documented in [AGENTS.md](AGENTS.md) and, topic by topic, in
 | `@mgremy/ng-primitives-extended` | Components ng-primitives does not provide                                                                                 |
 | `@mgremy/plugin`                 | Nx preset and Angular application generator                                                                               |
 
-| NuGet package                  | Content                                                                                                    |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| `MGremy.Specifications`        | Composable specifications on expression trees                                                              |
-| `MGremy.Pagination.Generator`  | Source generator for filtering, sorting and paging EF Core queries, with its request models                |
-| `MGremy.Platform.Abstractions` | Contracts of a modular monolith: modules, service responses and errors, actors, messaging, cache           |
-| `MGremy.Platform`              | Composes the modules of a modular monolith in a host: activation by configuration, startup checks, schemas |
-| `MGremy.Platform.AspNetCore`   | Serves the modules over HTTP: routes, API versions, OpenAPI, permissions, problem details                  |
-| `MGremy.Platform.Caching`      | One cache per module on FusionCache: memory, Redis and a backplane                                         |
-| `MGremy.Platform.Storage`      | File storage on the local disk                                                                             |
+| NuGet package                    | Content                                                                                                    |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `MGremy.Specifications`          | Composable specifications on expression trees                                                              |
+| `MGremy.Pagination.Generator`    | Source generator for filtering, sorting and paging EF Core queries, with its request models                |
+| `MGremy.Platform.Abstractions`   | Contracts of a modular monolith: modules, service responses and errors, actors, messaging, cache           |
+| `MGremy.Platform`                | Composes the modules of a modular monolith in a host: activation by configuration, startup checks, schemas |
+| `MGremy.Platform.AspNetCore`     | Serves the modules over HTTP: routes, API versions, OpenAPI, permissions, problem details                  |
+| `MGremy.Platform.Caching`        | One cache per module on FusionCache: memory, Redis and a backplane                                         |
+| `MGremy.Platform.Storage`        | File storage on the local disk                                                                             |
+| `MGremy.Platform.Realtime.Redis` | Realtime signals on Redis publish/subscribe                                                                |
 
 The npm and NuGet packages are released together and always share the same version, independent from
 the ones of Angular and .NET ([compatibility](docs/archi/ci-and-release.md#compatibility)).
@@ -248,6 +249,7 @@ packages/
     ├── MGremy.Platform.AspNetCore/
     ├── MGremy.Platform.Caching/
     ├── MGremy.Platform.Storage/
+    ├── MGremy.Platform.Realtime.Redis/
     └── tests/                   xUnit projects and their shared infrastructure
 apps/
 ├── documentation/           Documentation site

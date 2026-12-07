@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="../../MGremy.Platform.Realtime.Redis/MGremy.Platform.Realtime.Redis.csproj"/>
+
+        <PackageReference Include="Microsoft.Extensions.Hosting"/>
+    </ItemGroup>
+
+</Project>

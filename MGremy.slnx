@@ -8,6 +8,7 @@
         <Project Path="packages/dotnet/MGremy.Specifications/MGremy.Specifications.csproj"/>
         <Project Path="packages/dotnet/MGremy.Platform.Caching/MGremy.Platform.Caching.csproj"/>
         <Project Path="packages/dotnet/MGremy.Platform.Storage/MGremy.Platform.Storage.csproj"/>
+        <Project Path="packages/dotnet/MGremy.Platform.Realtime.Redis/MGremy.Platform.Realtime.Redis.csproj"/>
     </Folder>
     <Folder Name="/Tests/">
         <Project Path="packages/dotnet/tests/MGremy.Pagination.Generator.Tests/MGremy.Pagination.Generator.Tests.csproj"/>
@@ -22,6 +23,7 @@
         <Project Path="packages/dotnet/tests/MGremy.Tests.Shared/MGremy.Tests.Shared.csproj"/>
         <Project Path="packages/dotnet/tests/MGremy.Platform.Caching.Tests/MGremy.Platform.Caching.Tests.csproj"/>
         <Project Path="packages/dotnet/tests/MGremy.Platform.Storage.Tests/MGremy.Platform.Storage.Tests.csproj"/>
+        <Project Path="packages/dotnet/tests/MGremy.Platform.Realtime.Redis.Tests/MGremy.Platform.Realtime.Redis.Tests.csproj"/>
     </Folder>
     <Folder Name="/Sandbox/">
         <Project Path="apps/sandbox-back/Sandbox.Api/Sandbox.Api.csproj"/>

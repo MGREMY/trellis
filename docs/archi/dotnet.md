@@ -25,6 +25,7 @@ packages/dotnet/
 ├── MGremy.Platform.AspNetCore/          NuGet MGremy.Platform.AspNetCore: serves the modules over HTTP (routes, versions, OpenAPI, permissions, problems)
 ├── MGremy.Platform.Caching/             NuGet MGremy.Platform.Caching: one cache per module (FusionCache, Redis)
 ├── MGremy.Platform.Storage/             NuGet MGremy.Platform.Storage: file storage on the local disk
+├── MGremy.Platform.Realtime.Redis/      NuGet MGremy.Platform.Realtime.Redis: realtime signals on Redis publish/subscribe
 └── tests/
     ├── Directory.Build.props            Test settings: not packable, no XML docs, xUnit v3 stack for *.Tests
     ├── testconfig.json                  coverlet.MTP settings (Cobertura)
@@ -35,6 +36,7 @@ packages/dotnet/
     ├── MGremy.Platform.AspNetCore.Tests/
     ├── MGremy.Platform.Caching.Tests/
     ├── MGremy.Platform.Storage.Tests/
+    ├── MGremy.Platform.Realtime.Redis.Tests/
     ├── MGremy.Specifications.Tests/
     └── MGremy.Pagination.Generator.Tests/
 ```
@@ -92,6 +94,7 @@ pnpm exec nx test MGremy.Pagination.Generator.Tests
 | `MGremy.Platform.AspNetCore`            | `build`, `build:release`, `pack`, `clean`, `watch` |
 | `MGremy.Platform.Caching`               | `build`, `build:release`, `pack`, `clean`, `watch` |
 | `MGremy.Platform.Storage`               | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.Realtime.Redis`        | `build`, `build:release`, `pack`, `clean`, `watch` |
 | `MGremy.Tests.Shared`                   | `build`, `build:release`, `pack`, `clean`, `watch` |
 | `MGremy.Platform.TestModules.Samples.*` | `build`, `build:release`, `pack`, `clean`, `watch` |
 | `MGremy.Platform.Abstractions.Tests`    | `build`, `build:release`, `test`, `clean`, `watch` |
@@ -99,6 +102,7 @@ pnpm exec nx test MGremy.Pagination.Generator.Tests
 | `MGremy.Platform.AspNetCore.Tests`      | `build`, `build:release`, `test`, `clean`, `watch` |
 | `MGremy.Platform.Caching.Tests`         | `build`, `build:release`, `test`, `clean`, `watch` |
 | `MGremy.Platform.Storage.Tests`         | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Platform.Realtime.Redis.Tests`  | `build`, `build:release`, `test`, `clean`, `watch` |
 | `MGremy.Specifications.Tests`           | `build`, `build:release`, `test`, `clean`, `watch` |
 | `MGremy.Pagination.Generator.Tests`     | `build`, `build:release`, `test`, `clean`, `watch` |
 
@@ -205,13 +209,14 @@ suffixed), tracked in `AnalyzerReleases.*.md`. To read the generated code, build
 Packages for a modular monolith: its modules are activated by the configuration, and the hosts (an
 API, a Worker, a migrator) only compose them.
 
-| Package                        | Depends on                       | Content                                                            |
-| ------------------------------ | -------------------------------- | ------------------------------------------------------------------ |
-| `MGremy.Platform.Abstractions` | the DI abstractions of .NET      | The contracts, with no logic                                       |
-| `MGremy.Platform`              | Abstractions, EF Core Relational | Composition of the modules in any host, data helpers               |
-| `MGremy.Platform.AspNetCore`   | Platform, ASP.NET Core           | HTTP: routes, versions, OpenAPI, permissions, problems             |
-| `MGremy.Platform.Caching`      | Platform, FusionCache            | One cache per module on FusionCache: memory, Redis and a backplane |
-| `MGremy.Platform.Storage`      | Abstractions                     | File storage on the local disk                                     |
+| Package                          | Depends on                        | Content                                                            |
+| -------------------------------- | --------------------------------- | ------------------------------------------------------------------ |
+| `MGremy.Platform.Abstractions`   | the DI abstractions of .NET       | The contracts, with no logic                                       |
+| `MGremy.Platform`                | Abstractions, EF Core Relational  | Composition of the modules in any host, data helpers               |
+| `MGremy.Platform.AspNetCore`     | Platform, ASP.NET Core            | HTTP: routes, versions, OpenAPI, permissions, problems             |
+| `MGremy.Platform.Caching`        | Platform, FusionCache             | One cache per module on FusionCache: memory, Redis and a backplane |
+| `MGremy.Platform.Storage`        | Abstractions                      | File storage on the local disk                                     |
+| `MGremy.Platform.Realtime.Redis` | Abstractions, StackExchange.Redis | Realtime signals on Redis publish/subscribe                        |
 
 ### MGremy.Platform.Abstractions
 
@@ -341,6 +346,12 @@ two modules never share an entry. Entries live five minutes by default.
 `services.AddLocalFileStorage(dataPath)` registers `IFileStorageService` on a folder of the disk. A
 name resolving outside the folder is refused with an `ArgumentException`. Symbolic links inside the
 folder are followed: only the application writes there.
+
+### MGremy.Platform.Realtime.Redis
+
+`services.AddRedisRealtimeSignal(connectionString)` registers `IRealtimeSignal` on Redis
+publish/subscribe. Nothing is stored: an instance that is not subscribed misses the signal. The
+callbacks of a subscription run one after the other, and one that throws is logged.
 
 ## Adding a package
 

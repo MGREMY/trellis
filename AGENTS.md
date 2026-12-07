@@ -105,6 +105,7 @@ packages/                        Released together with one version (npm and NuG
     ├── MGremy.Platform.AspNetCore/  The modules over HTTP: routes, versions, OpenAPI, permissions, problems
     ├── MGremy.Platform.Caching/  ICacheService on FusionCache and Redis
     ├── MGremy.Platform.Storage/  IFileStorageService on the local disk
+    ├── MGremy.Platform.Realtime.Redis/  IRealtimeSignal on Redis
     └── tests/                   xUnit v3 test projects and MGremy.Tests.Shared
 apps/
 ├── documentation/               Documentation site (doc.mgremy.xyz)
