@@ -51,35 +51,10 @@ elsewhere are not seen by Nx.
 
 ## Sandbox
 
-`apps/sandbox-back` is a minimal backend for local development, tried together with
-`apps/sandbox-front` (`pnpm exec nx serve sandbox-front`, port 4300):
-
-```
-apps/sandbox-back/
-├── Directory.Build.props         net11.0, not packable, NxTag dotnet + sandbox (no XML docs enforced)
-├── Directory.Packages.props      Central package management of the sandbox
-├── Sandbox.Api/                  ASP.NET Core minimal API, GET /health; references the packages
-├── Sandbox.AppHost/              Aspire AppHost (Aspire.AppHost.Sdk 17)
-├── Sandbox.ServiceDefaults/      Logs, OpenTelemetry and health checks of every host, without ASP.NET Core
-├── Sandbox.ServiceDefaults.Http/ Its HTTP part: ASP.NET Core instrumentation and health endpoints
-├── Host/Sandbox.Host.Gateway/    BFF: OIDC session, CSRF, reverse proxy (a socket from another origin is refused)
-└── Tests/                        Tests of the sandbox and their shared infrastructure
-```
-
-It was written by hand (no .NET template exists yet), see [sandboxes](sandboxes.md).
-
-`Sandbox.Api` references `MGremy.Specifications`, `MGremy.Pagination` and, as an analyzer
-(`OutputItemType="Analyzer" ReferenceOutputAssembly="false"`), `MGremy.Pagination.Generator`.
-
-```bash
-dotnet run --project apps/sandbox-back/Sandbox.AppHost                          # Aspire dashboard
-dotnet run --project apps/sandbox-back/Sandbox.Api --urls http://localhost:5199 # API alone
-```
-
-The AppHost never launches the front: front and back are two separate processes (never add
-`AddNpmApp`, `AddJavaScriptApp` or `AddViteApp`). The sandboxes are not in the Nx release, not in
-Codecov and not in the documentation. They are in the solution (folder `/Sandbox/`) and in Nx
-(`Sandbox.Api`, `Sandbox.AppHost`: `build`, `clean`, `watch`).
+`apps/sandbox-back` is a modular backend using every package from its sources, described in
+[sandboxes](sandboxes.md#the-back-sandbox). It is in the solution (folder `/Sandbox/`) and in Nx,
+not in the release, Codecov or the documentation site. The AppHost never launches the front: never
+add `AddNpmApp`, `AddJavaScriptApp` or `AddViteApp`.
 
 ## Commands
 

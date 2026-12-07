@@ -73,7 +73,8 @@ Sandboxes for local development (not released, not in Codecov, not in the docume
 and the back are two separate processes: the Aspire AppHost never launches the front.
 
 ```bash
-pnpm exec nx serve sandbox-front                    # http://localhost:4300/app/
+pnpm exec nx serve sandbox-front                    # alone, simulated backend: http://localhost:4300/app/
+pnpm exec nx serve sandbox-front -c gateway         # with the back: http://localhost:5299/app/
 dotnet run --project apps/sandbox-back/Sandbox.AppHost
 ```
 
@@ -113,7 +114,7 @@ apps/
 ├── documentation/               Documentation site (doc.mgremy.xyz)
 ├── sandbox-front/               Modular Angular sandbox using the libraries from their sources (local development)
 │   └── libs/                    Its platform, its shell and its modules, one Nx project per library
-└── sandbox-back/                .NET sandbox: Sandbox.Api and its Aspire AppHost (local development)
+└── sandbox-back/                Modular .NET sandbox: API, Worker, Migrator, Gateway and their Aspire AppHost (local development)
 tools/
 ├── eslint/                      Shared ESLint config of the Angular projects
 └── trellis-plugin/              Local Nx plugin: documentation metadata sync generator, .NET release version actions

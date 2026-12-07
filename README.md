@@ -156,8 +156,14 @@ After adding, moving or deleting a Markdown page, stop the server, delete `node_
 ### Run the sandboxes
 
 ```bash
-pnpm exec nx serve sandbox-front                        # http://localhost:4300
+pnpm exec nx serve sandbox-front                        # alone, simulated backend: http://localhost:4300/app/
+```
+
+With the real backend (Docker required), in two terminals, then open http://localhost:5299/app/:
+
+```bash
 dotnet run --project apps/sandbox-back/Sandbox.AppHost  # Aspire dashboard
+pnpm exec nx serve sandbox-front -c gateway
 ```
 
 They use the packages from their sources. The front and the back are two separate processes. To try
@@ -263,7 +269,7 @@ apps/
 │   ├── src/playgrounds/     One playground per component
 │   └── src/examples/        Additional examples
 ├── sandbox-front/           Angular sandbox (local development)
-└── sandbox-back/            .NET sandbox: API and Aspire AppHost (local development)
+└── sandbox-back/            .NET sandbox: modules, hosts and Aspire AppHost (local development)
 tools/
 ├── eslint/                  Shared ESLint config of the Angular projects
 └── trellis-plugin/          Sync generator of the component metadata, .NET release version actions
