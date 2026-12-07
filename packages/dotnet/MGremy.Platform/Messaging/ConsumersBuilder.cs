@@ -1,3 +1,4 @@
+using System.Globalization;
 using MGremy.Platform.Abstractions.Messaging;
 using MGremy.Platform.Modules;
 using Microsoft.Extensions.Configuration;
@@ -14,8 +15,12 @@ internal sealed class ConsumersBuilder : IConsumersBuilder
     private readonly string _moduleId;
     private readonly IConfigurationSection _section;
     private readonly ModuleCatalog _catalog;
+    private readonly List<string> _problems = [];
 
     public IServiceCollection Services { get; }
+
+    /// <summary>Gets the wrong settings met so far, reported with the other problems of the startup.</summary>
+    public IReadOnlyList<string> Problems => _problems;
 
     public ConsumersBuilder(
         IServiceCollection services,
@@ -43,7 +48,8 @@ internal sealed class ConsumersBuilder : IConsumersBuilder
             typeof(TMessage),
             typeof(THandler),
             ModuleNames.Message(publisherId, typeof(TMessage)),
-            ModuleNames.Queue(_moduleId, publisherId, typeof(TMessage))));
+            ModuleNames.Queue(_moduleId, publisherId, typeof(TMessage)),
+            ReadParallelism(typeof(TMessage))));
 
         return this;
     }
@@ -60,5 +66,17 @@ internal sealed class ConsumersBuilder : IConsumersBuilder
             string.IsNullOrWhiteSpace(configured) ? cron : configured));
 
         return this;
+    }
+    private int ReadParallelism(Type messageType)
+    {
+        var setting = _section.GetSection($"Consumers:{messageType.Name}:Parallelism");
+        if (string.IsNullOrWhiteSpace(setting.Value)) return 1;
+
+        if (int.TryParse(setting.Value, NumberStyles.None, CultureInfo.InvariantCulture, out var parallelism) && parallelism > 0)
+            return parallelism;
+
+        _problems.Add($"'{setting.Path}' is '{setting.Value}': it must be a whole number, 1 or more.");
+
+        return 1;
     }
 }

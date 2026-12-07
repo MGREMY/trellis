@@ -66,6 +66,7 @@ public static class ModuleHostExtensions
             services.AddScoped<ICurrentActor>(sp => sp.GetRequiredService<ActorContext>());
             services.AddHostedService(sp => new PendingMigrationsCheck(sp.GetRequiredService<IServiceScopeFactory>(), services));
 
+            var problems = new List<string>();
             foreach (var (definition, _, addServices, addConsumers) in declarations)
             {
                 if (statuses[definition.Id] is ModuleStatus.Disabled) continue;
@@ -74,11 +75,13 @@ public static class ModuleHostExtensions
 
                 registration.ModuleId = definition.Id;
                 addServices(services, section);
-                addConsumers?.Invoke(new ConsumersBuilder(services, definition.Id, section, catalog));
+                var consumers = new ConsumersBuilder(services, definition.Id, section, catalog);
+                addConsumers?.Invoke(consumers);
+                problems.AddRange(consumers.Problems);
                 registration.ModuleId = null;
             }
 
-            ThrowIfAny([.. ModuleChecks.CheckRegistrations(services)]);
+            ThrowIfAny([.. problems, .. ModuleChecks.CheckRegistrations(services)]);
 
             // The default only validates in Development: a missing service must not wait for its first use in production
             builder.ConfigureContainer(new DefaultServiceProviderFactory(new ServiceProviderOptions

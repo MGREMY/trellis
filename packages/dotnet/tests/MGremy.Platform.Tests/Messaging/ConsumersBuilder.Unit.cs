@@ -27,7 +27,8 @@ public sealed partial class ConsumersBuilderTests
                 typeof(SampleMessage),
                 typeof(SampleMessageHandler),
                 "samples.sample-message",
-                "alpha.on.samples.sample-message"));
+                "alpha.on.samples.sample-message",
+                1));
         }
 
         [Fact]
@@ -57,6 +58,44 @@ public sealed partial class ConsumersBuilderTests
                 TestHost.Enabled("Modules:Alpha")));
 
             exception.Message.ShouldContain("belongs to no module");
+        }
+
+        [Fact]
+        public void Handle_ParallelismInTheConfigurationOfTheModule_IsTheOneOfThisMessageOnly()
+        {
+            var settings = TestHost.Enabled("Modules:Alpha", "Modules:Samples");
+            settings["Modules:Alpha:Consumers:SampleMessage:Parallelism"] = "8";
+            settings["Modules:Samples:Consumers:AlphaMessage:Parallelism"] = "5";
+
+            using var host = TestHost.Build(
+                m => m
+                    .Module<AlphaDefinition>((_, _) => { }, c => c
+                        .Handle<SampleMessage, SampleMessageHandler>()
+                        .Handle<AlphaMessage, AlphaMessageHandler>())
+                    .Module<SamplesModuleDefinition>((_, _) => { }),
+                settings);
+
+            host.Services.GetServices<MessageHandlerRegistration>().Select(x => (x.MessageType, x.Parallelism))
+                .ShouldBe([(typeof(SampleMessage), 8), (typeof(AlphaMessage), 1)]);
+        }
+
+        [Theory]
+        [InlineData("0")]
+        [InlineData("-1")]
+        [InlineData("1.5")]
+        [InlineData("many")]
+        [InlineData("99999999999")]
+        public void Handle_InvalidParallelism_RefusesToStartNamingTheSetting(string value)
+        {
+            var settings = TestHost.Enabled("Modules:Alpha");
+            settings["Modules:Alpha:Consumers:AlphaMessage:Parallelism"] = value;
+
+            var exception = Should.Throw<PlatformStartupException>(() => TestHost.Build(
+                m => m.Module<AlphaDefinition>((_, _) => { }, c => c.Handle<AlphaMessage, AlphaMessageHandler>()),
+                settings));
+
+            exception.Problems.ShouldHaveSingleItem()
+                .ShouldBe($"'Modules:Alpha:Consumers:AlphaMessage:Parallelism' is '{value}': it must be a whole number, 1 or more.");
         }
 
         [Fact]

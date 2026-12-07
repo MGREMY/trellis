@@ -27,6 +27,7 @@ packages/dotnet/
 ├── MGremy.Platform.Storage/             NuGet MGremy.Platform.Storage: file storage on the local disk
 ├── MGremy.Platform.Realtime.Redis/      NuGet MGremy.Platform.Realtime.Redis: realtime signals on Redis publish/subscribe
 ├── MGremy.Platform.Scheduling.Quartz/   NuGet MGremy.Platform.Scheduling.Quartz: schedules of the modules on Quartz.NET and PostgreSQL
+├── MGremy.Platform.Messaging.Brighter/  NuGet MGremy.Platform.Messaging.Brighter: message bus, outbox, inbox and consumers on Brighter and RabbitMQ
 └── tests/
     ├── Directory.Build.props            Test settings: not packable, no XML docs, xUnit v3 stack for *.Tests
     ├── testconfig.json                  coverlet.MTP settings (Cobertura)
@@ -39,6 +40,7 @@ packages/dotnet/
     ├── MGremy.Platform.Storage.Tests/
     ├── MGremy.Platform.Realtime.Redis.Tests/
     ├── MGremy.Platform.Scheduling.Quartz.Tests/
+    ├── MGremy.Platform.Messaging.Brighter.Tests/
     ├── MGremy.Specifications.Tests/
     └── MGremy.Pagination.Generator.Tests/
 ```
@@ -86,29 +88,31 @@ pnpm exec nx run-many -t build test pack -p 'MGremy.*'
 pnpm exec nx test MGremy.Pagination.Generator.Tests
 ```
 
-| Nx project                                | Targets                                            |
-| ----------------------------------------- | -------------------------------------------------- |
-| `MGremy.Specifications`                   | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Pagination`                       | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Pagination.Generator`             | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Platform.Abstractions`            | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Platform`                         | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Platform.AspNetCore`              | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Platform.Caching`                 | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Platform.Storage`                 | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Platform.Realtime.Redis`          | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Platform.Scheduling.Quartz`       | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Tests.Shared`                     | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Platform.TestModules.Samples.*`   | `build`, `build:release`, `pack`, `clean`, `watch` |
-| `MGremy.Platform.Abstractions.Tests`      | `build`, `build:release`, `test`, `clean`, `watch` |
-| `MGremy.Platform.Tests`                   | `build`, `build:release`, `test`, `clean`, `watch` |
-| `MGremy.Platform.AspNetCore.Tests`        | `build`, `build:release`, `test`, `clean`, `watch` |
-| `MGremy.Platform.Caching.Tests`           | `build`, `build:release`, `test`, `clean`, `watch` |
-| `MGremy.Platform.Storage.Tests`           | `build`, `build:release`, `test`, `clean`, `watch` |
-| `MGremy.Platform.Realtime.Redis.Tests`    | `build`, `build:release`, `test`, `clean`, `watch` |
-| `MGremy.Platform.Scheduling.Quartz.Tests` | `build`, `build:release`, `test`, `clean`, `watch` |
-| `MGremy.Specifications.Tests`             | `build`, `build:release`, `test`, `clean`, `watch` |
-| `MGremy.Pagination.Generator.Tests`       | `build`, `build:release`, `test`, `clean`, `watch` |
+| Nx project                                 | Targets                                            |
+| ------------------------------------------ | -------------------------------------------------- |
+| `MGremy.Specifications`                    | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Pagination`                        | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Pagination.Generator`              | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.Abstractions`             | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform`                          | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.AspNetCore`               | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.Caching`                  | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.Storage`                  | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.Realtime.Redis`           | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.Scheduling.Quartz`        | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.Messaging.Brighter`       | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Tests.Shared`                      | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.TestModules.Samples.*`    | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.Abstractions.Tests`       | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Platform.Tests`                    | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Platform.AspNetCore.Tests`         | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Platform.Caching.Tests`            | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Platform.Storage.Tests`            | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Platform.Realtime.Redis.Tests`     | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Platform.Scheduling.Quartz.Tests`  | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Platform.Messaging.Brighter.Tests` | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Specifications.Tests`              | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Pagination.Generator.Tests`        | `build`, `build:release`, `test`, `clean`, `watch` |
 
 `pack` builds in Release and writes the `.nupkg` files to `dist/packages/dotnet`
 (`PackageOutputPath`). Only the published packages produce one: the other projects are
@@ -213,15 +217,16 @@ suffixed), tracked in `AnalyzerReleases.*.md`. To read the generated code, build
 Packages for a modular monolith: its modules are activated by the configuration, and the hosts (an
 API, a Worker, a migrator) only compose them.
 
-| Package                             | Depends on                        | Content                                                                   |
-| ----------------------------------- | --------------------------------- | ------------------------------------------------------------------------- |
-| `MGremy.Platform.Abstractions`      | the DI abstractions of .NET       | The contracts, with no logic                                              |
-| `MGremy.Platform`                   | Abstractions, EF Core Relational  | Composition of the modules in any host, data helpers                      |
-| `MGremy.Platform.AspNetCore`        | Platform, ASP.NET Core            | HTTP: routes, versions, OpenAPI, permissions, problems                    |
-| `MGremy.Platform.Caching`           | Platform, FusionCache             | One cache per module on FusionCache: memory, Redis and a backplane        |
-| `MGremy.Platform.Storage`           | Abstractions                      | File storage on the local disk                                            |
-| `MGremy.Platform.Realtime.Redis`    | Abstractions, StackExchange.Redis | Realtime signals on Redis publish/subscribe                               |
-| `MGremy.Platform.Scheduling.Quartz` | Platform, Quartz.NET, Npgsql      | Sends the scheduled commands of the modules, on Quartz.NET and PostgreSQL |
+| Package                              | Depends on                        | Content                                                                      |
+| ------------------------------------ | --------------------------------- | ---------------------------------------------------------------------------- |
+| `MGremy.Platform.Abstractions`       | the DI abstractions of .NET       | The contracts, with no logic                                                 |
+| `MGremy.Platform`                    | Abstractions, EF Core Relational  | Composition of the modules in any host, data helpers                         |
+| `MGremy.Platform.AspNetCore`         | Platform, ASP.NET Core            | HTTP: routes, versions, OpenAPI, permissions, problems                       |
+| `MGremy.Platform.Caching`            | Platform, FusionCache             | One cache per module on FusionCache: memory, Redis and a backplane           |
+| `MGremy.Platform.Storage`            | Abstractions                      | File storage on the local disk                                               |
+| `MGremy.Platform.Realtime.Redis`     | Abstractions, StackExchange.Redis | Realtime signals on Redis publish/subscribe                                  |
+| `MGremy.Platform.Scheduling.Quartz`  | Platform, Quartz.NET, Npgsql      | Sends the scheduled commands of the modules, on Quartz.NET and PostgreSQL    |
+| `MGremy.Platform.Messaging.Brighter` | Platform, Brighter, Npgsql        | Message bus and consumers on Brighter: PostgreSQL outbox and inbox, RabbitMQ |
 
 ### MGremy.Platform.Abstractions
 
@@ -371,6 +376,45 @@ caught up once. At startup, the jobs of the modules no longer active are deleted
 - The package never creates its tables: copy `quartz-postgresql.sql` (folder `sql` of the package)
   into a migration of the application. It creates them in the `quartz` schema, and a Worker refuses
   to start without them. A Quartz upgrade that changes the tables needs a new migration.
+
+### MGremy.Platform.Messaging.Brighter
+
+`IMessageBus` and the consumers of the modules, on
+[Brighter](https://github.com/BrighterCommand/Brighter) with its PostgreSQL outbox and RabbitMQ. The
+modules never see Brighter.
+
+| Method                                                 | Host                                                     |
+| ------------------------------------------------------ | -------------------------------------------------------- |
+| `AddMessageBus<TDbContext>()`                          | Only publishes (an API): no connection to the broker     |
+| `AddBrighterMessaging<TDbContext>(database, rabbitMq)` | A Worker: sends the outbox and runs the consumers        |
+| `AddInMemoryMessaging<TDbContext>(database)`           | Application tests: same outbox and inbox, without broker |
+
+- **Publishing**: the messages are written to the outbox by `SaveChangesAsync`, in the transaction
+  of the data. Without a save, nothing is sent. `SaveChanges` (synchronous) throws when messages
+  wait.
+- **Handling**: the inbox row, the work of the handler and its messages are in one transaction, so a
+  handler must not open its own. A failure is tried again 3 times, 2 seconds apart, then goes to
+  `{queue}.errors`. `Modules:<Id>:Consumers:<Message>:Parallelism` sets the consumers of a queue (1
+  by default).
+- **Disabled module**: at startup the Worker deletes its empty queues, and unbinds those still
+  holding messages (warning and `Degraded` health check) until the module is active again.
+- **Tables**: copy `messaging-postgresql.sql` (folder `sql` of the package) into a migration.
+
+Limits:
+
+- `EnableRetryOnFailure` is refused at startup: EF Core does not let an interceptor open a
+  transaction under a retrying strategy.
+- No ordering: Brighter sends the newest messages first.
+- A message without any bound queue is dropped by the broker: a subscriber only gets what is sent
+  once its queue exists.
+- A foreign message with invalid AMQP properties blocks its queue: Brighter cannot reject it. Remove
+  it by hand, and let only the application write to its exchanges.
+- The Workers sharing a database must have the same active modules.
+- The inbox is never purged.
+
+Brighter 10.8.2 needs workarounds, each explained where it is (`SweeperLock`, `OriginTracer`,
+`RabbitMqProducer`, `RabbitMqChannel`, `ProducerRegistry`, `MessagingOutbox`, `MessageProcessor`).
+Check them again at each upgrade.
 
 ## Adding a package
 

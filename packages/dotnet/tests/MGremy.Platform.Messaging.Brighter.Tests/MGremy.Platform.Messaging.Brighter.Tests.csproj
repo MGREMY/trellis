@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="../../MGremy.Platform.Messaging.Brighter/MGremy.Platform.Messaging.Brighter.csproj"/>
+        <!-- The module publishing the messages: the module of a message is found by its assembly -->
+        <ProjectReference Include="../MGremy.Platform.TestModules.Samples.Abstractions/MGremy.Platform.TestModules.Samples.Abstractions.csproj"/>
+
+        <PackageReference Include="Microsoft.Extensions.Hosting"/>
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL"/>
+
+        <!-- The script of the package, which the tests run as the migration of an application would -->
+        <None Include="../../MGremy.Platform.Messaging.Brighter/messaging-postgresql.sql" Link="messaging-postgresql.sql" CopyToOutputDirectory="PreserveNewest"/>
+    </ItemGroup>
+
+</Project>

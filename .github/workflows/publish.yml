@@ -66,7 +66,7 @@ jobs:
       # The .nupkg files land in dist/packages/dotnet; --skip-duplicate makes a re-run of the workflow harmless.
       - name: Pack the NuGet packages
         run: |
-          pnpm exec nx run-many -t pack -p MGremy.Specifications,MGremy.Pagination.Generator,MGremy.Platform.Abstractions,MGremy.Platform,MGremy.Platform.AspNetCore,MGremy.Platform.Caching,MGremy.Platform.Storage,MGremy.Platform.Realtime.Redis,MGremy.Platform.Scheduling.Quartz
+          pnpm exec nx run-many -t pack -p MGremy.Specifications,MGremy.Pagination.Generator,MGremy.Platform.Abstractions,MGremy.Platform,MGremy.Platform.AspNetCore,MGremy.Platform.Caching,MGremy.Platform.Storage,MGremy.Platform.Realtime.Redis,MGremy.Platform.Scheduling.Quartz,MGremy.Platform.Messaging.Brighter
 
       - name: Publish to NuGet
         run: >-

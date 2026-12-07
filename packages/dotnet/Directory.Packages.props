@@ -38,6 +38,18 @@
         <PackageVersion Include="Npgsql" Version="11.0.0"/>
     </ItemGroup>
 
+    <!-- Messages (MGremy.Platform.Messaging.Brighter) -->
+    <ItemGroup>
+        <PackageVersion Include="Paramore.Brighter.MessagingGateway.RMQ.Async" Version="10.8.2"/>
+        <PackageVersion Include="Paramore.Brighter.Outbox.Hosting" Version="10.8.2"/>
+        <PackageVersion Include="Paramore.Brighter.Outbox.PostgreSql" Version="10.8.2"/>
+        <PackageVersion Include="Paramore.Brighter.PostgreSql.EntityFrameworkCore" Version="10.8.2"/>
+        <PackageVersion Include="Paramore.Brighter.ServiceActivator.Extensions.DependencyInjection" Version="10.8.2"/>
+        <PackageVersion Include="Paramore.Brighter.ServiceActivator.Extensions.Hosting" Version="10.8.2"/>
+        <PackageVersion Include="RabbitMQ.Client" Version="7.2.2"/>
+        <PackageVersion Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="11.0.0"/>
+    </ItemGroup>
+
     <!-- Tests -->
     <ItemGroup>
         <PackageVersion Include="xunit.v3" Version="4.0.3"/>
@@ -50,6 +62,7 @@
         <PackageVersion Include="Testcontainers.PostgreSql" Version="4.17.0"/>
         <PackageVersion Include="Respawn" Version="7.0.0"/>
         <PackageVersion Include="Testcontainers.Redis" Version="4.17.0"/>
+        <PackageVersion Include="Testcontainers.RabbitMq" Version="4.17.0"/>
         <PackageVersion Include="Microsoft.Extensions.Hosting" Version="11.0.0"/>
         <PackageVersion Include="Microsoft.AspNetCore.TestHost" Version="11.0.0"/>
         <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0"/>

@@ -89,7 +89,8 @@
       "MGremy.Platform.Caching",
       "MGremy.Platform.Storage",
       "MGremy.Platform.Realtime.Redis",
-      "MGremy.Platform.Scheduling.Quartz"
+      "MGremy.Platform.Scheduling.Quartz",
+      "MGremy.Platform.Messaging.Brighter"
     ],
     "projectsRelationship": "fixed",
     "version": {

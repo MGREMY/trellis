@@ -10,10 +10,12 @@ namespace MGremy.Platform.Messaging;
 /// <param name="HandlerType">The type of the handler.</param>
 /// <param name="MessageName">The name of the message, such as <c>blogs.blog-archived</c>.</param>
 /// <param name="QueueName">The queue of the module for this message, such as <c>posts.on.blogs.blog-archived</c>.</param>
+/// <param name="Parallelism">How many messages of the queue a Worker handles at the same time, at least 1.</param>
 public sealed record MessageHandlerRegistration(
     string ModuleId,
     string PublisherId,
     Type MessageType,
     Type HandlerType,
     string MessageName,
-    string QueueName);
+    string QueueName,
+    int Parallelism);
