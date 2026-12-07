@@ -74,6 +74,8 @@ public sealed partial class ProducerRegistryTests
                 await api.PublishAsync(Ct, Guid.NewGuid());
 
                 await Eventually.TrueAsync(() => received.Count == 2, Ct);
+                // A message is marked as sent just after the broker has it
+                await Eventually.TrueAsync(async () => await _environment.CountAsync("messaging.outbox WHERE dispatched IS NULL", Ct) == 2, Ct);
                 (await _environment.QueryAsync("SELECT topic FROM messaging.outbox WHERE dispatched IS NULL ORDER BY topic", Ct))
                     .ShouldBe(["broken.message", "full.message"]);
             });
