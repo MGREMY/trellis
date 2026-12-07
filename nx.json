@@ -85,7 +85,8 @@
       "MGremy.Pagination.Generator",
       "MGremy.Platform",
       "MGremy.Platform.Abstractions",
-      "MGremy.Platform.AspNetCore"
+      "MGremy.Platform.AspNetCore",
+      "MGremy.Platform.Caching"
     ],
     "projectsRelationship": "fixed",
     "version": {

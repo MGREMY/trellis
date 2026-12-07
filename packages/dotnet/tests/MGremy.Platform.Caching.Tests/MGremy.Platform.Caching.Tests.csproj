@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="../../MGremy.Platform.Caching/MGremy.Platform.Caching.csproj"/>
+
+        <PackageReference Include="Microsoft.Extensions.Hosting"/>
+        <!-- Reads the keys the cache writes -->
+        <PackageReference Include="StackExchange.Redis"/>
+    </ItemGroup>
+
+</Project>

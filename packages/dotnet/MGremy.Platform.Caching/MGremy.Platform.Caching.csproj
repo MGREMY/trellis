@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>MGremy.Platform.Caching</PackageId>
+        <Description>Application cache of a modular monolith on FusionCache: memory (L1), Redis (L2) and a Redis backplane, with one named cache per module whose keys and tags cannot collide with the ones of another module.</Description>
+        <PackageTags>modular-monolith;cache;fusioncache;redis</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../MGremy.Platform/MGremy.Platform.csproj"/>
+
+        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis"/>
+        <PackageReference Include="ZiggyCreatures.FusionCache"/>
+        <PackageReference Include="ZiggyCreatures.FusionCache.Backplane.StackExchangeRedis"/>
+        <PackageReference Include="ZiggyCreatures.FusionCache.Serialization.SystemTextJson"/>
+    </ItemGroup>
+
+</Project>

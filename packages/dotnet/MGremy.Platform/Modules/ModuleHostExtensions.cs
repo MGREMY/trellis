@@ -1,4 +1,6 @@
+using MGremy.Platform.Abstractions.Actors;
 using MGremy.Platform.Abstractions.Modules;
+using MGremy.Platform.Actors;
 using MGremy.Platform.Data;
 using MGremy.Platform.Messaging;
 using Microsoft.Extensions.DependencyInjection;
@@ -59,6 +61,9 @@ public static class ModuleHostExtensions
             services.AddSingleton(registration);
             services.AddSingleton<IModuleState>(new ModuleState(catalog, statuses));
             services.AddTransient(typeof(IOptionalService<>), typeof(OptionalService<>));
+            // For a host without HTTP: the ASP.NET Core package registers the actor of the request after this one
+            services.AddScoped<ActorContext>();
+            services.AddScoped<ICurrentActor>(sp => sp.GetRequiredService<ActorContext>());
             services.AddHostedService(sp => new PendingMigrationsCheck(sp.GetRequiredService<IServiceScopeFactory>(), services));
 
             foreach (var (definition, _, addServices, addConsumers) in declarations)

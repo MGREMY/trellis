@@ -23,6 +23,7 @@ packages/dotnet/
 ├── MGremy.Platform.Abstractions/        NuGet MGremy.Platform.Abstractions: contracts of the platform (modules, services, actors, messaging, cache...)
 ├── MGremy.Platform/                     NuGet MGremy.Platform: composes the modules in any host (activation, checks, schemas, versioned save)
 ├── MGremy.Platform.AspNetCore/          NuGet MGremy.Platform.AspNetCore: serves the modules over HTTP (routes, versions, OpenAPI, permissions, problems)
+├── MGremy.Platform.Caching/             NuGet MGremy.Platform.Caching: one cache per module (FusionCache, Redis)
 └── tests/
     ├── Directory.Build.props            Test settings: not packable, no XML docs, xUnit v3 stack for *.Tests
     ├── testconfig.json                  coverlet.MTP settings (Cobertura)
@@ -31,6 +32,7 @@ packages/dotnet/
     ├── MGremy.Platform.Abstractions.Tests/
     ├── MGremy.Platform.Tests/
     ├── MGremy.Platform.AspNetCore.Tests/
+    ├── MGremy.Platform.Caching.Tests/
     ├── MGremy.Specifications.Tests/
     └── MGremy.Pagination.Generator.Tests/
 ```
@@ -86,11 +88,13 @@ pnpm exec nx test MGremy.Pagination.Generator.Tests
 | `MGremy.Platform.Abstractions`          | `build`, `build:release`, `pack`, `clean`, `watch` |
 | `MGremy.Platform`                       | `build`, `build:release`, `pack`, `clean`, `watch` |
 | `MGremy.Platform.AspNetCore`            | `build`, `build:release`, `pack`, `clean`, `watch` |
+| `MGremy.Platform.Caching`               | `build`, `build:release`, `pack`, `clean`, `watch` |
 | `MGremy.Tests.Shared`                   | `build`, `build:release`, `pack`, `clean`, `watch` |
 | `MGremy.Platform.TestModules.Samples.*` | `build`, `build:release`, `pack`, `clean`, `watch` |
 | `MGremy.Platform.Abstractions.Tests`    | `build`, `build:release`, `test`, `clean`, `watch` |
 | `MGremy.Platform.Tests`                 | `build`, `build:release`, `test`, `clean`, `watch` |
 | `MGremy.Platform.AspNetCore.Tests`      | `build`, `build:release`, `test`, `clean`, `watch` |
+| `MGremy.Platform.Caching.Tests`         | `build`, `build:release`, `test`, `clean`, `watch` |
 | `MGremy.Specifications.Tests`           | `build`, `build:release`, `test`, `clean`, `watch` |
 | `MGremy.Pagination.Generator.Tests`     | `build`, `build:release`, `test`, `clean`, `watch` |
 
@@ -194,14 +198,15 @@ suffixed), tracked in `AnalyzerReleases.*.md`. To read the generated code, build
 
 ## Platform packages
 
-Three packages for a modular monolith: its modules are activated by the configuration, and the hosts
-(an API, a Worker, a migrator) only compose them.
+Packages for a modular monolith: its modules are activated by the configuration, and the hosts (an
+API, a Worker, a migrator) only compose them.
 
-| Package                        | Depends on                       | Content                                                |
-| ------------------------------ | -------------------------------- | ------------------------------------------------------ |
-| `MGremy.Platform.Abstractions` | the DI abstractions of .NET      | The contracts, with no logic                           |
-| `MGremy.Platform`              | Abstractions, EF Core Relational | Composition of the modules in any host, data helpers   |
-| `MGremy.Platform.AspNetCore`   | Platform, ASP.NET Core           | HTTP: routes, versions, OpenAPI, permissions, problems |
+| Package                        | Depends on                       | Content                                                            |
+| ------------------------------ | -------------------------------- | ------------------------------------------------------------------ |
+| `MGremy.Platform.Abstractions` | the DI abstractions of .NET      | The contracts, with no logic                                       |
+| `MGremy.Platform`              | Abstractions, EF Core Relational | Composition of the modules in any host, data helpers               |
+| `MGremy.Platform.AspNetCore`   | Platform, ASP.NET Core           | HTTP: routes, versions, OpenAPI, permissions, problems             |
+| `MGremy.Platform.Caching`      | Platform, FusionCache            | One cache per module on FusionCache: memory, Redis and a backplane |
 
 ### MGremy.Platform.Abstractions
 
@@ -318,6 +323,13 @@ app.MapOpenApi();                                          // serves the documen
 
 The host provides the authentication (the default scheme), `ICurrentUser`, the middlewares that must
 run before the authentication (forwarded headers) and the route that serves the OpenAPI documents.
+
+### MGremy.Platform.Caching
+
+The host calls `services.AddRedisCaching(connectionString)` once. A module calls
+`services.AddModuleCache()` in its own registration and injects
+`[FromKeyedServices(BlogsModule.Id)] ICacheService`: its keys and tags are prefixed with its id, so
+two modules never share an entry. Entries live five minutes by default.
 
 ## Adding a package
 

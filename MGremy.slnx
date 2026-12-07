@@ -6,6 +6,7 @@
         <Project Path="packages/dotnet/MGremy.Platform.Abstractions/MGremy.Platform.Abstractions.csproj"/>
         <Project Path="packages/dotnet/MGremy.Platform.AspNetCore/MGremy.Platform.AspNetCore.csproj"/>
         <Project Path="packages/dotnet/MGremy.Specifications/MGremy.Specifications.csproj"/>
+        <Project Path="packages/dotnet/MGremy.Platform.Caching/MGremy.Platform.Caching.csproj"/>
     </Folder>
     <Folder Name="/Tests/">
         <Project Path="packages/dotnet/tests/MGremy.Pagination.Generator.Tests/MGremy.Pagination.Generator.Tests.csproj"/>
@@ -18,6 +19,7 @@
         <Project Path="packages/dotnet/tests/MGremy.Platform.TestModules.Samples.Services/MGremy.Platform.TestModules.Samples.Services.csproj"/>
         <Project Path="packages/dotnet/tests/MGremy.Specifications.Tests/MGremy.Specifications.Tests.csproj"/>
         <Project Path="packages/dotnet/tests/MGremy.Tests.Shared/MGremy.Tests.Shared.csproj"/>
+        <Project Path="packages/dotnet/tests/MGremy.Platform.Caching.Tests/MGremy.Platform.Caching.Tests.csproj"/>
     </Folder>
     <Folder Name="/Sandbox/">
         <Project Path="apps/sandbox-back/Sandbox.Api/Sandbox.Api.csproj"/>

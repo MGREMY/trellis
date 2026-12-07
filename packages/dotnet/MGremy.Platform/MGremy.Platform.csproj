@@ -13,4 +13,9 @@
         <PackageReference Include="Microsoft.Extensions.DependencyInjection"/>
     </ItemGroup>
 
+    <!-- The module being registered: the cache package needs it, without making it public API -->
+    <ItemGroup>
+        <InternalsVisibleTo Include="MGremy.Platform.Caching"/>
+    </ItemGroup>
+
 </Project>

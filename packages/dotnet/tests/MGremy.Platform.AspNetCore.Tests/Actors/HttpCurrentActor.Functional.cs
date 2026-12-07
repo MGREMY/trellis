@@ -1,4 +1,5 @@
 using System.Net.Http.Json;
+using MGremy.Platform.Abstractions.Actors;
 using MGremy.Platform.AspNetCore.Tests.TestInfrastructure;
 
 namespace MGremy.Platform.AspNetCore.Tests.Actors;
@@ -64,6 +65,15 @@ public sealed partial class HttpCurrentActorTests
 
             (await one.Content.ReadFromJsonAsync<ActorBody>(Ct))!.Actor.ShouldBe($"user:{first}");
             (await two.Content.ReadFromJsonAsync<ActorBody>(Ct))!.Actor.ShouldBe($"user:{second}");
+        }
+
+        [Fact]
+        public async Task ICurrentActor_InAnApi_IsTheActorOfTheRequestNotTheOneOfAHostWithoutHttp()
+        {
+            await using var api = await StartAsync();
+            await using var scope = api.Services.CreateAsyncScope();
+
+            scope.ServiceProvider.GetRequiredService<ICurrentActor>().GetType().Name.ShouldBe("HttpCurrentActor");
         }
 
         private static Task<TestApi> StartAsync()
