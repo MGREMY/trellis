@@ -25,6 +25,8 @@ internal sealed class RoleList : IRoleList
         CancellationToken ct = default)
     {
         return await _db.Roles
+            // The pages would overlap without an order; the one of the request replaces it
+            .OrderBy(x => x.Id)
             .ProcessPaginationRequest(query, out var countAsync)
             .Select(RoleProjection.ToResponse)
             .ToPageAsync(query, countAsync, ct);

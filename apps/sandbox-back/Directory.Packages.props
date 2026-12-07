@@ -65,6 +65,7 @@
     <!-- Tests (xUnit v3 on Microsoft.Testing.Platform, see Tests/Directory.Build.props) -->
     <ItemGroup>
         <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.0"/>
+        <PackageVersion Include="Microsoft.AspNetCore.SignalR.Client" Version="11.0.0"/>
         <PackageVersion Include="Microsoft.Testing.Extensions.TrxReport" Version="2.5.3"/>
         <PackageVersion Include="Microsoft.Testing.Platform" Version="2.5.3"/>
         <PackageVersion Include="Npgsql" Version="11.0.0"/>

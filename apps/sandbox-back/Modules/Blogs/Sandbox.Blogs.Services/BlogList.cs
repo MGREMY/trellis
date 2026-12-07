@@ -30,6 +30,8 @@ internal sealed class BlogList : IBlogList
     {
         var page = await _db.Blogs
             .AsNoTracking()
+            // The pages would overlap without an order; the one of the request replaces it
+            .OrderBy(x => x.Id)
             .ProcessPaginationRequest(query, out var countAsync)
             .ToPageAsync(query, countAsync, ct);
 

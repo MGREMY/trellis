@@ -25,6 +25,8 @@ internal sealed class UserList : IUserList
         CancellationToken ct = default)
     {
         return await _db.Users
+            // The pages would overlap without an order; the one of the request replaces it
+            .OrderBy(x => x.Id)
             .ProcessPaginationRequest(query, out var countAsync)
             .Select(UserProjection.ToResponse)
             .ToPageAsync(query, countAsync, ct);

@@ -76,6 +76,7 @@
     </Folder>
     <Folder Name="/Sandbox/Tests/">
         <Project Path="apps/sandbox-back/Tests/Sandbox.Tests.Shared/Sandbox.Tests.Shared.csproj"/>
+        <Project Path="apps/sandbox-back/Tests/Sandbox.Modules.Tests/Sandbox.Modules.Tests.csproj"/>
         <Project Path="apps/sandbox-back/Tests/Host/Sandbox.Host.Gateway.Tests/Sandbox.Host.Gateway.Tests.csproj"/>
     </Folder>
 </Solution>

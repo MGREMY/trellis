@@ -25,6 +25,8 @@ internal sealed class PostList : IPostList
         CancellationToken ct = default)
     {
         return await _db.Posts
+            // The pages would overlap without an order; the one of the request replaces it
+            .OrderBy(x => x.Id)
             .ProcessPaginationRequest(query, out var countAsync)
             .Select(PostProjection.ToResponse)
             .ToPageAsync(query, countAsync, ct);

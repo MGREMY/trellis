@@ -1,3 +1,4 @@
+using System.Text.Json;
 using MGremy.Platform.Abstractions.Caching;
 using MGremy.Platform.Modules;
 using Microsoft.Extensions.DependencyInjection;
@@ -28,7 +29,8 @@ public static class CachingServiceCollectionExtensions
             return services
                 .AddStackExchangeRedisCache(options => options.Configuration = redisConnectionString)
                 .AddFusionCacheStackExchangeRedisBackplane(options => options.Configuration = redisConnectionString)
-                .AddFusionCacheSystemTextJsonSerializer();
+                // The elements of a tuple are fields: without them, it would come back empty from Redis
+                .AddFusionCacheSystemTextJsonSerializer(new JsonSerializerOptions { IncludeFields = true });
         }
 
         /// <summary>

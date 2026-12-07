@@ -78,6 +78,16 @@ public sealed partial class FusionCacheServiceTests
         }
 
         [Fact]
+        public async Task TryGetAsync_TupleStoredByAnotherInstance_KeepsItsElements()
+        {
+            await Start().Alpha.SetAsync("key", (Id: 42, Name: "value"), ct: Ct);
+
+            var result = await Start().Alpha.TryGetAsync<(int Id, string Name)>("key", Ct);
+
+            result.Value.ShouldBe((42, "value"));
+        }
+
+        [Fact]
         public async Task GetOrSetAsync_ValueStoredByAnotherInstance_ReadsItFromRedisWithoutTheFactory()
         {
             var first = Start();

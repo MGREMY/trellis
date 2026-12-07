@@ -22,6 +22,7 @@ internal sealed class UserIsLastSuperadmin : IUserIsLastSuperadmin
             .Where(x => x.Name == Superadmin.RoleName)
             .SelectMany(x => x.Users)
             .Select(x => x.UserId)
+            .OrderBy(x => x)
             .Take(2)
             .ToArrayAsync(ct);
 
