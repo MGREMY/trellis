@@ -1,0 +1,4 @@
+{
+  "apiUrl": "${APP_API_URL}",
+  "defaultLanguage": "${APP_DEFAULT_LANGUAGE}"
+}

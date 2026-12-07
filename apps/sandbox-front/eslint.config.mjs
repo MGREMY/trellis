@@ -6,6 +6,8 @@ import tseslint from 'typescript-eslint';
 export default [
   ...baseConfig,
   ...angular,
+  // The libraries are projects of their own, linted with libs/eslint.config.mjs
+  { ignores: ['libs/**'] },
   {
     files: ['**/*.ts'],
     languageOptions: {

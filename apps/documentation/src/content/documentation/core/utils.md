@@ -5,7 +5,22 @@ sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/core/ut
 
 # Utils
 
-**@mgremy/core/utils** bundles variable functions usable in several places.
+**@mgremy/core/utils** bundles types and functions usable in several places. It depends on nothing
+else of the library.
+
+## MaybeAsync and toPromise
+
+**MaybeAsync<T>** is a value, a promise of it or an Observable of it. It is the type the options of
+the factories accept, so that a function can return what suits it: **toPromise** converts it to a
+promise, using the first value of an Observable.
+
+### Usage
+
+```typescript
+const permissions: MaybeAsync<string[]> = this.http.get<string[]>('/api/permissions');
+
+const list: string[] = await toPromise(permissions);
+```
 
 ## hasProperty
 

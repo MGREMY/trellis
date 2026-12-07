@@ -1,15 +1,9 @@
-import { environment } from '../environments/environment';
 import { AppExamples } from './components/app-examples';
 import { AppMetadata } from './components/app-metadata';
 import { AppPalette } from './components/app-palette';
 import { AppPlayground } from './components/app-playground';
 
-import {
-  provideConfig,
-  provideEnvironmentConfig,
-  provideStorageConfig,
-  provideThemeConfig,
-} from '@mgremy/core';
+import { provideStorageConfig, provideThemeConfig } from '@mgremy/core';
 
 import { provideNgIconsConfig } from '@ng-icons/core';
 
@@ -45,8 +39,6 @@ export const appConfig: ApplicationConfig = {
       const initializerFn = initializeCustomElements(inject(Injector), inject(PLATFORM_ID));
       return initializerFn();
     }),
-    provideEnvironmentConfig({ value: environment }),
-    provideConfig(),
     provideStorageConfig(),
     provideThemeConfig(),
   ],

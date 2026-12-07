@@ -1,0 +1,24 @@
+{
+  "name": "sandbox-blogs-model",
+  "$schema": "../../../../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "library",
+  "prefix": "app",
+  "sourceRoot": "apps/sandbox-front/libs/modules/blogs/model/src",
+  "tags": ["sandbox-module-model", "scope:blogs"],
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "default",
+        "^production",
+        {
+          "externalDependencies": ["@angular/compiler-cli", "typescript"]
+        }
+      ],
+      "options": {
+        "command": "ngc -p apps/sandbox-front/libs/modules/blogs/model/tsconfig.lib.json --noEmit"
+      }
+    }
+  }
+}

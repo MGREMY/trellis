@@ -1,0 +1,7 @@
+{
+  "app": { "title": "Sandbox" },
+  "home": {
+    "title": "Bienvenue",
+    "text": "Cette application essaie les paquets @mgremy depuis leurs sources. Le menu montre les modules actifs auxquels vous avez accès."
+  }
+}

@@ -204,15 +204,15 @@ export default class HomePage {
   protected readonly services = [
     {
       name: 'Configuration',
-      provider: 'provideRuntimeConfig()',
+      provider: 'createConfig()',
       description: 'Values read at startup from assets/config.json, over the build-time ones.',
-      path: '/documentation/core/services/config',
+      path: '/documentation/core/config',
     },
     {
       name: 'Authentication',
-      provider: 'provideAuthConfig()',
+      provider: 'createAuth()',
       description: 'Session handled by a BFF: the browser never holds a token.',
-      path: '/documentation/core/services/auth',
+      path: '/documentation/core/auth',
     },
     {
       name: 'Theme',
@@ -222,9 +222,9 @@ export default class HomePage {
     },
     {
       name: 'Translation',
-      provider: 'provideTranslationConfig()',
+      provider: 'provideTranslation()',
       description: 'The current language and the translations of the application.',
-      path: '/documentation/core/services/translation',
+      path: '/documentation/core/translation',
     },
   ];
 

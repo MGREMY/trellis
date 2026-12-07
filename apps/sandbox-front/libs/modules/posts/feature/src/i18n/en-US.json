@@ -1,0 +1,12 @@
+{
+  "nav": { "title": "Posts" },
+  "fields": { "title": "Title", "published_at": "Published on", "draft": "Draft" },
+  "list": { "title": "Posts" },
+  "tab": {
+    "title": "Posts",
+    "empty": "This blog has no post",
+    "failed": "The posts could not be loaded"
+  },
+  "notif": { "post_published": "“{{ title }}” has been published" },
+  "errors": { "blog_not_found": "The blog of these posts does not exist" }
+}

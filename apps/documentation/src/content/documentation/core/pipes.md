@@ -30,9 +30,9 @@ function myFilter<T>(x: T): boolean {
 ## localizedDate
 
 **localizedDate** (**LocalizedDatePipe**) takes the same arguments as the Angular's **DatePipe**,
-but instead format the date to the corresponding format using **TRANSLATION_SERVICE**.
-
-Check [here](/documentation/core/services/translation) to see how to setup **TRANSLATION_SERVICE**.
+but instead format the date with the current locale (**CURRENT_LOCALE**): the current language when
+the [translations](/documentation/core/translation) are provided, **LOCALE_ID** otherwise. The pipe
+works without them.
 
 ### Usage
 

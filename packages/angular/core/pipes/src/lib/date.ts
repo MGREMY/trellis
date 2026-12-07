@@ -1,33 +1,34 @@
-import { TRANSLATION_SERVICE } from '@mgremy/core';
+import { CURRENT_LOCALE } from '@mgremy/core';
 
 import { DatePipe } from '@angular/common';
 import { inject, Pipe, PipeTransform } from '@angular/core';
 
 /**
- * `DatePipe` following the current language.
+ * `DatePipe` following the current locale (`CURRENT_LOCALE`): the language when translations are provided,
+ * `LOCALE_ID` otherwise.
  *
- * Impure because the language can change without the input changing; the `DatePipe` is only re-created when the
- * language changes.
+ * Impure because the locale can change without the input changing; the `DatePipe` is only re-created when it
+ * changes.
  */
 @Pipe({
   name: 'localizedDate',
   pure: false,
 })
 export class LocalizedDatePipe implements PipeTransform {
-  private readonly _translationService = inject(TRANSLATION_SERVICE);
+  private readonly _locale = inject(CURRENT_LOCALE);
   private _datePipe: DatePipe | undefined;
-  private _datePipeLanguage: string | undefined;
+  private _datePipeLocale: string | undefined;
 
   transform(
     value: Date | string | number | null | undefined,
     format?: string,
     timezone?: string
   ): string | null {
-    const language = this._translationService.currentLanguage();
+    const locale = this._locale();
 
-    if (this._datePipe === undefined || this._datePipeLanguage !== language) {
-      this._datePipe = new DatePipe(language);
-      this._datePipeLanguage = language;
+    if (this._datePipe === undefined || this._datePipeLocale !== locale) {
+      this._datePipe = new DatePipe(locale);
+      this._datePipeLocale = locale;
     }
 
     return this._datePipe.transform(value, format, timezone);

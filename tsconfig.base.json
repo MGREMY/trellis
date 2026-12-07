@@ -64,8 +64,8 @@
         "./packages/angular/ng-primitives-extended/table/src/index.ts"
       ],
       "@mgremy/core": ["./packages/angular/core/src/index.ts"],
-      "@mgremy/core/guards": ["./packages/angular/core/guards/src/index.ts"],
       "@mgremy/core/models": ["./packages/angular/core/models/src/index.ts"],
+      "@mgremy/core/modules": ["./packages/angular/core/modules/src/index.ts"],
       "@mgremy/core/pipes": ["./packages/angular/core/pipes/src/index.ts"],
       "@mgremy/core/resolvers": ["./packages/angular/core/resolvers/src/index.ts"],
       "@mgremy/core/types": ["./packages/angular/core/types/src/index.ts"],
@@ -73,7 +73,20 @@
       "@mgremy/plugin": ["./packages/angular/plugin/src/index.ts"],
       "@mgremy/styles": ["./packages/angular/styles/src/index.ts"],
       "@mgremy/trellis-plugin": ["./tools/trellis-plugin/src/index.ts"],
-      "@mgremy/core/validators": ["./packages/angular/core/validators/src/index.ts"]
+      "@mgremy/core/translation": ["./packages/angular/core/translation/src/index.ts"],
+      "@mgremy/core/validators": ["./packages/angular/core/validators/src/index.ts"],
+      "@sandbox/platform": ["./apps/sandbox-front/libs/platform/src/index.ts"],
+      "@sandbox/shell": ["./apps/sandbox-front/libs/shell/src/index.ts"],
+      "@sandbox/blogs/model": ["./apps/sandbox-front/libs/modules/blogs/model/src/index.ts"],
+      "@sandbox/blogs/data-access": [
+        "./apps/sandbox-front/libs/modules/blogs/data-access/src/index.ts"
+      ],
+      "@sandbox/blogs/feature": ["./apps/sandbox-front/libs/modules/blogs/feature/src/index.ts"],
+      "@sandbox/posts/model": ["./apps/sandbox-front/libs/modules/posts/model/src/index.ts"],
+      "@sandbox/posts/data-access": [
+        "./apps/sandbox-front/libs/modules/posts/data-access/src/index.ts"
+      ],
+      "@sandbox/posts/feature": ["./apps/sandbox-front/libs/modules/posts/feature/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

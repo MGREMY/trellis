@@ -1,0 +1,76 @@
+{
+  "shell": {
+    "skip_to_content": "Aller au contenu",
+    "home": "Accueil",
+    "nav": {
+      "label": "Navigation principale",
+      "sections": {
+        "content": "Contenu",
+        "admin": "Administration",
+        "other": "Autres"
+      }
+    },
+    "breadcrumb": "Fil d'Ariane",
+    "theme": "Thème sombre",
+    "language": "Langue",
+    "logout": "Se déconnecter",
+    "notifications": {
+      "open": "Notifications, {{ count }} non lues",
+      "title": "Notifications",
+      "empty": "Aucune notification",
+      "failed": "Les notifications n'ont pas pu être chargées",
+      "unread": "non lue",
+      "mark_read": "Marquer comme lue"
+    },
+    "search": {
+      "label": "Rechercher",
+      "scope": "Où chercher",
+      "global": "Partout",
+      "module": "Dans ce module",
+      "results": "Résultats de la recherche",
+      "loading": "Recherche en cours…",
+      "empty": "Aucun résultat",
+      "failed": "La recherche a échoué",
+      "unavailable": "Rien ne peut être recherché"
+    },
+    "not_found": {
+      "title": "Page introuvable",
+      "text": "Cette page n'existe pas ou n'est pas disponible.",
+      "back": "Retour à l'accueil"
+    },
+    "forbidden": {
+      "title": "Accès refusé",
+      "text": "Vous n'avez pas le droit de voir cette page.",
+      "back": "Retour à l'accueil"
+    }
+  },
+  "table": {
+    "refresh": "Rafraîchir",
+    "empty": "Rien à afficher",
+    "failed": "La liste n'a pas pu être chargée"
+  },
+  "pagination": {
+    "label": "Pages",
+    "previous": "Page précédente",
+    "next": "Page suivante",
+    "page": "Page {{ page }}"
+  },
+  "validation": {
+    "required": "Ce champ est obligatoire",
+    "max_length": "{{ maxLength }} caractères au maximum"
+  },
+  "errors": {
+    "not_found": "Introuvable",
+    "not_empty": "Il reste des éléments à l'intérieur",
+    "validation_failed": "Certains champs sont invalides",
+    "invalid_pagination_request": "Cette liste ne peut pas être affichée ainsi",
+    "concurrency_conflict": "Quelqu'un d'autre l'a modifié : rechargez, puis réessayez",
+    "service_unavailable": "Le service est indisponible, réessayez plus tard",
+    "csrf_token_invalid": "Votre session a changé : rechargez la page",
+    "offline": "Le serveur est injoignable",
+    "forbidden": "Vous n'avez pas le droit de faire cela",
+    "conflict": "L'état actuel ne le permet pas",
+    "server": "Le serveur a rencontré une erreur",
+    "unknown": "Erreur inconnue"
+  }
+}
