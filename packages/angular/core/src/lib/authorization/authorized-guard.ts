@@ -15,7 +15,8 @@ export interface AuthorizedGuardOptions {
 
 /**
  * Creates a guard letting in the users who meet a requirement. An anonymous user goes to the login, then comes back to
- * the page they asked for. A signed-in user sees the forbidden page, without changing the URL of the browser.
+ * the page they asked for. A signed-in user sees the forbidden page under the URL they asked for: reloading tries it
+ * again.
  *
  * @param requirement - What the user must have
  * @param options - Page shown instead of the forbidden page
@@ -47,7 +48,8 @@ export function authorizedGuard(
 
     return new RedirectCommand(
       toUrlTree(router, options.redirectTo ?? authorization.forbiddenUrl),
-      { skipLocationChange: true }
+      // Not skipLocationChange: after a click in the application, it would keep the URL of the previous page
+      { browserUrl: url }
     );
   };
 }

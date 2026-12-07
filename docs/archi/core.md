@@ -65,8 +65,8 @@ The authentication goes through a BFF (Backend For Frontend): the session is an 
 browser never holds a token. `createAuth({ client, parse, service })` defaults to `bffClient()`:
 `/bff/user` (401 is anonymous, any other failure stops the startup) and `/bff/login`. The XSRF names
 of Angular are those of the BFF: the application does not configure them. `bffInterceptor` (after
-`errorInterceptor`) sends a 401 to the login and retries once a request refused for its CSRF token.
-The user has no roles: what a user may do is the authorization's business.
+`errorInterceptor`) sends a 401 of the own origin to the login and retries once a request refused
+for its CSRF token. The user has no roles: what a user may do is the authorization's business.
 
 ### Authorization
 
@@ -81,8 +81,8 @@ keys of the handlers (`RequirementOf<typeof authorization>`).
 `authenticatedGuard`, `anonymousGuard(options?)` and `authorizedGuard(requirement, options?)` take
 no argument at call time, so they fit `canMatch` (to be preferred: the code of the route is not
 downloaded) and `canActivate`. An anonymous user goes to the login, then comes back; a signed-in
-user lacking a right is sent to the forbidden page with `skipLocationChange`: a direct load of
-`/blogs` keeps its URL, a click inside the application keeps the URL of the previous page.
+user lacking a right sees the forbidden page under the URL they asked for (`browserUrl`), so a
+reload tries it again.
 
 ### Errors
 

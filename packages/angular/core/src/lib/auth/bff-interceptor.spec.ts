@@ -88,6 +88,17 @@ describe('bffInterceptor', () => {
     expect(document.location.href).toBe(loginUrl);
   });
 
+  it('leaves the 401 of another origin to the caller', async () => {
+    const { client, document, http, service } = await setup();
+
+    const response = firstValueFrom(client.get('https://maps.example.com/tiles'));
+    http.expectOne('https://maps.example.com/tiles').flush(null, unauthorized);
+
+    await expect(response).rejects.toMatchObject({ status: 401 });
+    expect(service.isAuthenticated()).toBe(true);
+    expect(document.location.href).toBe('');
+  });
+
   it.each([undefined, { userUrl: '/auth/me' }])(
     'does not go to the login on the 401 of the user request (%o)',
     async (options) => {

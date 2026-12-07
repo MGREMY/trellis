@@ -104,6 +104,20 @@ describe('authorizedGuard', () => {
     expect(login).not.toHaveBeenCalled();
   });
 
+  it('keeps the requested url after a navigation in the application, so that a reload retries', async () => {
+    const { text, browserUrl } = await setup({ permissions: [] });
+    const router = TestBed.inject(Router);
+
+    await router.navigateByUrl('/');
+    expect(browserUrl()).toBe('');
+
+    await router.navigateByUrl('/blogs?page=3');
+    TestBed.tick();
+
+    expect(text()).toBe('forbidden');
+    expect(browserUrl()).toBe('/blogs?page=3');
+  });
+
   it('uses the forbiddenUrl of the application', async () => {
     const { text, browserUrl } = await setup({ permissions: [], forbiddenUrl: '/denied' });
 

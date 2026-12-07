@@ -4,6 +4,7 @@ import { IS_USER_REQUEST } from './bff-context';
 import { PlatformErrors } from '@mgremy/core/models';
 import { hasProperty } from '@mgremy/core/utils';
 
+import { PlatformLocation } from '@angular/common';
 import {
   HttpContext,
   HttpContextToken,
@@ -20,7 +21,8 @@ const IS_CSRF_RETRY = new HttpContextToken<boolean>(() => false);
 
 /**
  * Handles the session errors of a BFF: an expired session (401) goes to the login, and a request refused for its CSRF
- * token is sent once more with a new one. The other errors, and those it cannot solve, go on to the caller.
+ * token is sent once more with a new one. The other errors, and those it cannot solve, go on to the caller, as do the
+ * errors of the APIs of another origin.
  *
  * Place it after `errorInterceptor`, so that a request saved by its second attempt is not notified as an error.
  *
@@ -29,6 +31,10 @@ const IS_CSRF_RETRY = new HttpContextToken<boolean>(() => false);
  */
 export const bffInterceptor: HttpInterceptorFn = (request, next) => {
   if (request.context.get(IS_USER_REQUEST)) return next(request);
+
+  // The session belongs to the origin of the application: a 401 from another API says nothing about it
+  const { href } = inject(PlatformLocation);
+  if (new URL(request.url, href).origin !== new URL(href).origin) return next(request);
 
   const auth = inject(AUTH_SERVICE);
   const tokenExtractor = inject(HttpXsrfTokenExtractor);

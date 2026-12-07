@@ -52,8 +52,8 @@ The names of the anti-forgery header and cookie of Angular are those of the BFF:
 
 ### bffInterceptor
 
-Placed after **errorInterceptor**, it sends a **401** to the login, and sends once more a request
-refused for its CSRF token, with a renewed one.
+Placed after **errorInterceptor**, it sends a **401** of the own origin of the application to the
+login, and sends once more a request refused for its CSRF token, with a renewed one.
 
 ## Usage
 
