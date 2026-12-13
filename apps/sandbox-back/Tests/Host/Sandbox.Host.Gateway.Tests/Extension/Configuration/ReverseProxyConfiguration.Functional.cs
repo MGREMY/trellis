@@ -66,7 +66,7 @@ public sealed partial class ReverseProxyConfigurationTests
             Front.Requests.ShouldHaveSingleItem().Path.ShouldBe("/app/products/1");
             Api.Requests.ShouldBeEmpty();
         }
-        
+
         [Fact]
         public async Task Front_WithoutTrailingSlash_RedirectsToTheFrontHome()
         {

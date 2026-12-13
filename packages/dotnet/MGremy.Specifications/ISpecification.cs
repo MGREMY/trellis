@@ -16,18 +16,18 @@ namespace MGremy.Specifications;
 /// </remarks>
 public interface ISpecification<T>
 {
-  /// <summary>
-  ///     Gets the predicate that defines this specification.
-  /// </summary>
-  /// <value>
-  ///     An expression that evaluates to <see langword="true" /> for objects matching the
-  ///     specification and to <see langword="false" /> otherwise.
-  /// </value>
-  /// <remarks>
-  ///     Each access may build a new expression tree. Code that needs both the body and the
-  ///     parameters must read this property once and reuse the captured expression; reading it twice
-  ///     can return two different tree instances whose <see cref="LambdaExpression.Parameters" /> are
-  ///     distinct objects. Mixing them produces a lambda whose body references an unbound parameter.
-  /// </remarks>
-  Expression<Func<T, bool>> Criteria { get; }
+    /// <summary>
+    ///     Gets the predicate that defines this specification.
+    /// </summary>
+    /// <value>
+    ///     An expression that evaluates to <see langword="true" /> for objects matching the
+    ///     specification and to <see langword="false" /> otherwise.
+    /// </value>
+    /// <remarks>
+    ///     Each access may build a new expression tree. Code that needs both the body and the
+    ///     parameters must read this property once and reuse the captured expression; reading it twice
+    ///     can return two different tree instances whose <see cref="LambdaExpression.Parameters" /> are
+    ///     distinct objects. Mixing them produces a lambda whose body references an unbound parameter.
+    /// </remarks>
+    Expression<Func<T, bool>> Criteria { get; }
 }

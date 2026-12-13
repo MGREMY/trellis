@@ -160,7 +160,7 @@ public sealed class FakeIdentityProvider : IConfigurationManager<OpenIdConnectCo
             claims["sid"] = sid;
         if (withEvent)
             claims["events"] = new Dictionary<string, object>
-                { ["http://schemas.openid.net/event/backchannel-logout"] = new Dictionary<string, object>() };
+            { ["http://schemas.openid.net/event/backchannel-logout"] = new Dictionary<string, object>() };
         if (nonce is not null)
             claims["nonce"] = nonce;
 

@@ -33,6 +33,6 @@ public static class TestHost
 
     public static Dictionary<string, string?> Enabled(params string[] sections)
     {
-        return sections.ToDictionary(x => $"{x}:Enabled", string?(_) => "true");
+        return sections.ToDictionary(x => $"{x}:Enabled", string? (_) => "true");
     }
 }

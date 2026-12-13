@@ -33,7 +33,7 @@ public static class ReverseProxyConfiguration
             app.UseRewriter(new RewriteOptions().AddRedirect(
                 regex: $"^{GatewayConstant.FrontHomePath.Trim('/')}$",
                 replacement: GatewayConstant.FrontHomePath));
-            
+
             app.MapReverseProxy(proxy =>
             {
                 proxy.Use(async (context, next) =>
@@ -47,7 +47,7 @@ public static class ReverseProxyConfiguration
                         await TypedResults.Problem(
                                 statusCode: StatusCodes.Status403Forbidden,
                                 extensions: new Dictionary<string, object?>
-                                    { ["code"] = GatewayConstant.Csrf.InvalidCode })
+                                { ["code"] = GatewayConstant.Csrf.InvalidCode })
                             .ExecuteAsync(context);
 
                         return;

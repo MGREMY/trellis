@@ -94,7 +94,7 @@ public sealed class TestApi : IAsyncDisposable
 
     public static Dictionary<string, string?> Enabled(params string[] ids)
     {
-        return ids.ToDictionary(x => $"Modules:{char.ToUpperInvariant(x[0])}{x[1..]}:Enabled", string?(_) => "true");
+        return ids.ToDictionary(x => $"Modules:{char.ToUpperInvariant(x[0])}{x[1..]}:Enabled", string? (_) => "true");
     }
 
     public async ValueTask DisposeAsync()

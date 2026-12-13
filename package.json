@@ -19,7 +19,7 @@
       "eslint --fix",
       "prettier --write --ignore-unknown"
     ],
-    "*.cs": "dotnet format MGremy.slnx",
+    "*.cs": "dotnet format --include",
     "!(*.ts|*.html|*.cs)": "prettier --write --ignore-unknown"
   },
   "dependencies": {

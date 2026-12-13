@@ -40,12 +40,12 @@ public sealed partial class ComparableFilterTests
         {
             var data = new TheoryData<string, Operator, string, string[]>();
             foreach (var (path, nullablePath, order, value) in Types)
-            foreach (var (op, expected) in Operators)
-            {
-                var names = expected(order).Order(StringComparer.Ordinal).ToArray();
-                data.Add(path, op, value, names);
-                data.Add(nullablePath, op, value, names.Except([Bob, Eve]).ToArray());
-            }
+                foreach (var (op, expected) in Operators)
+                {
+                    var names = expected(order).Order(StringComparer.Ordinal).ToArray();
+                    data.Add(path, op, value, names);
+                    data.Add(nullablePath, op, value, names.Except([Bob, Eve]).ToArray());
+                }
 
             return data;
         }
