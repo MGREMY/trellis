@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>MGremy.Platform.Messaging.Abstractions</PackageId>
+        <Description>The messaging of a modular monolith as the modules see it: publishing, handling, declaring the consumers of a module. With the replaceable parts it relies on: the storage of the outbox and the inbox, and the transport to a broker.</Description>
+        <PackageTags>abstractions;modular-monolith;messaging;outbox;inbox</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../../MGremy.Platform.Abstractions/MGremy.Platform.Abstractions.csproj"/>
+        <ProjectReference Include="../../Scheduling/MGremy.Platform.Scheduling.Abstractions/MGremy.Platform.Scheduling.Abstractions.csproj"/>
+    </ItemGroup>
+
+</Project>

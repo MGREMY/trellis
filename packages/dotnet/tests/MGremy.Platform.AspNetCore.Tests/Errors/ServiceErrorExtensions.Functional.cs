@@ -4,7 +4,7 @@ using MGremy.Platform.AspNetCore.Tests.TestInfrastructure;
 
 namespace MGremy.Platform.AspNetCore.Tests.Errors;
 
-public sealed partial class ServiceErrorExtensionsTests
+public sealed partial class ExtensionsTests
 {
     [Trait(TestCategory.Name, TestCategory.Functional)]
     public sealed class Functional

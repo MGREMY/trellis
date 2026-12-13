@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>MGremy.Platform.Storage.Local</PackageId>
+        <Description>File storage of a modular monolith on the local disk: one folder per storage, one sub-folder per module.</Description>
+        <PackageTags>modular-monolith;storage;files;local-disk</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../MGremy.Platform.Storage.Abstractions/MGremy.Platform.Storage.Abstractions.csproj"/>
+    </ItemGroup>
+
+</Project>

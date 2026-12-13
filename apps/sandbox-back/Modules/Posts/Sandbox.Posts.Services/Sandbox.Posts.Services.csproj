@@ -5,7 +5,6 @@
         <ProjectReference Include="../../../Modules/Blogs/Sandbox.Blogs.Abstractions/Sandbox.Blogs.Abstractions.csproj"/>
         <ProjectReference Include="../../../Modules/Notifications/Sandbox.Notifications.Abstractions/Sandbox.Notifications.Abstractions.csproj"/>
         <ProjectReference Include="../../../Domain/Sandbox.Domain/Sandbox.Domain.csproj"/>
-        <ProjectReference Include="$(MGremyPackages)MGremy.Pagination.Generator/MGremy.Pagination.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false"/>
     </ItemGroup>
 
     <ItemGroup>

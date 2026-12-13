@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>MGremy.Platform.AspNetCore.EntityFrameworkCore</PackageId>
+        <Description>Entity Framework Core for the modules served over HTTP: answers 409 with a stable error code when a concurrency conflict goes through a service.</Description>
+        <PackageTags>modular-monolith;aspnetcore;efcore;concurrency;problem-details</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App"/>
+
+        <ProjectReference Include="../MGremy.Platform.AspNetCore/MGremy.Platform.AspNetCore.csproj"/>
+
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Relational"/>
+    </ItemGroup>
+
+</Project>

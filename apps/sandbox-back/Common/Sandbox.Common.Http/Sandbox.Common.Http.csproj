@@ -5,7 +5,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="$(MGremyPackages)MGremy.Pagination/MGremy.Pagination.csproj"/>
         <ProjectReference Include="$(MGremyPackages)MGremy.Platform.Abstractions/MGremy.Platform.Abstractions.csproj"/>
         <ProjectReference Include="$(MGremyPackages)MGremy.Platform.AspNetCore/MGremy.Platform.AspNetCore.csproj"/>
     </ItemGroup>

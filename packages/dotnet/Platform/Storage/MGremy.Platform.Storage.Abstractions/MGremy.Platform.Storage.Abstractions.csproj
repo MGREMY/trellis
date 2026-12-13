@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>MGremy.Platform.Storage.Abstractions</PackageId>
+        <Description>The file storage of a modular monolith as the modules see it: named storages defined by the host, the files of each module kept apart from the ones of another module. With the replaceable part it relies on: the engine of each storage.</Description>
+        <PackageTags>abstractions;modular-monolith;storage;files</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../../MGremy.Platform.Abstractions/MGremy.Platform.Abstractions.csproj"/>
+    </ItemGroup>
+
+</Project>

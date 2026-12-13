@@ -24,7 +24,7 @@
         <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0"/>
     </ItemGroup>
 
-    <!-- Cache, realtime and scheduling (MGremy.Platform.Caching, .Realtime.Redis, .Scheduling.Quartz) -->
+    <!-- Cache, realtime and scheduling (MGremy.Platform.Caching.*, .Realtime.Redis, .Scheduling.Quartz) -->
     <ItemGroup>
         <PackageVersion Include="ZiggyCreatures.FusionCache" Version="2.10.0"/>
         <PackageVersion Include="ZiggyCreatures.FusionCache.Backplane.StackExchangeRedis" Version="2.10.0"/>
@@ -38,16 +38,14 @@
         <PackageVersion Include="Npgsql" Version="11.0.0"/>
     </ItemGroup>
 
-    <!-- Messages (MGremy.Platform.Messaging.Brighter) -->
+    <!-- File storage (MGremy.Platform.Storage.S3) -->
     <ItemGroup>
-        <PackageVersion Include="Paramore.Brighter.MessagingGateway.RMQ.Async" Version="10.8.2"/>
-        <PackageVersion Include="Paramore.Brighter.Outbox.Hosting" Version="10.8.2"/>
-        <PackageVersion Include="Paramore.Brighter.Outbox.PostgreSql" Version="10.8.2"/>
-        <PackageVersion Include="Paramore.Brighter.PostgreSql.EntityFrameworkCore" Version="10.8.2"/>
-        <PackageVersion Include="Paramore.Brighter.ServiceActivator.Extensions.DependencyInjection" Version="10.8.2"/>
-        <PackageVersion Include="Paramore.Brighter.ServiceActivator.Extensions.Hosting" Version="10.8.2"/>
+        <PackageVersion Include="AWSSDK.S3" Version="4.1.4.3"/>
+    </ItemGroup>
+
+    <!-- Messages (MGremy.Platform.Messaging.Transport.RabbitMq) -->
+    <ItemGroup>
         <PackageVersion Include="RabbitMQ.Client" Version="7.2.2"/>
-        <PackageVersion Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="11.0.0"/>
     </ItemGroup>
 
     <!-- Tests -->

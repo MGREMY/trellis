@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>MGremy.Platform.Messaging</PackageId>
+        <Description>Messages between the modules of a modular monolith: saved in an outbox with the data, sent by the Workers, handled once per module through an inbox, tried again then moved to an error queue. The storage and the transport are packages of their own.</Description>
+        <PackageTags>modular-monolith;messaging;outbox;inbox</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../../MGremy.Platform/MGremy.Platform.csproj"/>
+        <ProjectReference Include="../MGremy.Platform.Messaging.Abstractions/MGremy.Platform.Messaging.Abstractions.csproj"/>
+    </ItemGroup>
+
+</Project>

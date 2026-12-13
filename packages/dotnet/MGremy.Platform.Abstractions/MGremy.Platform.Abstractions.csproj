@@ -1,9 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-
-    <PropertyGroup>
-        <PackageId>MGremy.Platform.Abstractions</PackageId>
-        <Description>Contracts shared by the modules of a modular monolith and its hosts: module definitions and state, service responses and errors, actors, messaging, realtime signals, cache and file storage.</Description>
-        <PackageTags>abstractions;modular-monolith;contracts;messaging;cache</PackageTags>
-    </PropertyGroup>
-
-</Project>

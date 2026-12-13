@@ -8,3 +8,9 @@ trim_trailing_whitespace = true
 tab_width = 2
 indent_size = 2
 indent_style = space
+
+# C#: the defaults of .NET, written out because not every tool reads "unset"
+[*.{cs,csx}]
+indent_style = space
+indent_size = 4
+tab_width = 4

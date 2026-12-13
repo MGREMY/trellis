@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>MGremy.Platform.Caching.FusionCache</PackageId>
+        <Description>The cache engine of a modular monolith on FusionCache: one FusionCache per module, in memory, with the distributed cache (L2) and the backplane registered in the host when there are some.</Description>
+        <PackageTags>modular-monolith;cache;fusioncache</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../MGremy.Platform.Caching.Abstractions/MGremy.Platform.Caching.Abstractions.csproj"/>
+
+        <PackageReference Include="ZiggyCreatures.FusionCache"/>
+        <PackageReference Include="ZiggyCreatures.FusionCache.Serialization.SystemTextJson"/>
+    </ItemGroup>
+
+</Project>

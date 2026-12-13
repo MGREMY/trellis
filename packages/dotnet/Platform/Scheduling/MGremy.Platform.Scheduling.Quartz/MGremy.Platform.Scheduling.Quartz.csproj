@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>MGremy.Platform.Scheduling.Quartz</PackageId>
+        <Description>The scheduler of a modular monolith on Quartz.NET: with a store, the schedules are kept in the database the application chooses, each run happens once across the Workers and a missed run is caught up; without one, they are kept in memory for a single Worker.</Description>
+        <PackageTags>modular-monolith;scheduling;quartz;cron;postgresql</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../MGremy.Platform.Scheduling.Abstractions/MGremy.Platform.Scheduling.Abstractions.csproj"/>
+
+        <PackageReference Include="Quartz"/>
+        <PackageReference Include="Quartz.Extensions.DependencyInjection"/>
+        <PackageReference Include="Quartz.Serialization.SystemTextJson"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="MGremy.Platform.Scheduling.Quartz.Tests"/>
+    </ItemGroup>
+
+</Project>

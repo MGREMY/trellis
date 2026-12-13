@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Builder;
 
 namespace MGremy.Platform.AspNetCore.Tests.Modules;
 
-public sealed partial class ModuleApplicationExtensionsTests
+public sealed partial class ExtensionsTests
 {
     [Trait(TestCategory.Name, TestCategory.Functional)]
     public sealed class Functional

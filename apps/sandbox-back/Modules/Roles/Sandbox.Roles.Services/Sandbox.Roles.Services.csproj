@@ -4,7 +4,6 @@
         <ProjectReference Include="../../../Modules/Roles/Sandbox.Roles.Abstractions/Sandbox.Roles.Abstractions.csproj"/>
         <ProjectReference Include="../../../Modules/Users/Sandbox.Users.Abstractions/Sandbox.Users.Abstractions.csproj"/>
         <ProjectReference Include="../../../Domain/Sandbox.Domain/Sandbox.Domain.csproj"/>
-        <ProjectReference Include="$(MGremyPackages)MGremy.Pagination.Generator/MGremy.Pagination.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false"/>
         <ProjectReference Include="$(MGremyPackages)MGremy.Platform.Caching/MGremy.Platform.Caching.csproj"/>
     </ItemGroup>
 

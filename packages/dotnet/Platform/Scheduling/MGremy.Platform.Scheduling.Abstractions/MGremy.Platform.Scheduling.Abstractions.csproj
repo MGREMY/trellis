@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>MGremy.Platform.Scheduling.Abstractions</PackageId>
+        <Description>The scheduled tasks of a modular monolith as the modules see them: code run on a cron, declared by each module. With the replaceable part it relies on: the scheduler that runs them.</Description>
+        <PackageTags>abstractions;modular-monolith;scheduling;cron</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../../MGremy.Platform.Abstractions/MGremy.Platform.Abstractions.csproj"/>
+    </ItemGroup>
+
+</Project>

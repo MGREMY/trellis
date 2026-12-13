@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>MGremy.Platform</PackageId>
+        <Description>Composes the modules of a modular monolith in any .NET host: activation by configuration, startup checks, optional services, consumers and schedules, SQL schemas by module, optimistic concurrency.</Description>
+        <PackageTags>modular-monolith;modules;hosting;efcore;worker</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../MGremy.Platform.Abstractions/MGremy.Platform.Abstractions.csproj"/>
+
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection"/>
+    </ItemGroup>
+
+</Project>
