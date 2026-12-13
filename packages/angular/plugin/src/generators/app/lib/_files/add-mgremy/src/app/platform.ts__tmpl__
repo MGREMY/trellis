@@ -1,7 +1,8 @@
 import { environment } from '../environments/environment';
 import { ErrorToast } from './error-toast';
 
-import { createAuth, createConfig, createErrorHandling } from '@mgremy/core';
+import { createConfig, createErrorHandling } from '@mgremy/core';
+import { createAuth } from '@mgremy/core/auth';
 import { ZProblemDetails } from '@mgremy/core/models';
 
 import { NgpToastManager } from 'ng-primitives/toast';

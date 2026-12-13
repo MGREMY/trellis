@@ -1,14 +1,14 @@
 ---
 name: Authorization
 order: 2
-sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/core/src/lib/authorization'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/core/auth'
 ---
 
 # Authorization
 
-**createAuthorization()** creates the authorization of the application, on top of its
-[authentication](/documentation/core/auth). It decides whether the user meets a **requirement**, in
-a guard or in a template.
+**createAuthorization()**, in **@mgremy/core/auth**, creates the authorization of the application,
+on top of its [authentication](/documentation/core/auth). It decides whether the user meets a
+**requirement**, in a guard or in a template.
 
 ## Configuration
 
@@ -41,13 +41,14 @@ export type AppRequirement = RequirementOf<typeof authorization>;
 ## Requirements
 
 A requirement is an object whose keys must all be met, a list of objects of which one must be met,
-or a function of the user.
+or a function of the user. A list of values given to a key needs all of them: for any of them, use a
+list of objects.
 
 ```typescript
 { permissions: ['users:read', 'users:write'] }
 [{ permissions: 'users:write' }, { team: 'ops' }]
+[{ permissions: 'users:read' }, { permissions: 'users:write' }]
 (user) => user.email === 'jane@example.com'
-{ permissions: ['users:read', 'users:write'], mode: 'any' }
 ```
 
 Everything not clearly allowed is denied: an anonymous user, a key without handler, an empty
@@ -56,7 +57,7 @@ checked by the compiler.
 
 ### Handlers
 
-A handler receives the user, the value of its key and a context (`permissions`, `mode`).
+A handler receives the user, the value of its key and a context (the loaded `permissions`).
 **permissionHandler(select?)** checks a list of strings, the loaded permissions by default.
 
 ```typescript

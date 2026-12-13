@@ -60,9 +60,9 @@ its implementation assembly is never loaded.
 - The order of declaration is free. Each module only receives its own configuration section.
 
 The front declares the modules of its build. A module is active on the front when it is declared,
-returned by `GET /api/modules` and every module it requires is active. An anonymous user has no
-active module, and the route of an inactive module does not match (404). Details:
-[front core](../front/core.md#modules).
+enabled on the back (`GET /api/modules` by default) and every module it requires is active. An
+anonymous user has no active module, and the route of an inactive module does not match (404).
+Details: [front modules](../front/modules.md).
 
 ## Calling another module
 
@@ -182,3 +182,4 @@ The handlers and the scheduled tasks are with the use cases: the module declares
 and only the host able to run them does ([domains](../back/domains.md#rules)).
 
 What each package adds to a module: [platform](../back/platform.md), [domains](../back/domains.md).
+The front side of a module: [a front module](../front/modules.md#a-front-module).

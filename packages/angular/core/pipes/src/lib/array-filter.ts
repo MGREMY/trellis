@@ -1,14 +1,14 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 /**
- * Filters an array with a predicate.
+ * Filters an array with a predicate: every matching item (`multiple`) or the first one (`single`).
  *
  * @example
- * {{ items | arrayFilter: isActive : 'multiple' }}
+  {{ items | arrayFilter: isActive : 'multiple' }}
+  {{ items | arrayFilter: isSelected : 'single' }}
  */
 @Pipe({
   name: 'arrayFilter',
-  pure: true,
 })
 export class ArrayFilterPipe<T> implements PipeTransform {
   /**
@@ -34,10 +34,6 @@ export class ArrayFilterPipe<T> implements PipeTransform {
     callback: (x: T) => boolean,
     mode: 'multiple' | 'single'
   ): T | T[] | undefined {
-    if (mode === 'multiple') return value.filter(callback);
-
-    if (mode === 'single') return value.find(callback);
-
-    return undefined;
+    return mode === 'multiple' ? value.filter(callback) : value.find(callback);
   }
 }

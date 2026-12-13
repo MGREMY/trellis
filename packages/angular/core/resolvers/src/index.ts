@@ -1,1 +1,1 @@
-export * from './lib/param';
+export * from './lib/query-param';

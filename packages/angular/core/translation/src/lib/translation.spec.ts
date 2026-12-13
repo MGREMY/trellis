@@ -1,5 +1,5 @@
 import { httpSource } from './http-source';
-import { provideTranslation, TranslationOptions } from './translation';
+import { provideTranslation, ProvideTranslationOptions } from './translation';
 
 import {
   CURRENT_LOCALE,
@@ -29,7 +29,7 @@ function deferred<T>() {
 }
 
 function setup(
-  options: Partial<TranslationOptions> | (() => TranslationOptions) = {},
+  options: Partial<ProvideTranslationOptions> | (() => ProvideTranslationOptions) = {},
   stored?: string
 ) {
   const storage = new Map<string, string>(stored ? [['translation.lang', stored]] : []);
@@ -126,6 +126,10 @@ describe('provideTranslation', () => {
     });
 
     await expect(ready).rejects.toThrow('no file');
+  });
+
+  it('fails the startup without any language', () => {
+    expect(() => setup({ languages: [] })).toThrow('at least one language');
   });
 
   it('starts with the stored language, then the default one, then the first one', async () => {

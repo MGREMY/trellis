@@ -16,17 +16,18 @@ pnpm add @mgremy/core
 
 ## Entry points
 
-| Entry point                                                 | Content                                                                                         |
-| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| [@mgremy/core](/documentation/core/auth)                    | `createAuth`, `createAuthorization`, `createConfig`, `createErrorHandling`, `paginated`, guards |
-| [@mgremy/core](/documentation/core/services)                | Services: storage, theme                                                                        |
-| [@mgremy/core/translation](/documentation/core/translation) | `provideTranslation`, `httpSource`                                                              |
-| [@mgremy/core/modules](/documentation/core/modules)         | `provideAppModules`, `moduleRoutes`, navigation, breadcrumb, slots, notifications, search       |
-| [@mgremy/core/models](/documentation/core/models)           | Zod schemas of the contracts of the platform                                                    |
-| [@mgremy/core/pipes](/documentation/core/pipes)             | `arrayFilter`, `localizedDate`, `enumKeyValuePair`, `firstLetterUpper`                          |
-| [@mgremy/core/resolvers](/documentation/core/resolvers)     | `paramResolver`                                                                                 |
-| [@mgremy/core/validators](/documentation/core/validators)   | `controlMatchValidator`                                                                         |
-| [@mgremy/core/utils](/documentation/core/utils)             | `MaybeAsync`, `toPromise`, `hasProperty`, `toURLSearchParams`, `zParse`                         |
+| Entry point                                                 | Content                                                                                   |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [@mgremy/core](/documentation/core/config)                  | `createConfig`, `createErrorHandling`, `errorInterceptor`                                 |
+| [@mgremy/core/auth](/documentation/core/auth)               | `createAuth`, `createAuthorization`, guards, `bffClient`, `bffInterceptor`                |
+| [@mgremy/core](/documentation/core/services)                | Services: storage, theme                                                                  |
+| [@mgremy/core/translation](/documentation/core/translation) | `provideTranslation`, `httpSource`                                                        |
+| [@mgremy/core/modules](/documentation/core/modules)         | `provideAppModules`, `moduleRoutes`, navigation, breadcrumb, slots, notifications, search |
+| [@mgremy/core/models](/documentation/core/models)           | Zod schemas of the contracts of the platform                                              |
+| [@mgremy/core/pipes](/documentation/core/pipes)             | `arrayFilter`, `localizedDate`, `enumKeyValuePair`, `firstLetterUpper`                    |
+| [@mgremy/core/resolvers](/documentation/core/resolvers)     | `paramResolver`                                                                           |
+| [@mgremy/core/validators](/documentation/core/validators)   | `controlMatchValidator`                                                                   |
+| [@mgremy/core/utils](/documentation/core/utils)             | `MaybeAsync`, `toPromise`, `hasProperty`, `toURLSearchParams`, `zParse`                   |
 
 The authentication, the authorization, the configuration and the error handling are not services you
 inject: you create them once, with their types, by calling a factory. It returns the functions to

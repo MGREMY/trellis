@@ -1,5 +1,5 @@
 import { STORAGE_SERVICE } from './storage';
-import { IThemeService, provideThemeConfig, THEME_SERVICE } from './theme';
+import { IThemeService, provideTheme, THEME_SERVICE } from './theme';
 
 import { DOCUMENT } from '@angular/common';
 import { ApplicationInitStatus } from '@angular/core';
@@ -14,7 +14,7 @@ async function setup(options: { stored?: string; prefersDark?: boolean }) {
 
   TestBed.configureTestingModule({
     providers: [
-      provideThemeConfig(),
+      provideTheme(),
       {
         provide: STORAGE_SERVICE,
         useValue: {

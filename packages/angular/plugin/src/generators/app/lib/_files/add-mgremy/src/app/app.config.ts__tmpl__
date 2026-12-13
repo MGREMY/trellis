@@ -1,12 +1,8 @@
 import { appRoutes } from './app.routes';
 import { injectConfig, provideAuth, provideErrorHandling } from './platform';
 
-import {
-  bffInterceptor,
-  errorInterceptor,
-  provideStorageConfig,
-  provideThemeConfig,
-} from '@mgremy/core';
+import { errorInterceptor, provideStorage, provideTheme } from '@mgremy/core';
+import { bffInterceptor } from '@mgremy/core/auth';
 import { httpSource, provideTranslation } from '@mgremy/core/translation';
 
 import { provideNgIconsConfig } from '@ng-icons/core';
@@ -32,8 +28,8 @@ export const appConfig: ApplicationConfig = {
     provideNgIconsConfig({
       size: '16px',
     }),
-    provideStorageConfig(),
-    provideThemeConfig(),
+    provideStorage(),
+    provideTheme(),
     provideTranslation(() => ({
       languages: [
         { code: 'en-US', locale: localeEn },

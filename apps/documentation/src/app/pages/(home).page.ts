@@ -216,7 +216,7 @@ export default class HomePage {
     },
     {
       name: 'Theme',
-      provider: 'provideThemeConfig()',
+      provider: 'provideTheme()',
       description: 'Light, dark or the system preference, set on the page.',
       path: '/documentation/core/services/theme',
     },

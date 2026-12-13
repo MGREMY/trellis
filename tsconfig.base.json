@@ -64,6 +64,7 @@
         "./packages/angular/ng-primitives-extended/table/src/index.ts"
       ],
       "@mgremy/core": ["./packages/angular/core/src/index.ts"],
+      "@mgremy/core/auth": ["./packages/angular/core/auth/src/index.ts"],
       "@mgremy/core/models": ["./packages/angular/core/models/src/index.ts"],
       "@mgremy/core/modules": ["./packages/angular/core/modules/src/index.ts"],
       "@mgremy/core/pipes": ["./packages/angular/core/pipes/src/index.ts"],

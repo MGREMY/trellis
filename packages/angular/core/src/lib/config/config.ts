@@ -35,6 +35,14 @@ function deepFreeze<T>(value: T): T {
   return value;
 }
 
+/** Options of `createConfig`. */
+export interface CreateConfigOptions<TSchema extends z.ZodType> {
+  /** Schema of the configuration, shared by the build-time environment and the runtime `config.json` */
+  schema: TSchema;
+  /** Build-time values */
+  environment: z.input<TSchema>;
+}
+
 /**
  * Creates the configuration of an application: one schema for the build-time environment and the runtime
  * `config.json`, which share the same keys.
@@ -43,8 +51,7 @@ function deepFreeze<T>(value: T): T {
  * variable): the environment value then applies. The merged result is validated once and deep-frozen. The library
  * imposes no key.
  *
- * @param options.schema - Schema of the configuration
- * @param options.environment - Build-time values
+ * @param options - Schema and build-time values
  * @returns `loadConfig` to call before bootstrapping, `provideConfig` to provide its result and `injectConfig` to read it
  *
  * @example
@@ -56,10 +63,9 @@ function deepFreeze<T>(value: T): T {
   loadConfig().then((config) =>
     bootstrapApplication(App, { providers: [...appConfig.providers, provideConfig(config)] }));
  */
-export function createConfig<TSchema extends z.ZodType>(options: {
-  schema: TSchema;
-  environment: z.input<TSchema>;
-}): {
+export function createConfig<TSchema extends z.ZodType>(
+  options: CreateConfigOptions<TSchema>
+): {
   /**
    * Loads the runtime configuration, merges it over the environment and validates the result.
    *

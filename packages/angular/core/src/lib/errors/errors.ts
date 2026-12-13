@@ -25,18 +25,22 @@ export type ApiErrorHandler<TError = unknown> = (
   response: HttpErrorResponse
 ) => MaybeAsync<'handled' | void | undefined>;
 
-interface ErrorHandlingOptions<TError> {
+/** Options of `createErrorHandling`. */
+export interface CreateErrorHandlingOptions<TError> {
+  /** Builds the application error from the response */
   parse: (response: HttpErrorResponse) => TError;
+  /** Tells the user, for example with a toast. Runs in an injection context */
   notify: (error: TError | undefined, response: HttpErrorResponse) => MaybeAsync<void>;
 }
 
 const ON_API_ERROR = new HttpContextToken<ApiErrorHandler<never> | undefined>(() => undefined);
-const ERROR_HANDLING = new InjectionToken<ErrorHandlingOptions<unknown>>('ERROR_HANDLING');
+const ERROR_HANDLING = new InjectionToken<CreateErrorHandlingOptions<unknown>>('ERROR_HANDLING');
 
 /**
  * Gives a request the handler of its errors.
  *
- * @param handler - Runs before the notification, see `ApiErrorHandler`
+ * @param handler - Runs before the notification, see `ApiErrorHandler`. Optional, so that a data-access can pass on
+ *   the `onError` it receives, given or not
  * @returns The context to pass to the request
  *
  * @example
@@ -53,24 +57,23 @@ export function onApiError<TError>(handler?: ApiErrorHandler<TError>): HttpConte
  * unless it returned `'handled'`, `notify` runs in an injection context. A `parse`, handler or `notify` that fails
  * is logged and never replaces the HTTP error; when `parse` fails, the handler and `notify` receive `undefined`.
  *
- * @param options.parse - Builds the application error from the response
- * @param options.notify - Tells the user, for example with a toast
+ * @param options - How to parse an error and how to tell the user
  * @returns `provideErrorHandling`, to be provided together with `errorInterceptor`
  *
  * @example
   export const { provideErrorHandling } = createErrorHandling({
-    parse: (response) => ZApiProblem.safeParse(response.error).data,
+    parse: (response) => ApiProblemSchema.safeParse(response.error).data,
     notify: (error) => inject(Toast).error(error?.title),
   });
  */
-export function createErrorHandling<TError>(options: ErrorHandlingOptions<TError>): {
+export function createErrorHandling<TError>(options: CreateErrorHandlingOptions<TError>): {
   /** Provides the handling for `errorInterceptor`. */
   provideErrorHandling: () => Provider;
 } {
   return {
     provideErrorHandling: () => ({
       provide: ERROR_HANDLING,
-      useValue: options as ErrorHandlingOptions<unknown>,
+      useValue: options as CreateErrorHandlingOptions<unknown>,
     }),
   };
 }
@@ -87,7 +90,7 @@ export const errorInterceptor: HttpInterceptorFn = (request, next) => {
     catchError((error: unknown) => {
       if (!(error instanceof HttpErrorResponse)) return throwError(() => error);
 
-      return from(process(handling, injector, request.context.get(ON_API_ERROR), error)).pipe(
+      return from(handleError(handling, injector, request.context.get(ON_API_ERROR), error)).pipe(
         switchMap(() => throwError(() => error))
       );
     })
@@ -99,6 +102,7 @@ export const errorInterceptor: HttpInterceptorFn = (request, next) => {
  *
  * @param error - Any value, typically the parsed error
  * @param code - The code, compared as a whole string
+ * @returns Whether `error` has this `code`
  */
 export function hasErrorCode<TCode extends string>(
   error: unknown,
@@ -107,8 +111,8 @@ export function hasErrorCode<TCode extends string>(
   return typeof error === 'object' && error !== null && 'code' in error && error.code === code;
 }
 
-async function process(
-  handling: ErrorHandlingOptions<unknown>,
+async function handleError(
+  handling: CreateErrorHandlingOptions<unknown>,
   injector: EnvironmentInjector,
   handler: ApiErrorHandler<never> | undefined,
   response: HttpErrorResponse
@@ -132,7 +136,7 @@ async function process(
 }
 
 async function notify(
-  handling: ErrorHandlingOptions<unknown>,
+  handling: CreateErrorHandlingOptions<unknown>,
   injector: EnvironmentInjector,
   parsed: unknown,
   response: HttpErrorResponse

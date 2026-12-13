@@ -14,7 +14,7 @@ export const BffUserSchema = z.object({
 /** The session's user, as returned by `/bff/user`. */
 export type BffUser = z.output<typeof BffUserSchema>;
 
-/** Schema of `/api/modules`: the ids of the modules enabled on the back. */
+/** Schema of the ids of the modules enabled on the back (`GET /api/modules`), whatever loads them. */
 export const ActiveModulesSchema = z.array(z.string());
 
 /** Schema of `/api/roles/me/permissions`: the effective permissions of the user (`blogs:read`). */

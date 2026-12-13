@@ -21,7 +21,8 @@ pnpm exec nx run-many -t test --all
 
 ## Writing tests
 
-- The spec sits next to the file it tests: `mg-button/mg-button.spec.ts`.
+- The spec sits next to the file it tests: `mg-button/mg-button.spec.ts`. Helpers shared by the
+  specs of an entry point go to `src/lib/testing.ts`, never exported.
 - `describe` names the class or function, `it` says the expected behaviour in a sentence
   (`it('applies the recipe of its variant and size')`).
 - Directives are tested through a host component, with signals to drive the inputs:
@@ -72,8 +73,8 @@ the current one, and is never skipped.
 
 The coverage of each project is configured in its `vite.config.mts`: provider v8, reporters
 `text-summary`, `html` and `cobertura`, into `coverage/<project path>/`. Every source file counts,
-tested or not (`include: ['**/src/**/*.ts']`, specs, `test-setup.ts` and `index.ts` excluded). The
-CI uploads the Cobertura files to Codecov
+tested or not (`include: ['**/src/**/*.ts']`, specs, `test-setup.ts`, `testing.ts` and `index.ts`
+excluded). The CI uploads the Cobertura files to Codecov
 ([ci-and-release.md](../common/ci-and-release.md#codecov)).
 
 The .NET tests ([back tests](../back/tests.md)) always collect their coverage with coverlet.MTP: the

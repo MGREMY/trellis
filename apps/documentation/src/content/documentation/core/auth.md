@@ -1,16 +1,16 @@
 ---
 name: Auth
 order: 1
-sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/core/src/lib/auth'
+sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/core/auth'
 ---
 
 # Auth
 
-**createAuth()** creates the authentication of the application, typed by its user. The default
-client works with a **BFF** (Backend For Frontend): the session lives in an HttpOnly cookie managed
-by the BFF, the browser never holds a token. An app initializer loads the session's user before the
-first render: the application does not start when it cannot be loaded, whereas having no session is
-not a failure.
+**createAuth()**, in **@mgremy/core/auth**, creates the authentication of the application, typed by
+its user. The default client works with a **BFF** (Backend For Frontend): the session lives in an
+HttpOnly cookie managed by the BFF, the browser never holds a token. An app initializer loads the
+session's user before the first render: the application does not start when it cannot be loaded,
+whereas having no session is not a failure.
 
 ## Configuration
 

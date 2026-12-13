@@ -1,15 +1,19 @@
 {
   "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "parallel": 4,
   "namedInputs": {
-    "default": ["{projectRoot}/**/*", "sharedGlobals"],
+    "default": [
+      "sharedGlobals",
+      "{projectRoot}/**/*",
+      "!{projectRoot}/**/bin/**/*",
+      "!{projectRoot}/**/obj/**/*"
+    ],
     "production": [
       "default",
       "!{projectRoot}/eslint.config.mjs",
       "!{projectRoot}/**/*.spec.ts",
       "!{projectRoot}/tsconfig.spec.json",
-      "!{projectRoot}/**/*.Tests/**/*",
-      "!{projectRoot}/**/bin/**/*",
-      "!{projectRoot}/**/obj/**/*"
+      "!{projectRoot}/**/*.Tests/**/*"
     ],
     "sharedGlobals": []
   },

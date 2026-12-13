@@ -21,8 +21,8 @@ import {
   inject,
   Injectable,
   InjectionToken,
+  makeEnvironmentProviders,
   provideAppInitializer,
-  Provider,
   runInInjectionContext,
   signal,
   Type,
@@ -30,16 +30,16 @@ import {
 import { from, Observable } from 'rxjs';
 
 /** A language available in the application. */
-export type TranslationLanguage = {
+export interface TranslationLanguage {
   /** BCP 47 code, such as `fr-FR` */
   code: string;
   /** Angular locale data (`@angular/common/locales/*`), registered for the pipes (date, number...) */
   locale?: unknown;
-};
+}
 
 /** Options of `provideTranslation`. */
-export interface TranslationOptions {
-  /** Available languages */
+export interface ProvideTranslationOptions {
+  /** Available languages, at least one */
   languages: TranslationLanguage[];
   /** Language used when the user has not chosen one, the first language by default */
   defaultLanguage?: string;
@@ -49,7 +49,10 @@ export interface TranslationOptions {
   service?: Type<ITranslationService>;
 }
 
-const TRANSLATION_OPTIONS = new InjectionToken<TranslationOptions>('TRANSLATION_OPTIONS');
+/** Key of the current language in the storage service. */
+const LANGUAGE_STORAGE_KEY = 'translation.lang';
+
+const TRANSLATION_OPTIONS = new InjectionToken<ProvideTranslationOptions>('TRANSLATION_OPTIONS');
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -99,13 +102,9 @@ export class TranslationService implements ITranslationService {
   private readonly _document = inject(DOCUMENT);
   private readonly _options = inject(TRANSLATION_OPTIONS);
 
-  protected readonly _storageKeys = {
-    lang: 'translation.lang',
-  };
-
   readonly languages = this._options.languages.map((language) => language.code);
 
-  protected readonly _currentLanguage = signal(this._resolveInitialLanguage());
+  private readonly _currentLanguage = signal(this._resolveInitialLanguage());
   readonly currentLanguage = this._currentLanguage.asReadonly();
 
   /** Last language asked for: a request completing after a newer selection must not overwrite it */
@@ -148,25 +147,26 @@ export class TranslationService implements ITranslationService {
     if (this._requestedLanguage !== code) return;
 
     this._currentLanguage.set(code);
-    this._storageService.setItem(this._storageKeys.lang, code);
+    this._storageService.setItem(LANGUAGE_STORAGE_KEY, code);
     this._document.documentElement.lang = code;
   }
 
   /** Stored language, then the default one, then the first available language */
   private _resolveInitialLanguage(): string {
-    const stored = this._storageService.getItem(this._storageKeys.lang);
+    const stored = this._storageService.getItem(LANGUAGE_STORAGE_KEY);
     if (stored !== undefined && this.languages.includes(stored)) return stored;
 
     const configured = this._options.defaultLanguage;
     if (configured !== undefined && this.languages.includes(configured)) return configured;
 
-    return this.languages[0] ?? configured ?? '';
+    // provideTranslation refuses an empty list of languages
+    return this.languages[0];
   }
 }
 
 /**
  * Provides the translations ([ngx-translate](https://ngx-translate.org)) and loads the current language before the
- * application starts: a source that fails fails the startup. Requires `provideStorageConfig()` and, for `httpSource`,
+ * application starts: a source that fails, or an empty list of languages, fails the startup. Requires `provideStorage()` and, for `httpSource`,
  * `provideHttpClient()`.
  *
  * @param options - The options, or a function returning them, run in an injection context (to read the
@@ -180,13 +180,18 @@ export class TranslationService implements ITranslationService {
   }));
  */
 export function provideTranslation(
-  options: TranslationOptions | (() => TranslationOptions)
-): (Provider | EnvironmentProviders)[] {
-  return [
+  options: ProvideTranslationOptions | (() => ProvideTranslationOptions)
+): EnvironmentProviders {
+  return makeEnvironmentProviders([
     {
       provide: TRANSLATION_OPTIONS,
       useFactory: () => {
         const resolved = typeof options === 'function' ? options() : options;
+        if (resolved.languages.length === 0) {
+          throw new Error(
+            'Translation: provideTranslation() needs at least one language in `languages`'
+          );
+        }
         for (const language of resolved.languages) {
           if (language.locale !== undefined) registerLocaleData(language.locale);
         }
@@ -201,5 +206,5 @@ export function provideTranslation(
     },
     { provide: CURRENT_LOCALE, useFactory: () => inject(TRANSLATION_SERVICE).currentLanguage },
     provideAppInitializer(() => inject(TRANSLATION_SERVICE).init()),
-  ];
+  ]);
 }

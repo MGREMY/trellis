@@ -3,7 +3,7 @@ import { AppMetadata } from './components/app-metadata';
 import { AppPalette } from './components/app-palette';
 import { AppPlayground } from './components/app-playground';
 
-import { provideStorageConfig, provideThemeConfig } from '@mgremy/core';
+import { provideStorage, provideTheme } from '@mgremy/core';
 
 import { provideNgIconsConfig } from '@ng-icons/core';
 
@@ -39,8 +39,8 @@ export const appConfig: ApplicationConfig = {
       const initializerFn = initializeCustomElements(inject(Injector), inject(PLATFORM_ID));
       return initializerFn();
     }),
-    provideStorageConfig(),
-    provideThemeConfig(),
+    provideStorage(),
+    provideTheme(),
   ],
 };
 

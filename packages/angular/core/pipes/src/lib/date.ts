@@ -19,6 +19,14 @@ export class LocalizedDatePipe implements PipeTransform {
   private _datePipe: DatePipe | undefined;
   private _datePipeLocale: string | undefined;
 
+  /**
+   * Formats a date in the current locale.
+   *
+   * @param value - A `Date`, a number of milliseconds or an ISO 8601 string
+   * @param format - Format of the `DatePipe`, `mediumDate` by default
+   * @param timezone - Timezone of the `DatePipe`, the one of the browser by default
+   * @returns The formatted date, `null` when `value` is `null`, `undefined` or empty
+   */
   transform(
     value: Date | string | number | null | undefined,
     format?: string,

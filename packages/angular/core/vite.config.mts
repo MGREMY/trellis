@@ -25,7 +25,7 @@ export default defineConfig(() => ({
       reporter: ['text-summary', 'html', 'cobertura'],
       // Every source file, tested or not (secondary entry points included)
       include: ['**/src/**/*.ts'],
-      exclude: ['**/*.spec.ts', '**/test-setup.ts', '**/index.ts'],
+      exclude: ['**/*.spec.ts', '**/test-setup.ts', '**/testing.ts', '**/index.ts'],
     },
   },
 }));

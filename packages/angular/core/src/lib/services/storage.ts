@@ -45,6 +45,6 @@ export class StorageService implements IStorageService {
  * @param options.service - Custom implementation, `StorageService` by default
  * @returns The providers
  */
-export function provideStorageConfig(options?: { service?: Type<IStorageService> }): Provider[] {
+export function provideStorage(options?: { service?: Type<IStorageService> }): Provider[] {
   return [{ provide: STORAGE_SERVICE, useClass: options?.service ?? StorageService }];
 }

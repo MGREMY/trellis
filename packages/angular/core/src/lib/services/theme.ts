@@ -6,12 +6,15 @@ import {
   inject,
   Injectable,
   InjectionToken,
+  makeEnvironmentProviders,
   provideAppInitializer,
-  Provider,
   Signal,
   signal,
   Type,
 } from '@angular/core';
+
+/** Key of the theme in the storage service. */
+const THEME_STORAGE_KEY = 'theme.current';
 
 /** Injection token of the theme service. */
 export const THEME_SERVICE = new InjectionToken<IThemeService>('THEME_SERVICE');
@@ -39,9 +42,6 @@ export interface IThemeService {
 export class ThemeService implements IThemeService {
   private readonly _storageService = inject(STORAGE_SERVICE);
   private readonly _document = inject(DOCUMENT);
-  private readonly _storageKeys = {
-    theme: 'theme.current',
-  };
 
   private readonly _theme = signal<Theme>(this.getTheme());
   readonly theme = this._theme.asReadonly();
@@ -53,7 +53,7 @@ export class ThemeService implements IThemeService {
 
   /** Stored theme, or the system preference when the user never chose one */
   getTheme(): Theme {
-    const storageValue = this._storageService.getItem(this._storageKeys.theme);
+    const storageValue = this._storageService.getItem(THEME_STORAGE_KEY);
 
     if (storageValue === 'light' || storageValue === 'dark') {
       return storageValue;
@@ -66,7 +66,7 @@ export class ThemeService implements IThemeService {
 
   /** @inheritdoc */
   setTheme(value: Theme): void {
-    this._storageService.setItem(this._storageKeys.theme, value);
+    this._storageService.setItem(THEME_STORAGE_KEY, value);
     this._theme.set(value);
     this._apply(value);
   }
@@ -83,16 +83,14 @@ export class ThemeService implements IThemeService {
 }
 
 /**
- * Provides the theme service. Requires `provideStorageConfig()`.
+ * Provides the theme service. Requires `provideStorage()`.
  *
  * @param options.service - Custom implementation, `ThemeService` by default
  * @returns The providers
  */
-export function provideThemeConfig(options?: {
-  service?: Type<IThemeService>;
-}): (Provider | EnvironmentProviders)[] {
-  return [
+export function provideTheme(options?: { service?: Type<IThemeService> }): EnvironmentProviders {
+  return makeEnvironmentProviders([
     { provide: THEME_SERVICE, useClass: options?.service ?? ThemeService },
     provideAppInitializer(() => inject(THEME_SERVICE).init()),
-  ];
+  ]);
 }
