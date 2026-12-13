@@ -278,7 +278,8 @@ Front (Angular):
 - `--coverage` passed to a .NET test target is forwarded to `dotnet test`, which fails on the
   unknown option: the .NET tests always collect their coverage
   ([back tests](docs/archi/back/tests.md#coverage)).
-- A NuGet package missing from `release.projects` is neither versioned by `nx release` nor published
+- A .NET package missing from `release.projects` is still published, but its changes do not bump the
+  version; a .NET project that must not be published sets `IsPackable` to `false`
   ([release](docs/archi/common/ci-and-release.md#version-actions)).
 - An ASP.NET Core host without an `ICurrentUser` answers 500 to every request: the authorization of
   the modules needs it ([aspnetcore](docs/archi/back/aspnetcore.md)).

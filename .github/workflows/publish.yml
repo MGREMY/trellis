@@ -7,19 +7,18 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 concurrency: publish-${{ github.ref }}
 
+# Every job runs on its own machine, hence the same setup in each. npm and NuGet publish in parallel
+# once everything is checked: when one of them fails, "Re-run failed jobs" retries it alone.
 jobs:
-  main:
-    name: Lint, test, build & publish
+  check:
+    name: Lint, test & build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       # Version read from the "packageManager" field of package.json
       - name: Install pnpm
@@ -32,9 +31,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: 'pnpm'
-          registry-url: 'https://registry.npmjs.org'
-
-      # SDK read from global.json (Microsoft.Testing.Platform runner)
+      # SDK read from global.json; the Nx graph needs it too (@nx/dotnet reads the .csproj files)
       - name: Install .NET
         uses: actions/setup-dotnet@v5
         with:
@@ -53,6 +50,47 @@ jobs:
       - name: Lint, test & build
         run: pnpm exec nx run-many -t lint test build --all
 
+  npm:
+    name: Publish to npm
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # npm provenance
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Version read from the "packageManager" field of package.json
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - name: Install NodeJS
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: 'pnpm'
+          registry-url: 'https://registry.npmjs.org'
+      # SDK read from global.json; the Nx graph needs it too (@nx/dotnet reads the .csproj files)
+      - name: Install .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The inferred .NET targets run with --no-restore
+      - name: Restore the .NET projects
+        run: dotnet restore MGremy.slnx
+
+      - name: Sync
+        run: pnpm exec nx sync
+
+      # nx-release-publish builds the packages first (targetDefaults of nx.json), with their production configuration.
       # A prerelease (v1.2.3-beta.1) is published under the "next" dist-tag, never as "latest"
       - name: Publish
         run: |
@@ -62,15 +100,49 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: true
 
-      # Same version as the npm packages (<Version> of packages/dotnet/Directory.Build.props, bumped by nx release).
-      # The packages are the .NET projects of release.projects (nx.json): the one list nx release versions.
-      # The .nupkg files land in dist/packages/dotnet; --skip-duplicate makes a re-run of the workflow harmless.
-      - name: Pack the NuGet packages
-        run: |
-          PACKAGES=$(node -p "require('./nx.json').release.projects.filter(x => x.startsWith('MGremy.')).join(',')")
-          pnpm exec nx run-many -t pack -p "$PACKAGES"
+  nuget:
+    name: Publish to NuGet
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - name: Publish to NuGet
+      # Version read from the "packageManager" field of package.json
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - name: Install NodeJS
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: 'pnpm'
+      # SDK read from global.json; the Nx graph needs it too (@nx/dotnet reads the .csproj files)
+      - name: Install .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The inferred .NET targets run with --no-restore
+      - name: Restore the .NET projects
+        run: dotnet restore MGremy.slnx
+
+      - name: Sync
+        run: pnpm exec nx sync
+
+      # Same version as the npm packages (<Version> of packages/dotnet/Directory.Build.props, bumped by nx release).
+      # pack builds in Release first. @nx/dotnet infers it on every non-test project: the test helpers are
+      # IsPackable=false (packages/dotnet/tests/Directory.Build.props), so they produce no package.
+      - name: Pack
+        run: pnpm exec nx run-many -t pack
+
+      # The .nupkg files land in dist/packages/dotnet; --skip-duplicate makes a re-run harmless.
+      - name: Publish
         run: >-
           dotnet nuget push "dist/packages/dotnet/*.nupkg" --api-key "$NUGET_API_KEY" --source
           https://api.nuget.org/v3/index.json --skip-duplicate

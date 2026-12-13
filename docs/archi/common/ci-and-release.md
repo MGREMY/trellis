@@ -9,7 +9,7 @@
 | ---------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `pull_request.yml`     | Every pull request and push to `main` | Job `main`: format check, `lint:deps`, `dotnet restore`, `nx sync`, `nx affected -t lint typecheck build`, the tests of each affected stack with coverage, uploads the `coverage` artifact. Job `codecov`: opt-in, calls `reusable_codecov.yml`. |
 | `reusable_codecov.yml` | `workflow_call`                       | Downloads the `coverage` artifact and uploads the Cobertura files of each stack with its flag (`angular`, `dotnet`), authenticated with OIDC.                                                                                                    |
-| `publish.yml`          | A pushed tag `v*.*.*`                 | `dotnet restore`, `nx sync`, lint, test and build everything, then publishes the npm packages with provenance and the NuGet packages to nuget.org.                                                                                               |
+| `publish.yml`          | A pushed tag `v*.*.*`                 | lint, test and build everything, then publishes to npm (with provenance) and to nuget.org in two parallel jobs.                                                                                                                                  |
 
 `nrwl/nx-set-shas` gives the affected base: the base of the pull request, or on `main` the last
 commit with a successful run.
@@ -30,7 +30,8 @@ flag is complete. The Angular tests run with `--coverage`; the .NET tests always
 - GitHub forbids sub-folders in `.github/workflows`: reusable workflows are prefixed `reusable_` and
   named `"Reusable - <Name>"`. File names are snake_case.
 - Permissions: `contents: read` at workflow level. A job needing more declares it itself
-  (`id-token: write` on the `codecov` job and on `publish.yml`, `actions: read` for `nx-set-shas`).
+  (`id-token: write` on the `codecov` job and on the `npm` job of `publish.yml`, `actions: read` for
+  `nx-set-shas`).
 - pnpm reads its version from `packageManager`, Node from `.nvmrc`. Installs are
   `--frozen-lockfile`.
 - The workflows of `packages/angular/plugin/src/generators/preset/lib/_files/add-ci` are the
@@ -67,9 +68,10 @@ the last tag (`v<version>`), one workspace `CHANGELOG.md`.
 
 The scope of a commit is `dotnet` or `angular`, or none. It shows in bold in the changelog, and Nx
 release matches it against the project names: case-insensitive, as a whole word, `.` separating the
-words of a name. A scope matching no project, like these two, lets Nx use the files the commit
-changed. A scope matching several projects of the release group stops `nx release` with "Ambiguous
-scope": `platform` matches every `MGremy.Platform.*` package, `messaging` the four messaging ones.
+words of a name. A scope matching no project, like these two, makes the commit count as a patch for
+the projects whose files it changed (`useCommitScope`, on by default), even a breaking one. A scope
+matching several projects of the release group stops `nx release` with "Ambiguous scope": `platform`
+matches every `MGremy.Platform.*` package, `messaging` the four messaging ones.
 
 | Released projects (`release.projects`)                                                                      | Version written to                                                              |
 | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
@@ -102,27 +104,32 @@ gives each project the implementation of its technology:
 | tagged `dotnet` (`NxTag` of the `.csproj`) | `DotnetVersionActions`: reads and writes the `<Version>` of the nearest `Directory.Build.props` above them |
 | any other                                  | the JavaScript implementation of `@nx/js`: the `package.json` of the project                               |
 
-A new technology adds its branch and its implementation there, both tested by their spec. The group
-also sets `currentVersionResolver: git-tag`, with the `disk` fallback for a first release. The
-Angular packages only add their `manifestRootsToUpdate` (sources and `dist`) in their
-`project.json`. A new NuGet package only needs its name in `release.projects`, which is also the
-list `publish.yml` packs.
+A new technology adds its branch and its implementation there, both tested by their spec. The
+current version comes from the git tag, with the files as fallback for a first release (set by
+`conventionalCommits: true`, which refuses them set again). The Angular packages only add their
+`manifestRootsToUpdate` (sources and `dist`) in their `project.json`. A new NuGet package only needs
+its name in `release.projects`.
 
 Nx loads the TypeScript file directly. Node first tries to strip its types natively and logs "Failed
 to load the ES module" before Nx falls back to swc: the warning is harmless.
 
 ### Publication
 
-`publish.yml` publishes:
+`publish.yml` has three jobs. `check` lints, tests and builds everything; once it passes, `npm` and
+`nuget` publish in parallel, each building what it publishes. Every job runs on its own machine, so
+each repeats the setup (pnpm, Node, .NET, which the Nx graph needs for the `.csproj` files, restore,
+`nx sync`). When a registry fails, "Re-run failed jobs" retries that job alone.
 
-- **npm**: `nx run-many -t nx-release-publish --all` with provenance (`NPM_TOKEN` secret). A
-  prerelease (`v1.2.3-beta.1`) is published under the `next` dist-tag, never `latest`.
-- **NuGet**: `nx run-many -t pack` on the `MGremy.*` projects of `release.projects` (read from
-  `nx.json`, the one list of the released packages) writes the `.nupkg` files to
-  `dist/packages/dotnet`, then `dotnet nuget push "dist/packages/dotnet/*.nupkg" --skip-duplicate`
-  sends them to nuget.org with the `NUGET_API_KEY` secret (an API key of the nuget.org account,
-  scoped to push `MGremy.*`; set it in the repository secrets). A prerelease version is a NuGet
-  prerelease.
+- **npm**: `nx run-many -t nx-release-publish --all` with provenance (`NPM_TOKEN` secret,
+  `id-token: write` on this job only). `nx-release-publish` depends on `build` (`targetDefaults` of
+  `nx.json`), so it publishes the production build from `dist`. A prerelease (`v1.2.3-beta.1`) is
+  published under the `next` dist-tag, never `latest`.
+- **NuGet**: `nx run-many -t pack` builds in Release (`build:release`) and writes the `.nupkg` files
+  to `dist/packages/dotnet`. `@nx/dotnet` infers `pack` on every .NET project but the test projects;
+  a project with `IsPackable` set to `false`, like the test helpers, produces no package. Then
+  `dotnet nuget push "dist/packages/dotnet/*.nupkg" --skip-duplicate` sends them to nuget.org with
+  the `NUGET_API_KEY` secret (an API key of the nuget.org account, scoped to push `MGremy.*`; set it
+  in the repository secrets). A prerelease version is a NuGet prerelease.
 
 Never publish from a local machine.
 

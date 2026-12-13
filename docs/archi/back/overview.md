@@ -109,8 +109,10 @@ dotnet test --solution MGremy.slnx --filter-trait "Category=Unit"   # unit tests
    `Conventions/TestConvention.Unit.cs` ([tests](tests.md)).
 3. Add both to `MGremy.slnx`, in the folders of their domain, and any new NuGet version to
    `Directory.Packages.props`.
-4. To publish it, add its name to `release.projects` (`nx.json`): `nx release` versions it and
-   `publish.yml` packs it from that list.
+4. Add its name to `release.projects` (`nx.json`): `nx release` versions it. `publish.yml` packs
+   every .NET project that is not a test project: one that must not be published sets
+   `<IsPackable>false</IsPackable>`, like the test helpers
+   (`packages/dotnet/tests/Directory.Build.props`).
 5. `dotnet restore MGremy.slnx`, then `pnpm exec nx run-many -t build test pack -p 'MGremy.*'`.
 
 ## Pitfalls
@@ -120,5 +122,5 @@ dotnet test --solution MGremy.slnx --filter-trait "Category=Unit"   # unit tests
 - A `.csproj` outside `packages/dotnet` is not an Nx project: the `@nx/dotnet` entry of `nx.json`
   only includes `packages/dotnet/**`.
 - A `PackageReference` with a `Version` fails the restore (central package management).
-- A package missing from `release.projects` is neither versioned by `nx release` nor packed by
-  `publish.yml` ([release](../common/ci-and-release.md#version-actions)).
+- A package missing from `release.projects` is still packed and published, but its changes do not
+  bump the version ([release](../common/ci-and-release.md#version-actions)).

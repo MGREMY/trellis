@@ -8,7 +8,9 @@ WORKDIR /app
 RUN corepack enable
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
-COPY . ./
+# The documentation needs no .NET project: without them, @nx/dotnet finds nothing to analyze and the
+# image needs no .NET SDK
+COPY --exclude=packages/dotnet --exclude=MGremy.slnx --exclude=global.json . ./
 # Generates the component metadata shown by the documentation
 RUN pnpm exec nx sync
 RUN pnpm exec nx run documentation:build:production
