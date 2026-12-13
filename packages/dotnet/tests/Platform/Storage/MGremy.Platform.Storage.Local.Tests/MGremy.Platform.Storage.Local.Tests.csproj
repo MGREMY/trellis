@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="../../../../Platform/Storage/MGremy.Platform.Storage.Local/MGremy.Platform.Storage.Local.csproj"/>
+        <!-- The storages are used by modules: the tests declare them with AddModules -->
+        <ProjectReference Include="../../../../Platform/MGremy.Platform/MGremy.Platform.csproj"/>
+
+        <PackageReference Include="Microsoft.Extensions.Hosting"/>
+    </ItemGroup>
+
+</Project>

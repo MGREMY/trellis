@@ -1,7 +1,9 @@
 using MGremy.Platform.Caching.Abstractions;
 using Microsoft.Extensions.Caching.StackExchangeRedis;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using ZiggyCreatures.Caching.Fusion.Backplane;
 using ZiggyCreatures.Caching.Fusion.Backplane.StackExchangeRedis;
 
 namespace MGremy.Platform.Caching.FusionCache.Redis.Extensions;
@@ -40,7 +42,10 @@ public static class Extensions
             caching.Services.AddOptions<RedisCacheOptions>()
                 .Configure<IOptions<RedisOption>>((o, redis) => o.Configuration = redis.Value.ConnectionString);
 
-            caching.Services.AddFusionCacheStackExchangeRedisBackplane(_ => { });
+            // Transient: the engine gives its own backplane to the cache of each module
+            caching.Services.AddTransient<IFusionCacheBackplane>(services => new RedisBackplane(
+                services.GetRequiredService<IOptions<RedisBackplaneOptions>>(),
+                services.GetService<ILogger<RedisBackplane>>()));
             caching.Services.AddOptions<RedisBackplaneOptions>()
                 .Configure<IOptions<RedisOption>>((o, redis) => o.Configuration = redis.Value.ConnectionString);
 

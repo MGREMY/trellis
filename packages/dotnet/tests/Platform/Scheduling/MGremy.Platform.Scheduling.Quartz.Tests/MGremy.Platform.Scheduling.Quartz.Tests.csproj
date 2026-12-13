@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="../../../../Platform/Scheduling/MGremy.Platform.Scheduling.Quartz/MGremy.Platform.Scheduling.Quartz.csproj"/>
+        <!-- The schedules belong to modules: the tests declare them with AddModules -->
+        <ProjectReference Include="../../../../Platform/MGremy.Platform/MGremy.Platform.csproj"/>
+
+        <PackageReference Include="Microsoft.Extensions.Hosting"/>
+        <!-- The data source the PostgreSQL store takes from the container -->
+        <PackageReference Include="Npgsql"/>
+    </ItemGroup>
+
+</Project>

@@ -99,8 +99,10 @@ public static class Extensions
                 .ValidateOnStart();
 
             messaging.Services.AddSingleton<MessageProcessor>();
-            messaging.Services.AddHostedService<OutboxSender>();
+            // The receiver first: the hosted services start in this order, and the transport creates the queues when it
+            // subscribes. A message sent before its queue exists would be lost
             messaging.Services.AddHostedService<MessageReceiver>();
+            messaging.Services.AddHostedService<OutboxSender>();
             messaging.Services.AddHostedService<InboxCleaner>();
 
             return messaging;

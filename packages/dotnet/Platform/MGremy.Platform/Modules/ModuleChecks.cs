@@ -93,7 +93,7 @@ internal static partial class ModuleChecks
             }
 
             foreach (var permission in definition.Permissions
-                         .Where(x => x.StartsWith($"{definition.Id}:", StringComparison.Ordinal)
+                         .Where(x => !x.StartsWith($"{definition.Id}:", StringComparison.Ordinal)
                                      || x.Length == definition.Id.Length + 1))
             {
                 yield return

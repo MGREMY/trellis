@@ -1,7 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-
-    <ItemGroup>
-        <ProjectReference Include="../../MGremy.Platform.Storage/MGremy.Platform.Storage.csproj"/>
-    </ItemGroup>
-
-</Project>

@@ -1,4 +1,3 @@
-using System.Text.Json;
 using MGremy.Platform.Abstractions.Modules;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -22,7 +21,10 @@ internal sealed record ModuleDeclaration(
     /// <returns>The path of the section.</returns>
     public static string ConfigurationSection(string moduleId)
     {
-        return $"Modules:{JsonNamingPolicy.PascalCase.ConvertName(moduleId)}";
+        // By hand: JsonNamingPolicy.PascalCase keeps the dashes, blog-posts would give Blog-Posts
+        var words = moduleId.Split('-', StringSplitOptions.RemoveEmptyEntries);
+
+        return $"Modules:{string.Concat(words.Select(x => char.ToUpperInvariant(x[0]) + x[1..]))}";
     }
 }
 

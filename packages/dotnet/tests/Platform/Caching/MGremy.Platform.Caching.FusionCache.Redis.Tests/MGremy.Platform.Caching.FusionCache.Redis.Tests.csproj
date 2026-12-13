@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="../../../../Platform/Caching/MGremy.Platform.Caching.FusionCache.Redis/MGremy.Platform.Caching.FusionCache.Redis.csproj"/>
+        <!-- The caches belong to modules: the tests declare them with AddModules -->
+        <ProjectReference Include="../../../../Platform/MGremy.Platform/MGremy.Platform.csproj"/>
+
+        <PackageReference Include="Microsoft.Extensions.Hosting"/>
+        <!-- Reads the keys the cache writes -->
+        <PackageReference Include="StackExchange.Redis"/>
+    </ItemGroup>
+
+</Project>

@@ -1,8 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-
-    <ItemGroup>
-        <ProjectReference Include="../../MGremy.Platform.Abstractions/MGremy.Platform.Abstractions.csproj"/>
-        <ProjectReference Include="../MGremy.Platform.TestModules.Samples.Contracts/MGremy.Platform.TestModules.Samples.Contracts.csproj"/>
-    </ItemGroup>
-
-</Project>

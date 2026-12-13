@@ -47,12 +47,15 @@
         "test": {
           "outputs": ["{workspaceRoot}/coverage/packages/dotnet/{projectName}"],
           "options": {
+            "cwd": ".",
             "args": [
+              "--project",
+              "{projectRoot}",
               "--no-build",
               "--no-restore",
               "--coverlet",
               "--results-directory",
-              "../../../../coverage/packages/dotnet/{projectName}"
+              "coverage/packages/dotnet/{projectName}"
             ]
           }
         }

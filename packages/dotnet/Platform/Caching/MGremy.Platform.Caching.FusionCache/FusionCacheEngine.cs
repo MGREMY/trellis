@@ -1,5 +1,6 @@
 using MGremy.Platform.Caching.Abstractions;
 using Microsoft.Extensions.Caching.Distributed;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using ZiggyCreatures.Caching.Fusion;
@@ -20,21 +21,21 @@ internal sealed class FusionCacheEngine : ICacheEngine
 {
     private readonly FusionCacheOption _option;
     private readonly IFusionCacheSerializer _serializer;
+    private readonly IServiceProvider _services;
     private readonly IDistributedCache? _distributedCache;
-    private readonly IFusionCacheBackplane? _backplane;
     private readonly ILoggerFactory? _loggers;
 
     public FusionCacheEngine(
         IOptions<FusionCacheOption> option,
         IFusionCacheSerializer serializer,
+        IServiceProvider services,
         IDistributedCache? distributedCache = null,
-        IFusionCacheBackplane? backplane = null,
         ILoggerFactory? loggers = null)
     {
         _option = option.Value;
         _serializer = serializer;
+        _services = services;
         _distributedCache = distributedCache;
-        _backplane = backplane;
         _loggers = loggers;
     }
 
@@ -54,8 +55,10 @@ internal sealed class FusionCacheEngine : ICacheEngine
         if (_distributedCache is not null and not MemoryDistributedCache)
             cache.SetupDistributedCache(_distributedCache, _serializer);
 
-        if (_backplane is not null)
-            cache.SetupBackplane(_backplane);
+        // One backplane per cache: a backplane subscribes for a single cache, so a shared one would only notify the last
+        // module, and a clear or a removal in another module would never reach the other instances
+        if (_services.GetService<IFusionCacheBackplane>() is { } backplane)
+            cache.SetupBackplane(backplane);
 
         return new FusionCacheService(cache);
     }

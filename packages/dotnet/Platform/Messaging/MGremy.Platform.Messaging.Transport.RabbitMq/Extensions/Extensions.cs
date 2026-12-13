@@ -34,7 +34,8 @@ public static class Extensions
             messaging.Services.AddOptions<RabbitMqOption>()
                 .Configure(configure)
                 .Validate(
-                    o => Uri.TryCreate(o.ConnectionString, UriKind.Absolute, out _),
+                    // "localhost:5672" is an absolute address too, with "localhost" as its scheme
+                    o => Uri.TryCreate(o.ConnectionString, UriKind.Absolute, out var uri) && uri.Scheme is "amqp" or "amqps",
                     "RabbitMqOption.ConnectionString must be an address such as amqp://user:password@localhost:5672/.")
                 .ValidateOnStart();
 
