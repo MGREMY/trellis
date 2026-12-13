@@ -6,7 +6,7 @@ namespace MGremy.Platform.Storage.Abstractions;
 /// </summary>
 /// <remarks>
 ///     A file name is relative, with <c>/</c> between folders, such as <c>exports/2026/blogs.csv</c>. It must not be
-///     empty, start with <c>/</c>, contain <c>\</c> or a <c>..</c> segment: such a name throws an
+///     empty, start with <c>/</c>, contain <c>\</c> or a <c>.</c> or <c>..</c> segment: such a name throws an
 ///     <see cref="ArgumentException" /> (see <see cref="FileNames.ThrowIfInvalid" />). The files of a module cannot be
 ///     reached from another module.
 /// </remarks>
@@ -45,5 +45,6 @@ public interface IFileStorageService
     /// <summary>Deletes a file; does nothing when it does not exist.</summary>
     /// <param name="fileName">The name of the file.</param>
     /// <param name="ct">The cancellation token.</param>
+    /// <returns>A task completed once the file is deleted.</returns>
     Task DeleteAsync(string fileName, CancellationToken ct = default);
 }

@@ -42,9 +42,10 @@ public static class Extensions
         /// <returns>The module builder.</returns>
         /// <example>
         ///     <code>
-        /// .Module&lt;PostsModuleDefinition>(posts => posts.AddSchedules(s => s
+        /// // In the registration of the module
+        /// posts.AddSchedules(s => s
         ///     .Run&lt;CleanTempFolder>("0 3 * * *")
-        ///     .Send&lt;PurgeDrafts>("0 5 * * *")))
+        ///     .Send&lt;PurgeDrafts>("0 5 * * *"));
         ///     </code>
         /// </example>
         public IModuleBuilder AddSchedules(Action<IScheduleBuilder> configure)

@@ -21,7 +21,7 @@ public static class Extensions
         /// return await service.ExecuteAsync(id, ct) switch
         /// {
         ///     ServiceErrorResponse error => error.ToProblem(),
-        ///     BlogResponse blog => TypedResults.Ok(blog),
+        ///     BlogModel blog => TypedResults.Ok(BlogApiResponse.From(blog)),
         /// };
         ///     </code>
         /// </example>

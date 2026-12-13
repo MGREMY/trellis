@@ -24,28 +24,35 @@ service...) are documented in [AGENTS.md](AGENTS.md) and, topic by topic, in
 | `@mgremy/ng-primitives-extended` | Components ng-primitives does not provide                                                                                                             |
 | `@mgremy/plugin`                 | Nx preset and Angular application generator                                                                                                           |
 
-| NuGet package                        | Content                                                                                                    |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| `MGremy.Specifications`              | Composable specifications on expression trees                                                              |
-| `MGremy.Pagination.Generator`        | Source generator for filtering, sorting and paging EF Core queries, with its request models                |
-| `MGremy.Platform.Abstractions`       | Contracts of a modular monolith: modules, service responses and errors, actors, messaging, cache           |
-| `MGremy.Platform`                    | Composes the modules of a modular monolith in a host: activation by configuration, startup checks, schemas |
-| `MGremy.Platform.AspNetCore`         | Serves the modules over HTTP: routes, API versions, OpenAPI, permissions, problem details                  |
-| `MGremy.Platform.Caching`            | One cache per module on FusionCache: memory, Redis and a backplane                                         |
-| `MGremy.Platform.Storage`            | File storage on the local disk                                                                             |
-| `MGremy.Platform.Realtime.Redis`     | Realtime signals on Redis publish/subscribe                                                                |
-| `MGremy.Platform.Scheduling.Quartz`  | Sends the scheduled commands of the modules, on Quartz.NET and PostgreSQL                                  |
-| `MGremy.Platform.Messaging.Brighter` | Message bus and consumers on Brighter: PostgreSQL outbox and inbox, RabbitMQ                               |
+| NuGet package                                           | Content                                                                                          |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `MGremy.Specifications`                                 | Composable specifications on expression trees                                                    |
+| `MGremy.Platform.Abstractions`                          | Contracts of a modular monolith: modules, use cases and their errors, actors, startup checks     |
+| `MGremy.Platform`                                       | Composes the modules in any host: activation by configuration, startup checks, optional services |
+| `MGremy.Platform.AspNetCore`                            | Serves the modules over HTTP: routes, API versions, OpenAPI, permissions, validation, problems   |
+| `MGremy.Platform.EntityFrameworkCore`                   | Refuses to start on a database with pending migrations                                           |
+| `MGremy.Platform.AspNetCore.EntityFrameworkCore`        | Answers 409 on a concurrency conflict                                                            |
+| `MGremy.Platform.Caching.Abstractions`                  | One cache per module, as the modules see it                                                      |
+| `MGremy.Platform.Caching.FusionCache`, `.Redis`         | The cache engine on FusionCache, with Redis as distributed cache and backplane                   |
+| `MGremy.Platform.Storage.Abstractions`                  | Named file storages, the files of each module kept apart                                         |
+| `MGremy.Platform.Storage.Local`, `.S3`                  | The storage engines: the local disk, an S3 bucket                                                |
+| `MGremy.Platform.Realtime.Abstractions`, `.Redis`       | Short-lived signals to every instance, on Redis publish/subscribe                                |
+| `MGremy.Platform.Scheduling.Abstractions`, `.Quartz`    | Tasks of the modules on a cron, run by Quartz.NET in memory or in a database                     |
+| `MGremy.Platform.Messaging.Abstractions`, `Messaging`   | Messages between modules: outbox, inbox, retries, error queues                                   |
+| `MGremy.Platform.Messaging.Storage.EntityFrameworkCore` | The outbox and the inbox in the `DbContext` of the application                                   |
+| `MGremy.Platform.Messaging.Transport.RabbitMq`          | The messages carried by RabbitMQ                                                                 |
+
+A module only references the `*.Abstractions` packages; the host chooses the engines.
 
 The npm and NuGet packages are released together and always share the same version, independent from
-the ones of Angular and .NET ([compatibility](docs/archi/ci-and-release.md#compatibility)).
+the ones of Angular and .NET ([compatibility](docs/archi/common/ci-and-release.md#compatibility)).
 
 ## Tech stack
 
 - **Framework**: Angular 22 (standalone, signals, zoneless)
 - **Headless components**: ng-primitives
 - **Styles**: Tailwind CSS 4 (classes prefixed `mg`, compiled once in `@mgremy/styles`), cva recipes
-- **.NET**: .NET 11, Roslyn source generator, EF Core
+- **.NET**: .NET 11, EF Core, FusionCache, Redis, RabbitMQ, Quartz.NET, S3
 - **Monorepo**: Nx 24 (with `@nx/dotnet`), pnpm
 - **Packaging**: ng-packagr, secondary entry points
 - **Documentation**: AnalogJS (static site, Markdown pages), Shiki
@@ -125,7 +132,8 @@ and the GitHub workflows. The templates are opinionated: they expect the BFF gat
 - Node 22 (see `.nvmrc`)
 - pnpm, at the version of `packageManager` in `package.json` (`corepack enable`)
 - .NET SDK 11 (see `global.json`)
-- Docker, for the .NET integration tests (PostgreSQL) and the image of the documentation site
+- Docker, for the .NET integration tests (PostgreSQL, Redis, RabbitMQ, SeaweedFS) and the image of
+  the documentation site
 
 ## Getting started
 
@@ -153,23 +161,6 @@ their sources: a change in a component or a recipe shows up without building the
 After adding, moving or deleting a Markdown page, stop the server, delete `node_modules/.vite` and
 `apps/documentation/node_modules/.vite`, and start it again: Vite caches the list of the pages.
 
-### Run the sandboxes
-
-```bash
-pnpm exec nx serve sandbox-front                        # alone, simulated backend: http://localhost:4300/app/
-```
-
-With the real backend (Docker required), in two terminals, then open http://localhost:5299/app/:
-
-```bash
-dotnet run --project apps/sandbox-back/Sandbox.AppHost  # Aspire dashboard
-pnpm exec nx serve sandbox-front -c gateway
-```
-
-They use the packages from their sources. The front and the back are two separate processes. To try
-the generators and the migrations, use the local npm registry instead: see
-[docs/archi/sandboxes.md](docs/archi/sandboxes.md).
-
 ### Lint, test and build
 
 ```bash
@@ -196,7 +187,7 @@ pnpm exec nx run-many -t test -p 'tag:dotnet'                     # .NET (Docker
 Coverage reports (text summary, HTML and Cobertura) are written in `coverage/<project path>/`. The
 .NET tests always collect their coverage (Cobertura, in `coverage/packages/dotnet/<test project>/`):
 never pass `--coverage` to them, `dotnet test` rejects it. Conventions and recipes for writing tests
-are in [docs/archi/tests.md](docs/archi/tests.md).
+are in [front tests](docs/archi/front/tests.md) and [back tests](docs/archi/back/tests.md).
 
 ### Continuous integration
 
@@ -239,7 +230,7 @@ To try the packages before a release, a local npm registry (Verdaccio) is availa
 pnpm exec nx run @mgremy/trellis:local-registry
 ```
 
-See [docs/archi/ci-and-release.md](docs/archi/ci-and-release.md#trying-the-packages-locally).
+See [ci-and-release.md](docs/archi/common/ci-and-release.md#trying-the-packages-locally).
 
 ## Project structure
 
@@ -251,31 +242,24 @@ packages/
 │   ├── ng-primitives/           @mgremy/ng-primitives: one folder per entry point (button, dialog...)
 │   ├── ng-primitives-extended/  @mgremy/ng-primitives-extended
 │   └── plugin/                  @mgremy/plugin: preset and app generators, with their templates
-└── dotnet/
+└── dotnet/                    MGremy.slnx, see docs/archi/back/overview.md
     ├── MGremy.Specifications/
-    ├── MGremy.Pagination.Generator/
-    ├── MGremy.Platform.Abstractions/
-    ├── MGremy.Platform/
-    ├── MGremy.Platform.AspNetCore/
-    ├── MGremy.Platform.Caching/
-    ├── MGremy.Platform.Storage/
-    ├── MGremy.Platform.Realtime.Redis/
-    ├── MGremy.Platform.Scheduling.Quartz/
-    ├── MGremy.Platform.Messaging.Brighter/
-    └── tests/                   xUnit projects and their shared infrastructure
+    ├── Platform/
+    │   ├── MGremy.Platform.Abstractions/, MGremy.Platform/, MGremy.Platform.AspNetCore/
+    │   ├── MGremy.Platform.EntityFrameworkCore/, MGremy.Platform.AspNetCore.EntityFrameworkCore/
+    │   └── Caching/ Storage/ Realtime/ Scheduling/ Messaging/   one folder per domain: contracts and engines
+    └── tests/                   xUnit projects mirroring the sources, and their shared infrastructure
 apps/
-├── documentation/           Documentation site
-│   ├── src/content/         Markdown pages: documentation/ (guides), browse/ (components)
-│   ├── src/playgrounds/     One playground per component
-│   └── src/examples/        Additional examples
-├── sandbox-front/           Angular sandbox (local development)
-└── sandbox-back/            .NET sandbox: modules, hosts and Aspire AppHost (local development)
+└── documentation/           Documentation site
+    ├── src/content/         Markdown pages: documentation/ (guides), browse/ (components)
+    ├── src/playgrounds/     One playground per component
+    └── src/examples/        Additional examples
 tools/
 ├── eslint/                  Shared ESLint config of the Angular projects
-└── trellis-plugin/          Sync generator of the component metadata, .NET release version actions
+└── trellis-plugin/          Sync generator of the component metadata, release version actions (npm and .NET)
 MGremy.slnx                  Solution of the .NET projects
 docker/documentation/        Image of the documentation site
-docs/archi/                  Architecture guides
+docs/archi/                  Architecture guides: common/, back/, front/
 ```
 
 ## Docker

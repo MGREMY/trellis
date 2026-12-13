@@ -17,5 +17,6 @@ public interface IMessageHandler<in T>
     /// </remarks>
     /// <param name="message">The message.</param>
     /// <param name="ct">The cancellation token.</param>
+    /// <returns>A task completed once the message is handled.</returns>
     Task HandleAsync(T message, CancellationToken ct);
 }

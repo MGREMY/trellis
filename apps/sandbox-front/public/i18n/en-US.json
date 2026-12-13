@@ -1,7 +1,0 @@
-{
-  "app": { "title": "Sandbox" },
-  "home": {
-    "title": "Welcome",
-    "text": "This application tries the @mgremy packages from their sources. The menu shows the active modules that you can access."
-  }
-}

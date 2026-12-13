@@ -14,6 +14,7 @@ public interface IMessageBus
     /// <param name="moduleId">The identifier of the module publishing the event, such as <c>BlogsModule.Id</c>.</param>
     /// <param name="message">The event.</param>
     /// <param name="ct">The cancellation token.</param>
+    /// <returns>A task completed once the message is in the outbox, or added to the changes of the caller.</returns>
     Task PublishOnSaveAsync<T>(string moduleId, T message, CancellationToken ct = default)
       where T : class;
 
@@ -25,6 +26,7 @@ public interface IMessageBus
     /// <param name="moduleId">The identifier of the module handling the command, such as <c>PostsModule.Id</c>.</param>
     /// <param name="command">The command.</param>
     /// <param name="ct">The cancellation token.</param>
+    /// <returns>A task completed once the message is in the outbox, or added to the changes of the caller.</returns>
     /// <exception cref="InvalidOperationException">The module that handles the command is not active.</exception>
     Task SendOnSaveAsync<T>(string moduleId, T command, CancellationToken ct = default)
       where T : class;
@@ -36,6 +38,7 @@ public interface IMessageBus
     /// <param name="moduleId">The identifier of the module publishing the event, such as <c>BlogsModule.Id</c>.</param>
     /// <param name="message">The event.</param>
     /// <param name="ct">The cancellation token.</param>
+    /// <returns>A task completed once the message is in the outbox, or added to the changes of the caller.</returns>
     Task PublishAsync<T>(string moduleId, T message, CancellationToken ct = default)
       where T : class;
 
@@ -47,6 +50,7 @@ public interface IMessageBus
     /// <param name="moduleId">The identifier of the module handling the command, such as <c>PostsModule.Id</c>.</param>
     /// <param name="command">The command.</param>
     /// <param name="ct">The cancellation token.</param>
+    /// <returns>A task completed once the message is in the outbox, or added to the changes of the caller.</returns>
     /// <exception cref="InvalidOperationException">The module that handles the command is not active.</exception>
     Task SendAsync<T>(string moduleId, T command, CancellationToken ct = default)
       where T : class;

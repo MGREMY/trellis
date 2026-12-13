@@ -21,7 +21,8 @@ public static class Extensions
         ///     Without one, the schedules are kept in memory, for a single Worker.
         /// </summary>
         /// <remarks>
-        ///     The cron expressions have 5 fields and are read in UTC. Startup fails when one of them is not valid.
+        ///     The cron expressions have 5 fields (minute, hour, day of month, month, day of week from 0 to 7, both meaning
+        ///     Sunday) and are read in UTC. Startup fails when one of them is not valid, an out-of-range value included.
         /// </remarks>
         /// <param name="configure">Chooses the store, and changes the names the package gives to what it creates in Quartz.</param>
         /// <returns>The scheduling builder.</returns>

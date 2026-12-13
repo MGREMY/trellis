@@ -38,7 +38,7 @@
         "testTargetName": "test",
         "testMode": "run"
       },
-      "include": ["packages/angular/**/*", "apps/sandbox-front/**/*", "tools/trellis-plugin/**/*"]
+      "include": ["packages/angular/**/*", "tools/trellis-plugin/**/*"]
     },
     {
       "plugin": "@nx/dotnet",
@@ -57,17 +57,6 @@
               "--results-directory",
               "coverage/packages/dotnet/{projectName}"
             ]
-          }
-        }
-      }
-    },
-    {
-      "plugin": "@nx/dotnet",
-      "include": ["apps/sandbox-back/**"],
-      "options": {
-        "test": {
-          "options": {
-            "args": ["--no-build", "--no-restore"]
           }
         }
       }
@@ -96,7 +85,6 @@
       "ng-primitives-extended",
       "plugin",
       "MGremy.Specifications",
-      "MGremy.Pagination.Generator",
       "MGremy.Platform",
       "MGremy.Platform.EntityFrameworkCore",
       "MGremy.Platform.Abstractions",
@@ -120,6 +108,7 @@
     "projectsRelationship": "fixed",
     "version": {
       "preVersionCommand": "pnpm exec nx run-many --target=build",
+      "versionActions": "tools/trellis-plugin/src/release/version-actions.ts",
       "conventionalCommits": true,
       "updateDependents": "always",
       "applyPreidToDependents": true

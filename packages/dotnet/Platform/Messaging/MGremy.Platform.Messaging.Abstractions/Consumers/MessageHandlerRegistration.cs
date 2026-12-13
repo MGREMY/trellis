@@ -5,7 +5,7 @@ namespace MGremy.Platform.Messaging.Abstractions.Consumers;
 ///     host to read.
 /// </summary>
 /// <param name="ModuleId">The identifier of the module handling the message.</param>
-/// <param name="PublisherId">The identifier of the module declaring the message.</param>
+/// <param name="PublisherId">The module the message belongs to: the publisher of an event, the handler of a command.</param>
 /// <param name="HandlerName">The name of the handler class, for the messages of the startup checks.</param>
 /// <param name="MessageName">The name of the message, such as <c>blogs.blog-archived</c>.</param>
 /// <param name="QueueName">The queue of the module for this message, such as <c>posts.on.blogs.blog-archived</c>.</param>

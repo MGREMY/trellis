@@ -5,8 +5,9 @@ using Microsoft.AspNetCore.Routing;
 namespace MGremy.Platform.AspNetCore.Modules;
 
 /// <summary>
-///     Maps the endpoints of a module. The routes are relative to <c>/{id}</c>, and every endpoint requires an
-///     authenticated user unless it allows anonymous callers.
+///     Maps the endpoints of a module. The routes are relative to <c>/{id}</c>, every endpoint declares its API versions
+///     (<c>HasApiVersion</c>) and requires an authenticated user unless it allows anonymous callers. A request with a
+///     validator is validated before the endpoint runs.
 /// </summary>
 public sealed class ModuleEndpointRouteBuilder : IEndpointRouteBuilder
 {

@@ -9,8 +9,7 @@ namespace MGremy.Platform.Messaging.Abstractions;
 public static class MessageNames
 {
     /// <summary>
-    ///     Gets the name of a message, or of the job of a scheduled command: <c>BlogArchived</c> of <c>blogs</c> gives
-    ///     <c>blogs.blog-archived</c>.
+    ///     Gets the name of a message: <c>BlogArchived</c> of <c>blogs</c> gives <c>blogs.blog-archived</c>.
     /// </summary>
     /// <param name="moduleId">The module the message belongs to: the publisher of an event, the handler of a command.</param>
     /// <param name="messageType">The type of the message.</param>

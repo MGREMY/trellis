@@ -3,9 +3,8 @@
  *
  * Nx release has no .NET implementation: this one reads and writes the single `<Version>` of the
  * nearest `Directory.Build.props` above the project (packages/dotnet/Directory.Build.props), shared
- * by every .NET package. Wired per project (`release.version.versionActions` in the `project.json`
- * next to each packable `.csproj`), so that the npm and NuGet packages stay in one fixed release
- * group, with one version.
+ * by every .NET package. Given to the projects tagged `dotnet` by the version actions of the release
+ * group (`version-actions.ts`).
  *
  * Project references carry no version: there is no dependency to update.
  */

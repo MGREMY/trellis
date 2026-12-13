@@ -10,6 +10,7 @@ public interface IMessageTransport
     /// <summary>Sends a message to every queue subscribed to its name.</summary>
     /// <param name="message">The message.</param>
     /// <param name="ct">The cancellation token.</param>
+    /// <returns>A task completed once the broker has the message.</returns>
     Task SendAsync(OutgoingMessage message, CancellationToken ct);
 
     /// <summary>

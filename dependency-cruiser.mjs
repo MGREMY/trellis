@@ -32,16 +32,6 @@ export default {
       from: { path: '^apps/' },
       to: { path: ['^packages/angular/[^/]+/src/lib/', '^packages/angular/[^/]+/[^/]+/src/lib/'] },
     },
-    {
-      name: 'no-sandbox-module-to-module-internals',
-      comment: 'A module of the sandbox only uses the model of another module',
-      severity: 'error',
-      from: { path: '^apps/sandbox-front/libs/modules/([^/]+)/' },
-      to: {
-        path: '^apps/sandbox-front/libs/modules/',
-        pathNot: ['^apps/sandbox-front/libs/modules/$1/', '/model/src/index\\.ts$'],
-      },
-    },
   ],
   options: {
     doNotFollow: { path: 'node_modules' },

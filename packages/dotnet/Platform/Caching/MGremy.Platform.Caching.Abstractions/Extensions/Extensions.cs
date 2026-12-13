@@ -50,7 +50,8 @@ public static class Extensions
         /// <returns>The module builder.</returns>
         /// <example>
         ///     <code>
-        /// .Module&lt;RolesModuleDefinition>(roles => roles.AddCache())
+        /// // In the registration of the module
+        /// roles.AddCache();
         ///
         /// public RolesService([FromKeyedServices(RolesModule.Id)] ICacheService cache)
         ///     </code>

@@ -22,8 +22,8 @@ public interface IScheduleBuilder
     ///     Runs code on a schedule. The other methods of this builder rely on it; a package adding a kind of task uses it
     ///     too.
     /// </summary>
-    /// <param name="type">The type naming the task: <c>PurgeDrafts</c> gives <c>{module}.purge-drafts</c>, and the
-    /// setting <c>Schedules:PurgeDrafts</c> of the module overrides <paramref name="cron" />.</param>
+    /// <typeparam name="T">The type naming the task: <c>PurgeDrafts</c> gives <c>{module}.purge-drafts</c>, and the
+    /// setting <c>Schedules:PurgeDrafts</c> of the module overrides <paramref name="cron" />.</typeparam>
     /// <param name="cron">The 5-field cron expression, in UTC.</param>
     /// <param name="run">Runs the task in the scope of the run.</param>
     /// <returns>This builder.</returns>

@@ -1,7 +1,8 @@
 namespace MGremy.Platform.AspNetCore.Authorization;
 
 /// <summary>
-///     The user of the current HTTP request, implemented by the application and registered as a scoped service.
+///     The user of the current HTTP request, implemented by the application and registered as a scoped service. The
+///     permissions and the actor of the request rely on it: an API without it cannot answer any request.
 /// </summary>
 public interface ICurrentUser
 {

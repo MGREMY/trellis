@@ -24,8 +24,8 @@ public sealed class QuartzSchedulingOption
 
     /// <summary>
     ///     Gets or sets the group of every job and trigger of the package: the ones it owns, and deletes when no module
-    ///     declares them any more. Under a new group, the jobs of the old one are not deleted and keep sending their
-    ///     command, which is then sent twice until they are deleted by hand.
+    ///     declares them any more. Under a new group, the jobs of the old one are not deleted and keep running their
+    ///     task, which then runs twice until they are deleted by hand.
     /// </summary>
     public string Group { get; set; } = QuartzConstants.Group;
 

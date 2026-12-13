@@ -16,6 +16,9 @@ public sealed class PlatformStartupException : Exception
         Problems = problems;
     }
 
+    /// <summary>Throws when there is at least one problem, with all of them.</summary>
+    /// <param name="problems">Every problem found, one sentence each.</param>
+    /// <exception cref="PlatformStartupException">At least one problem was found.</exception>
     public static void ThrowIfNotEmpty(IReadOnlyList<string> problems)
     {
         if (problems is not []) throw new PlatformStartupException(problems);

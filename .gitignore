@@ -66,6 +66,3 @@ dependency-graph.svg
 coverage.cobertura*.xml
 *.nupkg
 *.snupkg
-
-# Logs written by the hosts of the .NET sandbox
-/apps/sandbox-back/**/logs/

@@ -14,8 +14,10 @@ public static class Extensions
     extension(IHostApplicationBuilder builder)
     {
         /// <summary>
-        ///     Declares the modules of the host and registers the active ones. A module gets its own configuration
-        ///     section only, <c>Modules:BlogPosts</c> for <c>blog-posts</c>; nothing of a disabled module is run or loaded.
+        ///     Declares the modules of the host and registers the active ones, with what every host needs: the state of the
+        ///     modules, the optional services, the actor of the current scope and the startup checks. A module gets its
+        ///     own configuration section only, <c>Modules:BlogPosts</c> for <c>blog-posts</c>; nothing of a disabled
+        ///     module is run or loaded.
         /// </summary>
         /// <param name="configure">Declares the modules, in any order.</param>
         /// <returns>The host builder.</returns>
@@ -26,8 +28,9 @@ public static class Extensions
         /// <example>
         ///     <code>
         /// builder.AddModules(m => m
-        ///     .Core&lt;UsersModuleDefinition>(u => u.Services.AddUsersServices(u.Configuration))
-        ///     .Module&lt;BlogsModuleDefinition>(b => b.Services.AddBlogsServices(b.Configuration)));
+        ///     .Core&lt;UsersModuleDefinition>(users => users.AddUsers())
+        ///     .Module&lt;BlogsModuleDefinition>(blogs => blogs.AddBlogs())
+        ///     .Remote&lt;BillingModuleDefinition>(services => services.AddBillingClient()));
         ///     </code>
         /// </example>
         public IHostApplicationBuilder AddModules(Action<ModuleDeclarations> configure)

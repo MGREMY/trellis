@@ -24,10 +24,8 @@ public static class Extensions
         /// <returns>The module builder.</returns>
         /// <example>
         ///     <code>
-        /// builder.AddModules(m => m
-        ///     .Module&lt;PostsModuleDefinition>(p => p
-        ///         .AddConsumers(c => c
-        ///             .Handle&lt;BlogArchived, BlogArchivedHandler>(BlogsModule.Id)));
+        /// // In the registration of the module
+        /// posts.AddConsumers(c => c.Handle&lt;BlogArchived, BlogArchivedHandler>(BlogsModule.Id));
         ///     </code>
         /// </example>
         public IModuleBuilder AddConsumers(Action<IConsumersBuilder> configure)
@@ -50,9 +48,10 @@ public static class Extensions
         /// <returns>The schedule builder.</returns>
         /// <example>
         ///     <code>
-        /// .Module&lt;PostsModuleDefinition>(posts => posts
+        /// // In the registration of the module
+        /// posts
         ///     .AddConsumers(c => c.Handle&lt;PurgeDrafts, PurgeDraftsHandler>(PostsModule.Id))
-        ///     .AddSchedules(s => s.Send&lt;PurgeDrafts>("0 5 * * *")))
+        ///     .AddSchedules(s => s.Send&lt;PurgeDrafts>("0 5 * * *"));
         ///     </code>
         /// </example>
         public IScheduleBuilder Send<TCommand>(string cron)

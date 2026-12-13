@@ -1,7 +1,7 @@
 namespace MGremy.Platform.Abstractions;
 
 /// <summary>
-///   The stable codes common to every module. They carry no module prefix and are never translated.
+///     The stable codes common to every module. They carry no module prefix and are never translated.
 /// </summary>
 public static class PlatformConstants
 {

@@ -2,8 +2,9 @@
 
 Guide for anyone working on this repository, human or AI agent. This file holds what applies to
 every task: the stack, the commands, the architecture and the conventions. The detailed recipes live
-in [`docs/archi/`](docs/archi), one file per topic: read the one matching your task before starting
-(see [Documentation](#documentation)).
+in [`docs/archi/`](docs/archi), split in three parts: `common/` for what the back and the front
+share, `back/` for the .NET packages, `front/` for the Angular libraries. Read the file matching
+your task before starting (see [Documentation](#documentation)).
 
 When in doubt, follow the existing code: consistency with what is already there wins over personal
 preference.
@@ -11,7 +12,8 @@ preference.
 ## Overview
 
 Nx monorepo publishing the `@mgremy/*` Angular libraries to npm and the `MGremy.*` .NET packages to
-NuGet, with their documentation site:
+NuGet, with their documentation site. Both sides serve the same modular applications: a module has
+the same id on the back and on the front ([modules](docs/archi/common/modules.md)).
 
 | Concern       | Technology                                                                                       |
 | ------------- | ------------------------------------------------------------------------------------------------ |
@@ -24,7 +26,8 @@ NuGet, with their documentation site:
 | Documentation | AnalogJS (static, markdown content), Shiki                                                       |
 | Quality       | ESLint (Nx flat config, angular-eslint), Prettier, dependency-cruiser, commitlint                |
 | Release       | Nx release (one version for npm and NuGet, conventional commits), npm with provenance, nuget.org |
-| .NET          | .NET 11 (`global.json`), `@nx/dotnet`, central package management, NuGet                         |
+| .NET          | .NET 11, C# 15 (`global.json`), `@nx/dotnet`, central package management, NuGet                  |
+| .NET engines  | EF Core (PostgreSQL), FusionCache, Redis, RabbitMQ, Quartz.NET, S3, the local disk               |
 | .NET tests    | xUnit v3 on Microsoft.Testing.Platform, Shouldly, NSubstitute, Testcontainers                    |
 
 ## Commands
@@ -39,7 +42,8 @@ pnpm exec nx sync
 
 The .NET projects are inferred by `@nx/dotnet` and their targets run without restore: run
 `dotnet restore MGremy.slnx` before Nx, and again after changing a `.csproj` or a
-`Directory.*.props` (see [.NET](docs/archi/dotnet.md#commands)). Rider opens `MGremy.slnx`.
+`Directory.*.props` (see [back overview](docs/archi/back/overview.md#commands)). Rider opens
+`MGremy.slnx`.
 
 Lint, typecheck, test, build (one project with `nx run <project>:<target>`, the affected ones with
 `nx affected -t ...`):
@@ -53,10 +57,10 @@ pnpm exec nx run-many -t build test pack -p 'MGremy.*'
 ```
 
 The .NET tests always collect their coverage into `coverage/packages/dotnet/` (see
-[tests](docs/archi/tests.md#coverage)).
+[back tests](docs/archi/back/tests.md#coverage)); their integration tests need Docker.
 
 Release (one version for the npm and NuGet packages, see
-[release](docs/archi/ci-and-release.md#release)); check it with a dry run first:
+[release](docs/archi/common/ci-and-release.md#release)); check it with a dry run first:
 
 ```bash
 pnpm exec nx release --dry-run --skip-publish
@@ -69,17 +73,8 @@ Documentation site (http://localhost:4200):
 pnpm exec nx serve documentation
 ```
 
-Sandboxes for local development (not released, not in Codecov, not in the documentation). The front
-and the back are two separate processes: the Aspire AppHost never launches the front.
-
-```bash
-pnpm exec nx serve sandbox-front                    # alone, simulated backend: http://localhost:4300/app/
-pnpm exec nx serve sandbox-front -c gateway         # with the back: http://localhost:5299/app/
-dotnet run --project apps/sandbox-back/Sandbox.AppHost
-```
-
 Local npm registry (Verdaccio, port 4873) to try the packages or the plugin before a release, see
-[release](docs/archi/ci-and-release.md#trying-the-packages-locally):
+[release](docs/archi/common/ci-and-release.md#trying-the-packages-locally):
 
 ```bash
 pnpm exec nx run @mgremy/trellis:local-registry
@@ -92,36 +87,34 @@ pnpm exec nx run @mgremy/trellis:local-registry
 ```
 packages/                        Released together with one version (npm and NuGet)
 ├── angular/
-│   ├── core/                    @mgremy/core: factories, guards, services, pipes, resolvers, validators, utils
+│   ├── core/                    @mgremy/core: factories, guards, services, pipes, resolvers, validators, utils, modules
 │   ├── styles/                  @mgremy/styles: cva recipes + precompiled CSS (styles.css)
 │   ├── ng-primitives/           @mgremy/ng-primitives: mg* directives on ng-primitives, one entry point per component
 │   ├── ng-primitives-extended/  @mgremy/ng-primitives-extended: loader, navbar, table
 │   └── plugin/                  @mgremy/plugin: Nx preset and Angular application generators
-└── dotnet/                      Published to NuGet (MGremy.slnx, see docs/archi/dotnet.md)
+└── dotnet/                      Published to NuGet (MGremy.slnx, see docs/archi/back/overview.md)
     ├── MGremy.Specifications/   Composable specifications (expression trees)
-    ├── MGremy.Pagination/       Runtime types of the pagination generator (shipped in its package)
-    ├── MGremy.Pagination.Generator/  Roslyn pagination source generator
-    ├── MGremy.Platform.Abstractions/ Platform contracts (modules, services, actors, messaging, cache)
-    ├── MGremy.Platform/         Composition of the modules in any host, schemas, versioned save
-    ├── MGremy.Platform.AspNetCore/  The modules over HTTP: routes, versions, OpenAPI, permissions, problems
-    ├── MGremy.Platform.Caching/  ICacheService on FusionCache and Redis
-    ├── MGremy.Platform.Storage/  IFileStorageService on the local disk
-    ├── MGremy.Platform.Realtime.Redis/  IRealtimeSignal on Redis
-    ├── MGremy.Platform.Scheduling.Quartz/  Schedules of the modules on Quartz.NET
-    ├── MGremy.Platform.Messaging.Brighter/  Message bus, outbox and consumers on Brighter
-    └── tests/                   xUnit v3 test projects and MGremy.Tests.Shared
+    ├── Platform/                The modules, and what they use: one folder per domain
+    │   ├── MGremy.Platform.Abstractions/   Contracts: modules, actors, use cases, startup checks
+    │   ├── MGremy.Platform/                Composition of the modules in any host
+    │   ├── MGremy.Platform.AspNetCore/     The modules over HTTP: routes, versions, OpenAPI, permissions, problems
+    │   ├── MGremy.Platform.EntityFrameworkCore/             Refuses to start with pending migrations
+    │   ├── MGremy.Platform.AspNetCore.EntityFrameworkCore/  409 on a concurrency conflict
+    │   ├── Caching/             Abstractions, FusionCache, FusionCache.Redis
+    │   ├── Storage/             Abstractions, Local, S3
+    │   ├── Realtime/            Abstractions, Redis
+    │   ├── Scheduling/          Abstractions, Quartz
+    │   └── Messaging/           Abstractions, Messaging (bus, outbox, consumers), Storage.EntityFrameworkCore, Transport.RabbitMq
+    └── tests/                   Mirrors the sources: xUnit v3 test projects, MGremy.Tests.Shared, test modules
 apps/
-├── documentation/               Documentation site (doc.mgremy.xyz)
-├── sandbox-front/               Modular Angular sandbox using the libraries from their sources (local development)
-│   └── libs/                    Its platform, its shell and its modules, one Nx project per library
-└── sandbox-back/                Modular .NET sandbox: API, Worker, Migrator, Gateway and their Aspire AppHost (local development)
+└── documentation/               Documentation site (doc.mgremy.xyz)
 tools/
 ├── eslint/                      Shared ESLint config of the Angular projects
-└── trellis-plugin/              Local Nx plugin: documentation metadata sync generator, .NET release version actions
+└── trellis-plugin/              Local Nx plugin: documentation metadata sync generator, release version actions (npm and .NET)
 docker/documentation/            Image of the documentation site (nginx)
 ```
 
-Every library has its secondary entry points as sub-folders
+Every Angular library has its secondary entry points as sub-folders
 (`packages/angular/ng-primitives/button`, `packages/angular/core/utils`), imported as
 `@mgremy/<package>/<entry-point>` (paths in `tsconfig.base.json`).
 
@@ -133,7 +126,10 @@ documentation (app) ──► ng-primitives-extended ──► ng-primitives ─
         ├──► core               └──────────────────────────────────────┘
         └──► (sync generator output in tmp/)
 plugin, trellis-plugin (tooling) ──► tooling only
-MGremy.Pagination.Generator ──► MGremy.Pagination (packed in its lib/)   MGremy.Specifications (alone)
+
+MGremy.Platform.<Domain>.<Engine> ──► MGremy.Platform.<Domain>.Abstractions ──► MGremy.Platform.Abstractions
+MGremy.Platform.AspNetCore ──► MGremy.Platform ──► MGremy.Platform.Abstractions
+MGremy.Specifications (alone)
 ```
 
 - Nx tags enforce the layers (`eslint.config.mjs`): `app` → `ui`, `core`; `ui` → `ui`; `core` →
@@ -142,32 +138,69 @@ MGremy.Pagination.Generator ──► MGremy.Pagination (packed in its lib/)   M
 - dependency-cruiser (`pnpm run lint:deps`) adds the folder rules: no cycle, packages and tools
   never import an app, an entry point uses another one through `@mgremy/<package>/<entry-point>`
   only (never its `src/lib`), apps never import package internals.
-- The packages depend on each other and on Angular, ng-primitives or cva through `peerDependencies`
-  only.
+- The Angular packages depend on each other and on Angular, ng-primitives or cva through
+  `peerDependencies` only.
+- A module only knows the `*.Abstractions` packages: the host chooses the engines
+  ([domains](docs/archi/back/domains.md)).
 
 ## Documentation
 
 Read the matching file before working on a topic. They are plain Markdown, written for humans as
 much as for agents.
 
-| Read before...                                                                                  | File                                              |
-| ----------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| adding a package or an entry point, changing a `package.json`, `ng-package.json` or a peer dep  | [libraries.md](docs/archi/libraries.md)           |
-| writing or changing a style recipe, the library CSS, the dark mode or an animation              | [styles.md](docs/archi/styles.md)                 |
-| choosing a color or a shade, adding a variant, changing the colors                              | [palette.md](docs/archi/palette.md)               |
-| adding or changing an `mg*` directive, its config, its inputs or a component part               | [components.md](docs/archi/components.md)         |
-| touching a service, a guard, a pipe or any entry point of `@mgremy/core`                        | [core.md](docs/archi/core.md)                     |
-| changing the preset or the application generator, or their templates                            | [plugin.md](docs/archi/plugin.md)                 |
-| working on the documentation site, its pages, the playgrounds or the metadata generator         | [documentation.md](docs/archi/documentation.md)   |
-| writing a test, changing the test setup or the coverage                                         | [tests.md](docs/archi/tests.md)                   |
-| changing a GitHub workflow, Codecov, the release or the publication                             | [ci-and-release.md](docs/archi/ci-and-release.md) |
-| using or changing a sandbox, trying a generator or a migration (local registry)                 | [sandboxes.md](docs/archi/sandboxes.md)           |
-| adding or changing a .NET package, its tests, a `Directory.*.props` or the pagination generator | [dotnet.md](docs/archi/dotnet.md)                 |
+| Read before...                                                                                 | File                                                                                                                                                                                                                         |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Common**                                                                                     |                                                                                                                                                                                                                              |
+| adding or changing a module, its id, its permissions, its error codes or its activation        | [modules.md](docs/archi/common/modules.md)                                                                                                                                                                                   |
+| changing a GitHub workflow, Codecov, the release or the publication                            | [ci-and-release.md](docs/archi/common/ci-and-release.md)                                                                                                                                                                     |
+| **Back (.NET)**                                                                                |                                                                                                                                                                                                                              |
+| adding a .NET package, changing a `Directory.*.props`, a NuGet dependency or the solution      | [overview.md](docs/archi/back/overview.md)                                                                                                                                                                                   |
+| touching `AddModules`, `IModuleBuilder`, the startup checks, the actors or `ServiceResponse`   | [platform.md](docs/archi/back/platform.md)                                                                                                                                                                                   |
+| adding a domain or an engine, or registering one in a host                                     | [domains.md](docs/archi/back/domains.md)                                                                                                                                                                                     |
+| touching the HTTP side: `UseModules`, permissions, validation, problems, API versions          | [aspnetcore.md](docs/archi/back/aspnetcore.md)                                                                                                                                                                               |
+| touching the EF Core packages: pending migrations, concurrency conflicts                       | [data.md](docs/archi/back/data.md)                                                                                                                                                                                           |
+| using or changing the cache, the file storage, the realtime signals, the schedules or messages | [caching.md](docs/archi/back/caching.md), [storage.md](docs/archi/back/storage.md), [realtime.md](docs/archi/back/realtime.md), [scheduling.md](docs/archi/back/scheduling.md), [messaging.md](docs/archi/back/messaging.md) |
+| writing a .NET test, adding a test project or a container fixture                              | [tests.md](docs/archi/back/tests.md)                                                                                                                                                                                         |
+| **Front (Angular)**                                                                            |                                                                                                                                                                                                                              |
+| adding a package or an entry point, changing a `package.json`, `ng-package.json` or a peer dep | [libraries.md](docs/archi/front/libraries.md)                                                                                                                                                                                |
+| writing or changing a style recipe, the library CSS, the dark mode or an animation             | [styles.md](docs/archi/front/styles.md)                                                                                                                                                                                      |
+| choosing a color or a shade, adding a variant, changing the colors                             | [palette.md](docs/archi/front/palette.md)                                                                                                                                                                                    |
+| adding or changing an `mg*` directive, its config, its inputs or a component part              | [components.md](docs/archi/front/components.md)                                                                                                                                                                              |
+| touching a service, a guard, a pipe or any entry point of `@mgremy/core`                       | [core.md](docs/archi/front/core.md)                                                                                                                                                                                          |
+| changing the preset or the application generator, or their templates                           | [plugin.md](docs/archi/front/plugin.md)                                                                                                                                                                                      |
+| working on the documentation site, its pages, the playgrounds or the metadata generator        | [documentation.md](docs/archi/front/documentation.md)                                                                                                                                                                        |
+| writing an Angular test, changing the test setup or the coverage                               | [tests.md](docs/archi/front/tests.md)                                                                                                                                                                                        |
 
 The [documentation site](apps/documentation/src/content) is the user-facing documentation
 (installation, usage of each library, component pages).
 
 ## Code conventions
+
+Everywhere:
+
+- Comments explain why, not what. Every public API has a doc comment (JSDoc, XML doc) saying what it
+  does, never how: the documentation site reads the JSDoc, and `CS1591` is an error in the .NET
+  packages.
+- The simplest code that does the job, readable before clever. No speculative option or layer.
+- Errors are stable codes with parameters, never translated messages
+  ([modules](docs/archi/common/modules.md#errors)).
+
+Back (.NET):
+
+- File-scoped namespaces matching the folder, 4-space indentation, nullable reference types.
+- Classes are `sealed` unless designed for inheritance; explicit constructors with
+  `private readonly` fields.
+- Extension methods use the C# 14 `extension` blocks, in `Extensions/Extensions.cs` of the folder
+  they extend. Constants are grouped in a `<Name>Constants` class, option classes are suffixed
+  `Option`.
+- An `*.Abstractions` package holds the contracts and what declares them (registration without an
+  engine); the engines live in their own packages ([domains](docs/archi/back/domains.md)).
+- No reflection in the packages: what a host uses is declared, not discovered.
+- A wrong setting stops the start: options are validated with `ValidateOnStart`, and what depends on
+  several registrations or on an outside resource is an `IStartupCheck`
+  ([platform](docs/archi/back/platform.md)).
+
+Front (Angular):
 
 - Standalone components and directives only, `ChangeDetectionStrategy.OnPush`, `inject()` over
   constructor injection, signal APIs (`input()`, `output()`, `model()`, `computed()`), no decorators
@@ -178,8 +211,6 @@ The [documentation site](apps/documentation/src/content) is the user-facing docu
   uses `app`.
 - Members exposed to the template only are `protected`. Private members (fields and methods) are
   `private` and always prefixed with `_`: `private readonly _router = inject(Router)`.
-- Comments explain why, not what. Public APIs have a JSDoc: the documentation reads it (see
-  [components](docs/archi/components.md#jsdoc)).
 - Prettier formats everything (100 columns, single quotes, one attribute per line, sorted imports
   and Tailwind classes): run `pnpm run format` instead of formatting by hand.
 - Imports are grouped by the Prettier plugin: relative, then `@mgremy/*` and `ng-primitives/*`, then
@@ -187,47 +218,70 @@ The [documentation site](apps/documentation/src/content) is the user-facing docu
 
 ## Tests
 
-The essentials, always applicable. Details and recipes are in [tests.md](docs/archi/tests.md).
+The essentials, always applicable. Details and recipes are in the tests file of each side
+([back](docs/archi/back/tests.md), [front](docs/archi/front/tests.md)).
+
+- Test our code, not the frameworks: behaviour, not implementation.
+- A test asserts the expected behaviour, never the current one, and is never skipped: a failing test
+  means the code must be fixed, not the test.
+
+Back (.NET):
+
+- `tests/` mirrors the sources, folders included. All the tests of a class stay together: one
+  `public sealed partial class <Class>Tests`, one file per kind (`<Class>.Unit.cs`,
+  `.Integration.cs`, `.Functional.cs`) holding a nested `Unit` / `Integration` / `Functional` class
+  with its `[Trait(TestCategory.Name, TestCategory.Xxx)]`. The convention test of each project
+  enforces it.
+- Names: `Method_Context_ExpectedResult`. Pass `TestContext.Current.CancellationToken` to async
+  calls.
+- Integration tests run on real engines in containers, started lazily: a `Category=Unit` run needs
+  no Docker. Each test has its own database, virtual host or bucket.
+
+Front (Angular):
 
 - Specs sit next to the file they test (`mg-button.spec.ts`), with Vitest globals (`describe`, `it`,
   `expect`).
 - Directives are tested through a small host component rendering them, never by instantiating the
   class.
-- Test our code, not ng-primitives or Angular: the classes of the recipe, the inherited variant, the
-  config, the forwarded inputs.
-- A test asserts the expected behaviour, never the current one, and is never skipped: a failing test
-  means the code must be fixed, not the test.
+- Test the classes of the recipe, the inherited variant, the config, the forwarded inputs, not
+  ng-primitives or Angular.
 
 ## Git
 
 - Commit messages follow Conventional Commits (commitlint): `feat:`, `fix:`, `refactor:`, `perf:`,
-  `chore:`, `docs:`, `test:`, optional scope (`feat(styles): ...`). They drive the version bump and
-  the changelog of the release.
+  `chore:`, `docs:`, `test:`. They drive the version bump and the changelog of the release.
+- The scope is the side of the repository: `dotnet` or `angular` (`feat(dotnet): ...`), or none. Nx
+  release matches a scope against the project names, word by word: a scope naming several released
+  projects, such as `platform` or `messaging`, stops the release
+  ([release](docs/archi/common/ci-and-release.md#commit-scopes)).
 - Husky runs lint-staged (ESLint and Prettier on the staged files) before each commit.
 - Work on a branch, merge into `main` through a pull request. The CI checks the format, the
   dependency rules, and lints, builds and tests the affected projects (see
-  [ci-and-release.md](docs/archi/ci-and-release.md)).
+  [ci-and-release.md](docs/archi/common/ci-and-release.md)).
 
 ## Known pitfalls
 
 - The documentation build needs `nx sync` first: the metadata of the components is generated in
-  `tmp/` by a sync generator ([documentation](docs/archi/documentation.md#metadata-generator)).
+  `tmp/` by a sync generator
+  ([documentation](docs/archi/front/documentation.md#metadata-generator)).
 - Adding, moving or deleting a markdown page is not seen by a running documentation server: stop it,
   delete `node_modules/.vite` and `apps/documentation/node_modules/.vite`, and start it again
-  ([documentation](docs/archi/documentation.md#pitfalls)).
+  ([documentation](docs/archi/front/documentation.md#pitfalls)).
 - A class missing the `mg:` prefix in a recipe is not in the library CSS: the component silently
-  loses that style ([styles](docs/archi/styles.md#recipe-rules)).
+  loses that style ([styles](docs/archi/front/styles.md#recipe-rules)).
 - `ng-icon` sets its color in its own layer, which wins over ours: color an icon with
-  `[--ng-icon__color:...]`, not `text-*` ([styles](docs/archi/styles.md#pitfalls)).
+  `[--ng-icon__color:...]`, not `text-*` ([styles](docs/archi/front/styles.md#pitfalls)).
 - A new entry point needs its path in `tsconfig.base.json`, or the other projects cannot import it
-  ([libraries](docs/archi/libraries.md#adding-an-entry-point)).
+  ([libraries](docs/archi/front/libraries.md#adding-an-entry-point)).
 - .NET targets fail with `NETSDK1004` when `dotnet restore MGremy.slnx` was not run
-  ([.NET](docs/archi/dotnet.md#pitfalls)).
+  ([back overview](docs/archi/back/overview.md#pitfalls)).
 - `--coverage` passed to a .NET test target is forwarded to `dotnet test`, which fails on the
   unknown option: the .NET tests always collect their coverage
-  ([tests](docs/archi/tests.md#coverage)).
-- A NuGet package missing from `release.projects` or without its `project.json` (version actions) is
-  not versioned by `nx release` ([release](docs/archi/ci-and-release.md#net-version-actions)).
+  ([back tests](docs/archi/back/tests.md#coverage)).
+- A NuGet package missing from `release.projects` is neither versioned by `nx release` nor published
+  ([release](docs/archi/common/ci-and-release.md#version-actions)).
+- An ASP.NET Core host without an `ICurrentUser` answers 500 to every request: the authorization of
+  the modules needs it ([aspnetcore](docs/archi/back/aspnetcore.md)).
 
 <!-- nx configuration start-->
 <!-- Leave the start & end comments to automatically receive updates. -->

@@ -7,6 +7,7 @@
   "types": "./src/index.d.ts",
   "dependencies": {
     "@nx/devkit": "24.1.0",
+    "@nx/js": "24.1.0",
     "nx": "24.1.0",
     "ts-morph": "^28.0.0",
     "tslib": "^2.3.0"

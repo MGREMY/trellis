@@ -78,7 +78,8 @@ public static class Extensions
         /// <returns>The module builder.</returns>
         /// <example>
         ///     <code>
-        /// .Module&lt;BlogsModuleDefinition>(blogs => blogs.AddStorage().AddStorage("temp"))
+        /// // In the registration of the module
+        /// blogs.AddStorage().AddStorage("temp");
         ///
         /// public BlogImport(
         ///     [FromKeyedServices(BlogsModule.Id)] IFileStorageService documents,

@@ -18,6 +18,7 @@ public interface IOutboxStore
     /// <summary>Saves a message now, apart from any change the caller has not saved yet.</summary>
     /// <param name="message">The message.</param>
     /// <param name="ct">The cancellation token.</param>
+    /// <returns>A task completed once the message is saved.</returns>
     Task AddNowAsync(OutgoingMessage message, CancellationToken ct);
 
     /// <summary>
@@ -33,5 +34,6 @@ public interface IOutboxStore
     /// <summary>Records that messages were sent: they are never claimed again.</summary>
     /// <param name="ids">The identifiers of the sent messages.</param>
     /// <param name="ct">The cancellation token.</param>
+    /// <returns>A task completed once the messages are recorded as sent.</returns>
     Task CompleteAsync(IReadOnlyCollection<Guid> ids, CancellationToken ct);
 }

@@ -18,7 +18,8 @@ public static class Extensions
         /// <returns>The service collection.</returns>
         /// <example>
         ///     <code>
-        /// .Module&lt;RolesModuleDefinition>(roles => roles.Services.AddStartupCheck&lt;DefaultRolesCheck>())
+        /// // In the registration of the module
+        /// roles.Services.AddStartupCheck&lt;DefaultRolesCheck>();
         ///     </code>
         /// </example>
         public IServiceCollection AddStartupCheck<TCheck>()

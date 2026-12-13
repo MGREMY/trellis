@@ -15,6 +15,7 @@ public interface IInboxStore
     /// </remarks>
     /// <param name="operation">The handling of the message.</param>
     /// <param name="ct">The cancellation token.</param>
+    /// <returns>A task completed once the handling is committed.</returns>
     Task ExecuteAsync(Func<CancellationToken, Task> operation, CancellationToken ct);
 
     /// <summary>
@@ -30,5 +31,6 @@ public interface IInboxStore
     /// <summary>Forgets the messages handled before a date.</summary>
     /// <param name="handledBefore">The date before which the messages are forgotten.</param>
     /// <param name="ct">The cancellation token.</param>
+    /// <returns>A task completed once the messages are forgotten.</returns>
     Task CleanAsync(DateTimeOffset handledBefore, CancellationToken ct);
 }

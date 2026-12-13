@@ -1,7 +1,7 @@
 namespace MGremy.Platform.Messaging.Abstractions.Transport;
 
 /// <summary>
-///     A queue of a module, receiving one message of another module.
+///     A queue of a module, receiving one message: an event of another module, or a command of the module itself.
 /// </summary>
 /// <param name="Queue">The name of the queue, such as <c>posts.on.blogs.blog-archived</c>.</param>
 /// <param name="ModuleId">The module the name of the message belongs to, such as <c>blogs</c>.</param>

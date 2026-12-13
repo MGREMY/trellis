@@ -40,33 +40,6 @@ export default [
           ],
           depConstraints: [
             { sourceTag: 'app', onlyDependOnLibsWithTags: ['ui', 'core'] },
-            // Sandbox: the layers of a modular application (the @mgremy packages are sources here, hence ui and core)
-            {
-              sourceTag: 'sandbox-app',
-              onlyDependOnLibsWithTags: [
-                'sandbox-platform',
-                'sandbox-shell',
-                'sandbox-module',
-                'ui',
-                'core',
-              ],
-            },
-            {
-              sourceTag: 'sandbox-shell',
-              onlyDependOnLibsWithTags: ['sandbox-platform', 'ui', 'core'],
-            },
-            { sourceTag: 'sandbox-platform', onlyDependOnLibsWithTags: ['ui', 'core'] },
-            {
-              sourceTag: 'sandbox-module',
-              onlyDependOnLibsWithTags: [
-                'sandbox-platform',
-                'sandbox-module',
-                'sandbox-module-model',
-                'ui',
-                'core',
-              ],
-            },
-            { sourceTag: 'sandbox-module-model', onlyDependOnLibsWithTags: ['ui', 'core'] },
             { sourceTag: 'ui', onlyDependOnLibsWithTags: ['ui'] },
             { sourceTag: 'core', onlyDependOnLibsWithTags: ['core'] },
             { sourceTag: 'tooling', onlyDependOnLibsWithTags: ['tooling'] },

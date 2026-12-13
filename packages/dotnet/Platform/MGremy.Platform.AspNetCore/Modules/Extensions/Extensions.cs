@@ -35,9 +35,8 @@ public static class Extensions
         /// <example>
         ///     <code>
         /// builder.AddModules(m => m
-        ///     .Core&lt;UsersModuleDefinition>(u => u.Services.AddUsersServices(u.Configuration), e => e.MapUsersEndpoints())
-        ///     .Module&lt;BlogsModuleDefinition>(b => b.Services.AddBlogsServices(b.Configuration),
-        ///         e => e.MapBlogsEndpoints(withPosts: e.IsActive(PostsModule.Id))));
+        ///     .Core&lt;UsersModuleDefinition>(users => users.AddUsers(), e => e.MapUsers())
+        ///     .Module&lt;BlogsModuleDefinition>(blogs => blogs.AddBlogs(), e => e.MapBlogs(withPosts: e.IsActive(PostsModule.Id))));
         ///     </code>
         /// </example>
         public WebApplicationBuilder AddModules(Action<ModuleDeclarations> configure)
