@@ -38,6 +38,9 @@ describe('module generator', () => {
       "export const BLOG_POSTS_MODULE: AppModule<AppRequirement> = {\n  id: 'blog-posts',"
     );
     expect(page).toContain('export default class BlogPostListPage');
+    expect(JSON.parse(tree.read(joinPathFragments(feature, 'i18n', 'en-US.json'), 'utf-8') ?? '{}').nav.title).toEqual(
+      'Blog posts'
+    );
     expect(page).toContain("selector: 'shop-blog-post-list-page'");
     expect(tree.exists(joinPathFragments(feature, 'i18n', 'translations.spec.ts'))).toBeTruthy();
   });

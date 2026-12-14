@@ -18,11 +18,11 @@ import { inject, isDevMode } from '@angular/core';
 export function moduleSources(): TranslationSource[] {
   // The registry is only injected by the sources: the translation service is still being created here
   return (inject(APP_MODULES, { optional: true }) ?? []).flatMap(({ id, translations }) =>
-    translations ? [(lang) => load(id, translations, lang, inject(ModuleRegistry))] : []
+    translations ? [(lang) => loadTranslations(id, translations, lang, inject(ModuleRegistry))] : []
   );
 }
 
-async function load(
+async function loadTranslations(
   id: string,
   translations: NonNullable<AppModule['translations']>,
   lang: string,

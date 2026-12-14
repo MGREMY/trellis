@@ -35,6 +35,7 @@ function normalizeOptions(tree: Tree, schema: ModuleGeneratorSchema): Normalized
     idClass: module.className,
     idProperty: module.propertyName,
     idConstant: module.constantName,
+    idTitle: `${id.charAt(0).toUpperCase()}${id.slice(1).replace(/-/g, ' ')}`,
     entityFile: entity.fileName,
     entityClass: entity.className,
     entityProperty: entity.propertyName,

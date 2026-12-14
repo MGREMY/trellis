@@ -122,6 +122,7 @@ describe('app generator', () => {
       expect(tree.exists(joinPathFragments(srcFolderPath, 'fonts', 'roboto.ttf'))).toBeTruthy();
       expect(tree.exists(joinPathFragments(srcFolderPath, 'styles.css'))).toBeFalsy();
       expect(tree.exists(joinPathFragments(srcFolderPath, 'app', 'nx-welcome.ts'))).toBeFalsy();
+      expect(tree.exists(joinPathFragments(srcFolderPath, 'app', 'app.html'))).toBeFalsy();
       expect(tree.read(joinPathFragments(srcFolderPath, 'app', 'app.ts'), 'utf-8')).toContain('RouterOutlet');
 
       expect(tree.read(joinPathFragments(srcFolderPath, 'main.ts'), 'utf-8')).toContain('loadConfig');

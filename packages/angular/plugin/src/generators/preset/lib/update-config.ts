@@ -108,6 +108,8 @@ export function updateConfig(tree: Tree, options: NormalizedOptions): GeneratorC
       'angular-eslint': '^22.0.0',
       // ESLint 10 finds the config from each linted file: lint-staged, run at the root, applies the project configs
       eslint: '^10.0.0',
+      // Required by the flat configs of @nx/eslint-plugin, which do not install it: pnpm does not hoist it
+      '@eslint/js': '^10.0.0',
       // First release supporting ESLint 10
       'typescript-eslint': '^8.56.0',
       '@commitlint/cli': '^20.4.3',

@@ -8,6 +8,8 @@ export interface NormalizedOptions {
   idProperty: string;
   /** `BLOG_POSTS` */
   idConstant: string;
+  /** Title shown to the user, to translate: `Blog posts` */
+  idTitle: string;
   /** One item, in a file name: `blog-post` */
   entityFile: string;
   /** `BlogPost` */

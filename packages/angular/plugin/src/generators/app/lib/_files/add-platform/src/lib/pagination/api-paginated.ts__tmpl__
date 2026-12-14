@@ -63,7 +63,8 @@ export function apiPaginated<T>(
   const where = computed(() => options.where?.() ?? []);
   // Another subject starts again from the first page
   const page = linkedSignal({ source: where, computation: () => 1 });
-  const pageSize = signal(20);
+  // Same default as the back
+  const pageSize = signal(15);
   const sort = signal<readonly SortRequest[]>([]);
   const filters = signal<readonly FilterRequest[]>([]);
 

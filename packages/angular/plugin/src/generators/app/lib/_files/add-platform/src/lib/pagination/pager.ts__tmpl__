@@ -13,8 +13,11 @@ import { TranslatePipe } from '@ngx-translate/core';
 
 import { ChangeDetectionStrategy, Component, computed, input, linkedSignal } from '@angular/core';
 
+/** Number of page buttons: 1 2 3 4 5, or 3 4 5 6 7 around page 5 */
+const VISIBLE_PAGES = 5;
+
 /**
- * Pages of a list, hidden when there is only one.
+ * Pages of a list, shown even with a single page: the list keeps the same layout whatever its size.
  *
  * @example
   <<%= prefix %>-pager [list]="users" />
@@ -30,47 +33,45 @@ import { ChangeDetectionStrategy, Component, computed, input, linkedSignal } fro
     TranslatePipe,
   ],
   template: `
-    @if (pageCount() > 1) {
-      <nav
-        mgPagination
-        [(mgPaginationPage)]="list().page"
-        [mgPaginationPageCount]="pageCount()"
-        [attr.aria-label]="'pagination.label' | translate">
-        <ul>
+    <nav
+      mgPagination
+      [(mgPaginationPage)]="list().page"
+      [mgPaginationPageCount]="pageCount()"
+      [attr.aria-label]="'pagination.label' | translate">
+      <ul>
+        <li>
+          <button
+            mgPaginationPrevious
+            type="button"
+            [attr.aria-label]="'pagination.previous' | translate">
+            <ng-icon
+              name="heroChevronLeftMini"
+              aria-hidden="true" />
+          </button>
+        </li>
+        @for (page of pages(); track page) {
           <li>
             <button
-              mgPaginationPrevious
+              mgPaginationButton
               type="button"
-              [attr.aria-label]="'pagination.previous' | translate">
-              <ng-icon
-                name="heroChevronLeftMini"
-                aria-hidden="true" />
+              [mgPaginationButtonPage]="page"
+              [attr.aria-label]="'pagination.page' | translate: { page }">
+              {{ page }}
             </button>
           </li>
-          @for (page of pages(); track page) {
-            <li>
-              <button
-                mgPaginationButton
-                type="button"
-                [mgPaginationButtonPage]="page"
-                [attr.aria-label]="'pagination.page' | translate: { page }">
-                {{ page }}
-              </button>
-            </li>
-          }
-          <li>
-            <button
-              mgPaginationNext
-              type="button"
-              [attr.aria-label]="'pagination.next' | translate">
-              <ng-icon
-                name="heroChevronRightMini"
-                aria-hidden="true" />
-            </button>
-          </li>
-        </ul>
-      </nav>
-    }
+        }
+        <li>
+          <button
+            mgPaginationNext
+            type="button"
+            [attr.aria-label]="'pagination.next' | translate">
+            <ng-icon
+              name="heroChevronRightMini"
+              aria-hidden="true" />
+          </button>
+        </li>
+      </ul>
+    </nav>
   `,
   providers: [provideIcons({ heroChevronLeftMini, heroChevronRightMini })],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -82,10 +83,19 @@ export class Pager {
   // `totalPages` is 0 while a page loads: the buttons would disappear under the pointer at each click
   protected readonly pageCount = linkedSignal<{ loading: boolean; total: number }, number>({
     source: () => ({ loading: this.list().isLoading(), total: this.list().totalPages() }),
-    computation: ({ loading, total }, previous) => (loading ? (previous?.value ?? 0) : total),
+    // At least one page: an empty list still is on page 1
+    computation: ({ loading, total }, previous) => (loading ? (previous?.value ?? 1) : Math.max(1, total)),
   });
 
-  protected readonly pages = computed(() =>
-    Array.from({ length: this.pageCount() }, (_, index) => index + 1)
-  );
+  /** At most `VISIBLE_PAGES` buttons, the current page in the middle when there are pages on both sides */
+  protected readonly pages = computed(() => {
+    const count = this.pageCount();
+    const length = Math.min(VISIBLE_PAGES, count);
+    const first = Math.min(
+      Math.max(1, this.list().page() - Math.floor(VISIBLE_PAGES / 2)),
+      count - length + 1
+    );
+
+    return Array.from({ length }, (_, index) => first + index);
+  });
 }

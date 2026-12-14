@@ -1,9 +1,9 @@
 {
   "nav": {
-    "title": "<%= idClass %>"
+    "title": "<%= idTitle %>"
   },
   "list": {
-    "title": "<%= idClass %>",
+    "title": "<%= idTitle %>",
     "new": "Nouveau"
   },
   "fields": {

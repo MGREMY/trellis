@@ -40,7 +40,8 @@ export async function addLibrary(tree: Tree, options: LibraryOptions, library: L
     tags: library.tag,
     standalone: true,
     linter: 'eslint',
-    unitTestRunner: UnitTestRunner.VitestAngular,
+    // vitest-angular needs a buildable library: these ones are only built with the application
+    unitTestRunner: UnitTestRunner.VitestAnalog,
     skipFormat: true,
   });
 

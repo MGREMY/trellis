@@ -131,7 +131,53 @@ of a migration do the same with a workspace of the previous version, whose gener
 fixtures.
 
 To try a generator or a migration for real, publish the packages to the local registry and create a
-workspace from it: the `app` generator installs the `@mgremy/*` packages from the registry, see
+workspace from it: the `app` generator installs the `@mgremy/*` packages from the registry.
+
+### Running the generators locally
+
+1. Start the local registry (Verdaccio, http://localhost:4873), in a terminal of its own that stays
+   open. It serves what is published to it, and the other packages from npm:
+
+   ```bash
+   pnpm exec nx run @mgremy/trellis:local-registry
+   ```
+
+2. Build the npm packages, and give them a version that is not on npm. Every published version is
+   refused a second time: take the next one (`99.0.0-local.2`) after each change. The major `99`
+   keeps npm out: the application asks for `^<version>`, and a `0.0.0-…` range also matches the
+   prereleases of npm, such as the `0.0.0-stage` placeholder that cannot be installed.
+
+   ```bash
+   pnpm exec nx run-many -t build -p 'packages/angular/*'
+   pnpm exec nx release version 99.0.0-local.1 --dry-run=false --git-commit=false --git-tag=false
+   ```
+
+3. Publish them to the local registry, only the npm ones: the .NET packages would go to nuget.org.
+
+   ```bash
+   pnpm exec nx run-many -t nx-release-publish -p 'packages/angular/*' --registry=http://localhost:4873
+   ```
+
+4. Revert the version bump in this repository (the `package.json` and `.csproj` files that
+   `git diff` shows): it is only for the registry.
+
+5. Outside of this repository, in a terminal pointed at the registry, create a workspace with the
+   preset, then run the generators in it. The variable sends every install to the registry, those of
+   the generators included:
+
+   ```bash
+   export npm_config_registry=http://localhost:4873
+   npx create-nx-workspace@latest trellis-try --preset=@mgremy/plugin@99.0.0-local.1 --packageManager=pnpm
+   cd trellis-try
+   pnpm exec nx g @mgremy/plugin:app my-app
+   pnpm exec nx g @mgremy/plugin:module blog-posts --app my-app
+   ```
+
+To try a fix, publish the next version (steps 2 to 4), then update the plugin of the workspace
+(`pnpm add -D @mgremy/plugin@99.0.0-local.2`) or create a new one. `tmp/local-registry` holds what
+was published: delete it to start over with `99.0.0-local.1`.
+
+The registry only serves npm packages: for the NuGet ones, see
 [ci-and-release.md](../common/ci-and-release.md#trying-the-packages-locally).
 
 ## Pitfalls

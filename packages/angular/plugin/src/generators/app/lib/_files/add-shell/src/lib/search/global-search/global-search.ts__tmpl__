@@ -3,8 +3,11 @@ import { DEFAULT_SEARCH_SCOPE } from '../search-scope';
 
 import { injectCurrentModule, injectSearchProviders, SearchContext } from '@mgremy/core/modules';
 import { MgButton } from '@mgremy/ng-primitives/button';
+import { MgDialog, MgDialogOverlay, MgDialogTrigger } from '@mgremy/ng-primitives/dialog';
 import { MgInput } from '@mgremy/ng-primitives/input';
 
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { heroMagnifyingGlass } from '@ng-icons/heroicons/outline';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import {
@@ -19,16 +22,23 @@ import {
 
 const DEBOUNCE = 250;
 
-/** Searches in the modules, everywhere or in the one of the current page */
+/** Searches in the modules, everywhere or in the one of the current page, in a dialog opened from the top bar */
 @Component({
   selector: '<%= prefix %>-global-search',
-  imports: [MgButton, MgInput, SearchGroup, TranslatePipe],
+  imports: [
+    MgButton,
+    MgDialog,
+    MgDialogOverlay,
+    MgDialogTrigger,
+    MgInput,
+    NgIcon,
+    SearchGroup,
+    TranslatePipe,
+  ],
   templateUrl: './global-search.html',
+  providers: [provideIcons({ heroMagnifyingGlass })],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: {
-    class: 'relative block',
-    '(keydown.escape)': 'clear()',
-  },
+  host: { class: 'block' },
 })
 export class GlobalSearch {
   private readonly _providers = injectSearchProviders();

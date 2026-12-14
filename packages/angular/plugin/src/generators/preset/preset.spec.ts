@@ -60,6 +60,7 @@ describe('preset generator', () => {
     expect(packageJson.devDependencies.husky).toBeDefined();
     expect(packageJson.devDependencies['@nx/eslint-plugin']).toBeDefined();
     expect(packageJson.devDependencies.eslint).toBeDefined();
+    expect(packageJson.devDependencies['@eslint/js']).toBeDefined();
   });
 
   it('should create the apps and libs folders when missing', async () => {
