@@ -1,0 +1,58 @@
+<div class="mb-4 flex items-center gap-3">
+  <button
+    id="user-roles-unassigned"
+    mgSwitch
+    type="button"
+    [(mgSwitchChecked)]="showUnassigned">
+    <span mgSwitchThumb></span>
+  </button>
+  <label for="user-roles-unassigned">
+    {{ 'roles.user_tab.show_unassigned' | translate }}
+  </label>
+</div>
+
+<table
+  mgTable
+  [tableHeader]="header"
+  [tableBody]="body"
+  [data]="rows()"
+  [attr.aria-busy]="roles.isLoading()">
+  <ng-template #header>
+    <tr mgTableHeader>
+      <th>{{ 'roles.user_tab.assigned' | translate }}</th>
+      <th
+        <%= prefix %>SortHeader="name"
+        [list]="roles">
+        {{ 'roles.fields.name' | translate }}
+      </th>
+    </tr>
+  </ng-template>
+  <ng-template
+    #body
+    let-role>
+    <tr mgTableBody>
+      <td>
+        <button
+          mgCheckbox
+          type="button"
+          [mgCheckboxChecked]="!showUnassigned()"
+          [mgCheckboxDisabled]="!canWrite() || saving()"
+          [attr.aria-label]="role.name"
+          (mgCheckboxCheckedChange)="setRole(role.id, $event)"></button>
+      </td>
+      <td>{{ role.name }}</td>
+    </tr>
+  </ng-template>
+</table>
+
+@if (roles.isLoading()) {
+  <mg-loader />
+} @else if (roles.error()) {
+  <p role="alert">{{ 'table.failed' | translate }}</p>
+} @else if (rows().length === 0) {
+  <p>{{ 'table.empty' | translate }}</p>
+}
+
+<<%= prefix %>-pager
+  class="mt-4 block"
+  [list]="roles" />

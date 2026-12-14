@@ -1,3 +1,4 @@
+import { load } from '../loader';
 import { VisibleContribution } from './slots';
 
 import {
@@ -57,7 +58,7 @@ export class SlotOutlet<TContext extends object> {
     this._rendered = undefined;
 
     try {
-      const type = await contribution.component();
+      const type = await load(contribution.component);
 
       if (isCurrent()) this._render(type);
     } catch (error) {

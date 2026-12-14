@@ -1,0 +1,9 @@
+import { NotificationEnvelopeSchema } from '@mgremy/core/models';
+
+import * as z from 'zod';
+
+/** Schema of a notification of the stored list */
+export const StoredNotificationSchema = NotificationEnvelopeSchema.extend({ isRead: z.boolean() });
+
+/** A notification of the stored list */
+export type StoredNotification = z.output<typeof StoredNotificationSchema>;

@@ -1,0 +1,72 @@
+<button
+  #trigger="mgPopoverTrigger"
+  mgButton
+  variant="ghost"
+  type="button"
+  [mgPopoverTrigger]="panel"
+  [attr.aria-label]="'notifications.bell.open' | translate: { count: center.unreadCount() }">
+  <ng-icon
+    name="heroBell"
+    size="20"
+    aria-hidden="true" />
+  @if (center.unreadCount() > 0) {
+    <span
+      class="rounded-full bg-red-700 px-1.5 text-xs text-white"
+      data-testid="unread-count">
+      {{ center.unreadCount() }}
+    </span>
+  }
+</button>
+
+<ng-template #panel>
+  <div
+    mgPopover
+    class="max-h-96 w-80 overflow-auto">
+    <h2 class="pb-2 font-semibold">{{ 'notifications.bell.title' | translate }}</h2>
+    @if (center.failed()) {
+      <p role="alert">{{ 'notifications.bell.failed' | translate }}</p>
+    }
+    <ul class="flex flex-col gap-3">
+      @for (item of items(); track item.notification.id) {
+        <li class="flex items-start justify-between gap-2">
+          <div>
+            @if (item.link) {
+              <a
+                class="underline"
+                [class.font-semibold]="!item.notification.isRead"
+                [routerLink]="item.link"
+                (click)="open(item); trigger.state().hide()">
+                {{ item.rendered.title | translate: item.rendered.params }}
+              </a>
+            } @else {
+              <span [class.font-semibold]="!item.notification.isRead">
+                {{ item.rendered.title | translate: item.rendered.params }}
+              </span>
+            }
+            @if (!item.notification.isRead) {
+              <span class="sr-only">({{ 'notifications.bell.unread' | translate }})</span>
+            }
+            <time
+              class="block text-xs text-neutral-500 dark:text-neutral-400"
+              [attr.datetime]="item.notification.createdAt.toISOString()">
+              {{ item.notification.createdAt | localizedDate: 'short' }}
+            </time>
+          </div>
+          @if (!item.notification.isRead) {
+            <button
+              mgButton
+              size="sm"
+              type="button"
+              (click)="center.markRead(item.notification.id)">
+              {{ 'notifications.bell.mark_read' | translate }}
+            </button>
+          }
+        </li>
+      } @empty {
+        @if (!center.failed()) {
+          <li>{{ 'notifications.bell.empty' | translate }}</li>
+        }
+      }
+    </ul>
+  </div>
+</ng-template>

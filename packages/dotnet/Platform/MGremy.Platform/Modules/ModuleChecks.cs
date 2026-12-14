@@ -84,12 +84,10 @@ internal static partial class ModuleChecks
             {
                 var (property, dependency) = requirements;
 
+                // A core module may be listed: it documents the dependency, and is always active
                 if (!kinds.Contains(dependency))
                     yield return
                         $"The module '{definition.Id}' lists '{dependency}' in {property}, which is not a declared module.";
-                else if (kinds[dependency].Contains(ModuleKind.Core))
-                    yield return
-                        $"The module '{definition.Id}' lists '{dependency}' in {property}: a core module is always active and must not be listed.";
             }
 
             foreach (var permission in definition.Permissions

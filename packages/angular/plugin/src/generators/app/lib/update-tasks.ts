@@ -31,16 +31,18 @@ export function updateTasks(tree: Tree, options: NormalizedOptions) {
       },
     ];
     build.options.styles = [joinPathFragments(appDir, 'src', 'styles', 'styles.css')];
+    // The environments belong to libs/platform, the only library reading them
+    const environments = joinPathFragments('libs', 'platform', 'src', 'environments');
     build.configurations.production.fileReplacements = [
       {
-        replace: joinPathFragments(appDir, 'src', 'environments', 'environment.ts'),
-        with: joinPathFragments(appDir, 'src', 'environments', 'environment.production.ts'),
+        replace: joinPathFragments(environments, 'environment.ts'),
+        with: joinPathFragments(environments, 'environment.production.ts'),
       },
     ];
     build.configurations.development.fileReplacements = [
       {
-        replace: joinPathFragments(appDir, 'src', 'environments', 'environment.ts'),
-        with: joinPathFragments(appDir, 'src', 'environments', 'environment.development.ts'),
+        replace: joinPathFragments(environments, 'environment.ts'),
+        with: joinPathFragments(environments, 'environment.development.ts'),
       },
     ];
     build.defaultConfiguration = 'production';
@@ -105,6 +107,8 @@ export function updateTasks(tree: Tree, options: NormalizedOptions) {
     // Signals and inject(): no decorator metadata needed; ES2023 for the array methods (toSorted, findLast...)
     delete tsconfig.compilerOptions.emitDecoratorMetadata;
     tsconfig.compilerOptions.lib = ['dom', 'es2023'];
+    // The libraries import their translations (import('./i18n/en-US.json'))
+    tsconfig.compilerOptions.resolveJsonModule = true;
     tsconfig.compilerOptions.paths = {
       ...tsconfig.compilerOptions.paths,
       // Leading ./: non-relative paths require a baseUrl

@@ -1,0 +1,28 @@
+import { ApiErrorHandler, hasErrorCode } from '@mgremy/core';
+
+import { inject } from '@angular/core';
+import { ApiError, AppToast } from '@libs/platform';
+import { RolesErrors } from '@libs/roles/model';
+
+/** Message of each error code of the module */
+const MESSAGES: Readonly<Record<string, string>> = {
+  [RolesErrors.NotFound]: 'roles.errors.not_found',
+  [RolesErrors.NameTaken]: 'roles.errors.name_taken',
+  [RolesErrors.SystemRole]: 'roles.errors.system_role',
+  [RolesErrors.InclusionCycle]: 'roles.errors.inclusion_cycle',
+  [RolesErrors.LastSuperadmin]: 'roles.errors.last_superadmin',
+  [RolesErrors.UnknownPermission]: 'roles.errors.unknown_permission',
+};
+
+/** Handles the errors of the module. The others go on to the platform. Must run in an injection context */
+export function rolesErrorHandler(): ApiErrorHandler<ApiError> {
+  const toast = inject(AppToast);
+
+  return (error) => {
+    const code = Object.keys(MESSAGES).find((known) => hasErrorCode(error, known));
+    if (code === undefined) return undefined;
+
+    toast.error({ text: MESSAGES[code] });
+    return 'handled';
+  };
+}

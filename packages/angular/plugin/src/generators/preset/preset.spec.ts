@@ -39,6 +39,7 @@ describe('preset generator', () => {
       'eslint.config.mjs',
       'dependency-cruiser.mjs',
       'commitlint.config.mjs',
+      'README.md',
       '.husky/pre-commit',
       '.husky/commit-msg',
       'apps',

@@ -1,0 +1,11 @@
+import { BreadcrumbResolver } from '@mgremy/core/modules';
+
+import { inject } from '@angular/core';
+import { UsersApi } from '@libs/users/data-access';
+import { map } from 'rxjs';
+
+/** Name of the user of the page. Silent when it fails: the page tells the user */
+export const userNameBreadcrumb: BreadcrumbResolver = (route) =>
+  inject(UsersApi)
+    .getById(route.params['userId'], () => 'handled')
+    .pipe(map((user) => user.userName));

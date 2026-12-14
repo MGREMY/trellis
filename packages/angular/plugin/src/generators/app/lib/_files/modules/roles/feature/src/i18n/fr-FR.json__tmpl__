@@ -1,0 +1,48 @@
+{
+  "nav": {
+    "title": "Rôles"
+  },
+  "list": {
+    "title": "Rôles",
+    "new": "Nouveau rôle"
+  },
+  "fields": {
+    "name": "Nom",
+    "system": "Système",
+    "yes": "Oui",
+    "no": "Non"
+  },
+  "detail": {
+    "rename": "Renommer",
+    "delete": "Supprimer",
+    "permissions": "Permissions",
+    "inactive_module": "module inactif",
+    "included_roles": "Rôles inclus",
+    "included_roles_text": "Ce rôle donne aussi les permissions des rôles qu'il inclut.",
+    "system": "Ce rôle est géré par l'application : il ne peut pas être modifié.",
+    "delete_title": "Supprimer « {{ name }} » ?",
+    "delete_text": "Ses utilisateurs perdent ses permissions. C'est définitif.",
+    "deleted": "Le rôle a été supprimé",
+    "included": "Inclus"
+  },
+  "form": {
+    "new_title": "Nouveau rôle",
+    "edit_title": "Renommer le rôle",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "saved": "« {{ name }} » est enregistré"
+  },
+  "user_tab": {
+    "title": "Rôles",
+    "show_unassigned": "Afficher les rôles que l'utilisateur n'a pas",
+    "assigned": "Assigné"
+  },
+  "errors": {
+    "not_found": "Ce rôle n'existe pas",
+    "name_taken": "Un autre rôle porte déjà ce nom",
+    "system_role": "Ce rôle est géré par l'application",
+    "inclusion_cycle": "Ce rôle inclut déjà l'autre, par d'autres rôles",
+    "last_superadmin": "C'est le dernier superadmin : donnez d'abord le rôle à quelqu'un d'autre",
+    "unknown_permission": "Cette permission n'existe pas"
+  }
+}

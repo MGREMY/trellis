@@ -1,44 +1,30 @@
 import { appRoutes } from './app.routes';
-import { injectConfig, provideAuth, provideErrorHandling } from './platform';
 
-import { errorInterceptor, provideStorage, provideTheme } from '@mgremy/core';
-import { bffInterceptor } from '@mgremy/core/auth';
-import { httpSource, provideTranslation } from '@mgremy/core/translation';
+import { provideAppModules } from '@mgremy/core/modules';
 
 import { provideNgIconsConfig } from '@ng-icons/core';
 
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import localeEn from '@angular/common/locales/en';
-import localeFr from '@angular/common/locales/fr';
 import {
   ApplicationConfig,
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
 } from '@angular/core';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { NOTIFICATIONS_MODULE } from '@libs/notifications/feature';
+import { providePlatform } from '@libs/platform';
+import { ROLES_MODULE } from '@libs/roles/feature';
+import { provideShell } from '@libs/shell';
+import { USERS_MODULE } from '@libs/users/feature';
 
+/** Composition root: the platform, the shell and the modules */
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZonelessChangeDetection(),
     provideBrowserGlobalErrorListeners(),
-    // The BFF session is a cookie: Angular sends its anti-forgery header, which has the names of the BFF,
-    // on unsafe requests. The configuration is provided by main.ts once loaded.
-    provideHttpClient(withInterceptors([errorInterceptor, bffInterceptor])),
     provideRouter(appRoutes, withComponentInputBinding()),
-    provideNgIconsConfig({
-      size: '16px',
-    }),
-    provideStorage(),
-    provideTheme(),
-    provideTranslation(() => ({
-      languages: [
-        { code: 'en-US', locale: localeEn },
-        { code: 'fr-FR', locale: localeFr },
-      ],
-      defaultLanguage: injectConfig().defaultLanguage,
-      sources: [httpSource()],
-    })),
-    provideAuth(),
-    provideErrorHandling(),
+    provideNgIconsConfig({ size: '16px' }),
+    providePlatform(),
+    provideShell(),
+    provideAppModules({ modules: [USERS_MODULE, ROLES_MODULE, NOTIFICATIONS_MODULE] }),
   ],
 };

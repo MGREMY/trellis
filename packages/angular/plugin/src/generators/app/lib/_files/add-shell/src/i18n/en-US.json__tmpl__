@@ -1,0 +1,39 @@
+{
+  "shell": {
+    "skip_to_content": "Skip to content",
+    "home": "Home",
+    "nav": {
+      "label": "Main navigation",
+      "sections": {
+        "content": "Content",
+        "admin": "Administration",
+        "other": "Other"
+      }
+    },
+    "breadcrumb": "Breadcrumb",
+    "theme": "Dark theme",
+    "language": "Language",
+    "logout": "Log out",
+    "search": {
+      "label": "Search",
+      "scope": "Where to search",
+      "global": "Everywhere",
+      "module": "In this module",
+      "results": "Search results",
+      "loading": "Searching…",
+      "empty": "No result",
+      "failed": "The search has failed",
+      "unavailable": "Nothing can be searched"
+    },
+    "not_found": {
+      "title": "Page not found",
+      "text": "This page does not exist or is not available.",
+      "back": "Back to the home page"
+    },
+    "forbidden": {
+      "title": "Access denied",
+      "text": "You do not have the right to see this page.",
+      "back": "Back to the home page"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "bell": {
+    "title": "Notifications",
+    "open": "Notifications, {{ count }} non lue(s)",
+    "unread": "non lue",
+    "empty": "Aucune notification",
+    "failed": "Les notifications n'ont pas pu être chargées",
+    "mark_read": "Marquer comme lue"
+  }
+}

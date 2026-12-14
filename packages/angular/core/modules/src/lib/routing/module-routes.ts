@@ -1,3 +1,4 @@
+import { load } from '../loader';
 import { AppModule } from '../registry/app-module';
 import { ModuleRegistry } from '../registry/module-registry';
 
@@ -64,7 +65,10 @@ export function moduleRoutes(): Route {
  */
 async function loadModule(module: AppModule): Promise<Routes> {
   const scope = inject(ModuleRegistry).scopeOf(module);
-  const [{ injector, tokens }, children] = await Promise.all([scope.services(), module.routes()]);
+  const [{ injector, tokens }, children] = await Promise.all([
+    scope.services(),
+    load(module.routes),
+  ]);
 
   return [
     {

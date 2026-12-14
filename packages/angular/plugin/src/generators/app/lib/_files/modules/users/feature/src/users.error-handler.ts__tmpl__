@@ -1,0 +1,25 @@
+import { ApiErrorHandler, hasErrorCode } from '@mgremy/core';
+
+import { inject } from '@angular/core';
+import { ApiError, AppToast } from '@libs/platform';
+import { UsersErrors } from '@libs/users/model';
+
+/** Message of each error code of the module */
+const MESSAGES: Readonly<Record<string, string>> = {
+  [UsersErrors.NotFound]: 'users.errors.not_found',
+  [UsersErrors.Deleted]: 'users.errors.deleted',
+  [UsersErrors.LastSuperadmin]: 'users.errors.last_superadmin',
+};
+
+/** Handles the errors of the module. The others go on to the platform. Must run in an injection context */
+export function usersErrorHandler(): ApiErrorHandler<ApiError> {
+  const toast = inject(AppToast);
+
+  return (error) => {
+    const code = Object.keys(MESSAGES).find((known) => hasErrorCode(error, known));
+    if (code === undefined) return undefined;
+
+    toast.error({ text: MESSAGES[code] });
+    return 'handled';
+  };
+}

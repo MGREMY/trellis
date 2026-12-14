@@ -1,0 +1,61 @@
+import { untilAborted } from '../until-aborted';
+
+import { ModuleSearchProvider, SearchContext } from '@mgremy/core/modules';
+
+import { TranslatePipe } from '@ngx-translate/core';
+
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  input,
+  output,
+  resource,
+} from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+
+const TIMEOUT = 3000;
+
+/** Results of one module: a slow or failing module does not hold the others back */
+@Component({
+  selector: '<%= prefix %>-search-group',
+  imports: [RouterLink, TranslatePipe],
+  templateUrl: './search-group.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class SearchGroup {
+  private readonly _router = inject(Router);
+
+  /** The module searched */
+  readonly source = input.required<ModuleSearchProvider>();
+  readonly query = input.required<string>();
+  readonly scope = input.required<SearchContext['scope']>();
+
+  /** A result has been chosen */
+  readonly selected = output();
+
+  protected readonly results = resource({
+    params: () => ({
+      provider: this.source().provider,
+      query: this.query(),
+      scope: this.scope(),
+    }),
+    loader: ({ params: { provider, query, scope }, abortSignal }) => {
+      const signal = AbortSignal.any([abortSignal, AbortSignal.timeout(TIMEOUT)]);
+
+      return untilAborted(provider.search(query, { scope, signal }), signal);
+    },
+  });
+
+  // A URL with its query (`/users?page=2`) is parsed: routerLink would encode it again
+  protected readonly items = computed(() =>
+    (this.results.hasValue() ? this.results.value() : []).map((result) => ({
+      ...result,
+      link:
+        typeof result.link === 'string'
+          ? this._router.parseUrl(result.link)
+          : this._router.createUrlTree(result.link),
+    }))
+  );
+}

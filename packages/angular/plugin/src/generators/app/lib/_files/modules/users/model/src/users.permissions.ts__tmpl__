@@ -1,0 +1,5 @@
+/** Permissions of the module, the same as on the back */
+export const UsersPermissions = {
+  Read: 'users:read',
+  Write: 'users:write',
+} as const;

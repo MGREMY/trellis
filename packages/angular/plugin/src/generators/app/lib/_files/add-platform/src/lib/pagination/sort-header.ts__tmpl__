@@ -1,0 +1,57 @@
+import { ApiPaginated } from './api-paginated';
+
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { heroArrowDownMini, heroArrowUpMini } from '@ng-icons/heroicons/mini';
+
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+
+/**
+ * Header of a column that sorts a list: none, ascending, descending.
+ *
+ * @example
+  <th <%= prefix %>SortHeader="name" [list]="users">{{ 'users.fields.name' | translate }}</th>
+ */
+@Component({
+  // eslint-disable-next-line @angular-eslint/component-selector -- a table only accepts a real <th>
+  selector: 'th[<%= prefix %>SortHeader]',
+  imports: [NgIcon],
+  template: `
+    <button
+      type="button"
+      class="inline-flex cursor-pointer items-center gap-1"
+      (click)="list().toggleSort(propertyName())">
+      <ng-content />
+      @if (sorted(); as sorted) {
+        <ng-icon
+          aria-hidden="true"
+          [name]="sorted.isDescending ? 'heroArrowDownMini' : 'heroArrowUpMini'" />
+      }
+    </button>
+  `,
+  providers: [provideIcons({ heroArrowDownMini, heroArrowUpMini })],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    scope: 'col',
+    '[attr.aria-sort]': 'ariaSort()',
+  },
+})
+export class SortHeader {
+  /** Property sorted by the column */
+  readonly propertyName = input.required<string>({ alias: '<%= prefix %>SortHeader' });
+  /** The list to sort */
+  readonly list = input.required<ApiPaginated<unknown>>();
+
+  protected readonly sorted = computed(() =>
+    this.list()
+      .sort()
+      .find((entry) => entry.propertyName === this.propertyName())
+  );
+
+  protected readonly ariaSort = computed(() => {
+    const sorted = this.sorted();
+
+    if (!sorted) return 'none';
+
+    return sorted.isDescending ? 'descending' : 'ascending';
+  });
+}

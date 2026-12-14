@@ -1,0 +1,40 @@
+import { ToastContext, ToastMessage } from './toast-message';
+
+import { NgpToastManager } from 'ng-primitives/toast';
+
+import { inject, Injectable } from '@angular/core';
+
+/** A text to display */
+export interface AppMessage {
+  /** Translation key */
+  readonly text: string;
+  /** Values interpolated into the text */
+  readonly params?: Readonly<Record<string, unknown>>;
+  /** Page opened by the message, as a URL or as router commands */
+  readonly link?: string | readonly string[];
+}
+
+/** Shows short messages above the page */
+@Injectable({ providedIn: 'root' })
+export class AppToast {
+  private readonly _manager = inject(NgpToastManager);
+
+  /** Tells that an action succeeded */
+  success(message: AppMessage): void {
+    this._show({ ...message, variant: 'success' });
+  }
+
+  /** Tells that something failed */
+  error(message: AppMessage): void {
+    this._show({ ...message, variant: 'error' });
+  }
+
+  /** Tells something new, such as a notification */
+  info(message: AppMessage): void {
+    this._show({ ...message, variant: 'info' });
+  }
+
+  private _show(context: ToastContext): void {
+    this._manager.show(ToastMessage, { context, placement: 'bottom-end', duration: 5000 });
+  }
+}

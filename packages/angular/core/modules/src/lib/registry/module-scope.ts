@@ -1,3 +1,4 @@
+import { load, Loader } from '../loader';
 import { AppModule } from './app-module';
 
 import {
@@ -21,7 +22,7 @@ export interface ModuleServices {
  * loads on demand (search provider, notification handler), created in it. Destroyed when the session changes.
  */
 export class ModuleScope {
-  private readonly _classes = new Map<() => Promise<Type<unknown>>, Promise<unknown>>();
+  private readonly _classes = new Map<Loader<Type<unknown>>, Promise<unknown>>();
   private readonly _injectors: EnvironmentInjector[] = [];
   private _services: Promise<ModuleServices> | undefined;
   private _destroyed = false;
@@ -53,16 +54,16 @@ export class ModuleScope {
    * Loads a class and creates its only instance, in a child of the injector of the services. A failure is not kept: the
    * next call tries again.
    *
-   * @param load - Loads the class; always the same function for a given class
+   * @param loader - Loads the class; always the same function for a given class
    * @returns The instance
    */
-  get<T>(load: () => Promise<Type<T>>): Promise<T> {
-    const existing = this._classes.get(load) as Promise<T> | undefined;
+  get<T>(loader: Loader<Type<T>>): Promise<T> {
+    const existing = this._classes.get(loader) as Promise<T> | undefined;
     if (existing) return existing;
 
-    const instance = this._createClass(load);
-    this._classes.set(load, instance);
-    instance.catch(() => this._classes.delete(load));
+    const instance = this._createClass(loader);
+    this._classes.set(loader, instance);
+    instance.catch(() => this._classes.delete(loader));
 
     return instance;
   }
@@ -75,7 +76,7 @@ export class ModuleScope {
   }
 
   private async _createServices(): Promise<ModuleServices> {
-    const providers = (await this._module.providers?.()) ?? [];
+    const providers = this._module.providers ? await load(this._module.providers) : [];
     const injector = this._track(
       createEnvironmentInjector(providers, this._parent, `Module ${this._module.id}`)
     );
@@ -83,8 +84,8 @@ export class ModuleScope {
     return { injector, tokens: tokensOf(providers) };
   }
 
-  private async _createClass<T>(load: () => Promise<Type<T>>): Promise<T> {
-    const [{ injector }, type] = await Promise.all([this.services(), load()]);
+  private async _createClass<T>(loader: Loader<Type<T>>): Promise<T> {
+    const [{ injector }, type] = await Promise.all([this.services(), load(loader)]);
 
     return this._track(createEnvironmentInjector([type], injector)).get(type);
   }

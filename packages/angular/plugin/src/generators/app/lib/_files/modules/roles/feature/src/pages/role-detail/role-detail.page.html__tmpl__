@@ -1,0 +1,141 @@
+@if (role.hasValue()) {
+  @let current = role.value();
+
+  <div class="mb-4 flex items-center justify-between gap-2">
+    <h1 class="text-2xl font-semibold">{{ current.name }}</h1>
+    @if (editable()) {
+      <div class="flex gap-2">
+        <a
+          mgButton
+          routerLink="edit">
+          {{ 'roles.detail.rename' | translate }}
+        </a>
+        <button
+          mgButton
+          variant="danger"
+          type="button"
+          [mgDialogTrigger]="confirmDelete">
+          {{ 'roles.detail.delete' | translate }}
+        </button>
+      </div>
+    }
+  </div>
+
+  @if (current.isSystem) {
+    <p class="mb-4">{{ 'roles.detail.system' | translate }}</p>
+  }
+
+  <section class="mb-6">
+    <h2 class="mb-2 text-lg font-semibold">{{ 'roles.detail.permissions' | translate }}</h2>
+    @if (permissions.hasValue()) {
+      <ul class="flex flex-col gap-2">
+        @for (permission of permissions.value(); track permission.key) {
+          <li class="flex items-center gap-3">
+            <button
+              mgSwitch
+              type="button"
+              [mgSwitchChecked]="permission.granted"
+              [mgSwitchDisabled]="!editable() || saving()"
+              [attr.aria-label]="permission.key"
+              (mgSwitchCheckedChange)="setPermission(permission.key, $event)">
+              <span mgSwitchThumb></span>
+            </button>
+            <code>{{ permission.key }}</code>
+            @if (!permission.active) {
+              <span class="text-sm text-neutral-500 dark:text-neutral-400">
+                {{ 'roles.detail.inactive_module' | translate }}
+              </span>
+            }
+          </li>
+        }
+      </ul>
+    } @else if (permissions.isLoading()) {
+      <mg-loader />
+    } @else {
+      <p role="alert">{{ 'table.failed' | translate }}</p>
+    }
+  </section>
+
+  <section>
+    <h2 class="mb-2 text-lg font-semibold">{{ 'roles.detail.included_roles' | translate }}</h2>
+    <p class="mb-2 text-sm">{{ 'roles.detail.included_roles_text' | translate }}</p>
+    <table
+      mgTable
+      [tableHeader]="header"
+      [tableBody]="body"
+      [data]="otherRows()"
+      [attr.aria-busy]="otherRoles.isLoading()">
+      <ng-template #header>
+        <tr mgTableHeader>
+          <th>{{ 'roles.detail.included' | translate }}</th>
+          <th
+            <%= prefix %>SortHeader="name"
+            [list]="otherRoles">
+            {{ 'roles.fields.name' | translate }}
+          </th>
+        </tr>
+      </ng-template>
+      <ng-template
+        #body
+        let-other>
+        <tr mgTableBody>
+          <td>
+            <button
+              mgSwitch
+              type="button"
+              [mgSwitchChecked]="current.includedRoleIds.includes(other.id)"
+              [mgSwitchDisabled]="!editable() || saving()"
+              [attr.aria-label]="other.name"
+              (mgSwitchCheckedChange)="setInclusion(other.id, $event)">
+              <span mgSwitchThumb></span>
+            </button>
+          </td>
+          <td>{{ other.name }}</td>
+        </tr>
+      </ng-template>
+    </table>
+
+    @if (otherRoles.isLoading()) {
+      <mg-loader />
+    } @else if (otherRoles.error()) {
+      <p role="alert">{{ 'table.failed' | translate }}</p>
+    } @else if (otherRows().length === 0) {
+      <p>{{ 'table.empty' | translate }}</p>
+    }
+
+    <<%= prefix %>-pager
+      class="mt-4 block"
+      [list]="otherRoles" />
+  </section>
+
+  <ng-template
+    #confirmDelete
+    let-close="close">
+    <div mgDialogOverlay>
+      <div mgDialog>
+        <h2 mgDialogTitle>{{ 'roles.detail.delete_title' | translate: { name: current.name } }}</h2>
+        <p mgDialogDescription>{{ 'roles.detail.delete_text' | translate }}</p>
+        <div class="mt-4 flex items-center justify-end gap-2">
+          <button
+            mgButton
+            type="button"
+            (click)="close()">
+            {{ 'roles.form.cancel' | translate }}
+          </button>
+          <button
+            mgButton
+            variant="danger"
+            type="button"
+            [disabled]="saving()"
+            (click)="delete(close)">
+            {{ 'roles.detail.delete' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+} @else if (role.isLoading()) {
+  <mg-loader />
+} @else {
+  <p role="alert">{{ 'roles.errors.not_found' | translate }}</p>
+}

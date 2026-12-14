@@ -20,7 +20,7 @@ export const POSTS_MODULE: AppModule<AppRequirement> = {
   id: 'posts',
   requires: ['blogs'],
   requirement: { permissions: 'posts:read' },
-  routes: () => import('./posts.routes').then((m) => m.default),
+  routes: () => import('./posts.routes'),
   nav: [{ label: 'posts.nav.title', path: 'posts', section: 'content', order: 20 }],
   translations: {
     'en-US': () => import('./i18n/en-US.json'),
@@ -95,7 +95,7 @@ slots: [
   contribute(BLOG_DETAIL_TABS, {
     label: 'posts.tab.title',
     order: 20,
-    component: () => import('./blog-posts-tab').then((m) => m.BlogPostsTab),
+    component: () => import('./blog-posts-tab'),
   }),
 ];
 

@@ -1,0 +1,23 @@
+import { toSections } from '../nav-sections';
+
+import { injectNav } from '@mgremy/core/modules';
+
+import { NgIcon } from '@ng-icons/core';
+import { TranslatePipe } from '@ngx-translate/core';
+
+import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+
+/** Navigation of the active modules, as a tree. The icons are the SVG given by the modules */
+@Component({
+  selector: '<%= prefix %>-shell-nav',
+  imports: [NgIcon, NgTemplateOutlet, RouterLink, RouterLinkActive, TranslatePipe],
+  templateUrl: './shell-nav.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ShellNav {
+  private readonly _nav = injectNav();
+
+  protected readonly sections = computed(() => toSections(this._nav()));
+}

@@ -1,0 +1,7 @@
+import { Provider } from '@angular/core';
+import { RolesApi } from '@libs/roles/data-access';
+
+/** Services of the module, one instance per session, shared by its pages and its search */
+const rolesProviders: Provider[] = [RolesApi];
+
+export default rolesProviders;

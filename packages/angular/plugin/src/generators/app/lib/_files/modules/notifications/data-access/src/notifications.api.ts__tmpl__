@@ -1,0 +1,27 @@
+import { ApiErrorHandler, onApiError } from '@mgremy/core';
+import { zParse } from '@mgremy/core/utils';
+
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { StoredNotification, StoredNotificationSchema } from '@libs/notifications/model';
+import { ApiError, injectConfig } from '@libs/platform';
+import { Observable } from 'rxjs';
+import * as z from 'zod';
+
+/** Endpoints of the module. Each call receives the function handling its errors */
+@Injectable()
+export class NotificationsApi {
+  private readonly _http = inject(HttpClient);
+  private readonly _url = `${injectConfig().apiUrl}/notifications`;
+
+  /** The latest notifications of the user */
+  list(onError?: ApiErrorHandler<ApiError>): Observable<StoredNotification[]> {
+    return this._http
+      .get(this._url, { context: onApiError(onError) })
+      .pipe(zParse(z.array(StoredNotificationSchema)));
+  }
+
+  markRead(id: string, onError?: ApiErrorHandler<ApiError>): Observable<unknown> {
+    return this._http.put(`${this._url}/${id}/read`, null, { context: onApiError(onError) });
+  }
+}

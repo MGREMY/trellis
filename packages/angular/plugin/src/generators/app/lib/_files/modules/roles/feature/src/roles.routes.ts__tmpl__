@@ -1,0 +1,44 @@
+import { roleNameBreadcrumb } from './role-name.breadcrumb';
+
+import { Routes } from '@angular/router';
+import { authorizedGuard } from '@libs/platform';
+import { RolesPermissions } from '@libs/roles/model';
+
+const routes: Routes = [
+  {
+    path: '',
+    data: { breadcrumb: 'roles.nav.title' },
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        loadComponent: () => import('./pages/role-list/role-list.page'),
+      },
+      {
+        path: 'new',
+        canMatch: [authorizedGuard({ permissions: RolesPermissions.Write })],
+        data: { breadcrumb: 'roles.form.new_title' },
+        loadComponent: () => import('./pages/role-form/role-form.page'),
+      },
+      {
+        path: ':roleId',
+        data: { breadcrumb: roleNameBreadcrumb },
+        children: [
+          {
+            path: '',
+            pathMatch: 'full',
+            loadComponent: () => import('./pages/role-detail/role-detail.page'),
+          },
+          {
+            path: 'edit',
+            canMatch: [authorizedGuard({ permissions: RolesPermissions.Write })],
+            data: { breadcrumb: 'roles.form.edit_title' },
+            loadComponent: () => import('./pages/role-form/role-form.page'),
+          },
+        ],
+      },
+    ],
+  },
+];
+
+export default routes;

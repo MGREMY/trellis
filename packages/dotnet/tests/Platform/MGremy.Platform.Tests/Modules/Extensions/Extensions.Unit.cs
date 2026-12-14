@@ -287,23 +287,23 @@ public sealed partial class ExtensionsTests
         }
 
         [Fact]
-        public void AddModules_CoreModuleInRequires_Refuses()
+        public void AddModules_CoreModuleInRequires_StartsWithTheCoreModuleActive()
         {
-            var exception = Should.Throw<PlatformStartupException>(() => TestHost.Build(m => m
+            using var host = TestHost.Build(m => m
                 .Core<CoreOneDefinition>(_ => { })
-                .Module<RequiresCoreDefinition>(_ => { })));
+                .Module<RequiresCoreDefinition>(_ => { }));
 
-            exception.Problems.ShouldHaveSingleItem().ShouldContainAll("'core-one'", "core module");
+            host.Services.GetRequiredService<IModuleState>().IsActive("core-one").ShouldBeTrue();
         }
 
         [Fact]
-        public void AddModules_CoreModuleInOptional_Refuses()
+        public void AddModules_CoreModuleInOptional_StartsWithTheCoreModuleActive()
         {
-            var exception = Should.Throw<PlatformStartupException>(() => TestHost.Build(m => m
+            using var host = TestHost.Build(m => m
                 .Core<CoreOneDefinition>(_ => { })
-                .Module<OptionalCoreDefinition>(_ => { })));
+                .Module<OptionalCoreDefinition>(_ => { }));
 
-            exception.Problems.ShouldHaveSingleItem().ShouldContainAll("'core-one'", "Optional");
+            host.Services.GetRequiredService<IModuleState>().IsActive("core-one").ShouldBeTrue();
         }
 
         [Fact]

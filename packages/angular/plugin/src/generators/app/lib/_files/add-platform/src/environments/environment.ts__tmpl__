@@ -1,0 +1,8 @@
+/**
+ * Build-time values: none, `assets/config.json` gives them at runtime. A key left empty there stops the start of the
+ * application.
+ */
+export const environment = {
+  apiUrl: '',
+  defaultLanguage: '',
+};

@@ -1,26 +1,26 @@
 {
   "$schema": "https://json-schema.org/schema",
   "$id": "App",
-  "title": "",
+  "title": "Application",
   "type": "object",
   "properties": {
     "name": {
       "type": "string",
-      "description": "",
+      "description": "Name of the application, also its folder under apps/.",
       "$default": {
         "$source": "argv",
         "index": 0
       },
-      "x-prompt": "What name would you like to use for your application ?"
+      "x-prompt": "What name would you like to use for your application?"
     },
     "tags": {
       "type": "string",
-      "description": "Add tags to the project (used for linting)",
+      "description": "Tags of the project, read by the module boundaries rule (default: app).",
       "alias": "t"
     },
     "prefix": {
       "type": "string",
-      "description": "What prefix would you like to use for your application (default is 'app')",
+      "description": "Selector prefix of the components and directives (default: app).",
       "alias": "p"
     },
     "skipFormat": {
@@ -30,5 +30,6 @@
       "x-priority": "internal"
     }
   },
-  "required": ["name"]
+  "required": ["name"],
+  "description": "Generates an Angular application wired to the @mgremy libraries, served behind the BFF gateway."
 }

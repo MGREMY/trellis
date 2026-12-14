@@ -1,0 +1,43 @@
+{
+  "errors": {
+    "validation_failed": "Certaines valeurs sont invalides",
+    "concurrency_conflict": "Quelqu'un d'autre l'a modifié : rechargez, puis réessayez",
+    "service_unavailable": "Le service est indisponible, réessayez plus tard",
+    "not_found": "Introuvable",
+    "invalid": "Valeur invalide",
+    "required": "Ce champ est obligatoire",
+    "invalid_value": "Cette valeur n'est pas autorisée",
+    "greater_than": "Doit être supérieur à {{ comparisonValue }}",
+    "greater_than_or_equal": "Doit valoir {{ comparisonValue }} ou plus",
+    "less_than": "Doit être inférieur à {{ comparisonValue }}",
+    "less_than_or_equal": "Doit valoir {{ comparisonValue }} ou moins",
+    "between": "Doit être entre {{ from }} et {{ to }}",
+    "between_exclusive": "Doit être strictement entre {{ from }} et {{ to }}",
+    "min_length": "{{ minLength }} caractères au moins",
+    "max_length": "{{ maxLength }} caractères au plus",
+    "length": "Entre {{ minLength }} et {{ maxLength }} caractères",
+    "invalid_email": "Adresse email invalide",
+    "invalid_format": "Format invalide",
+    "csrf_token_invalid": "Votre session a changé : rechargez la page",
+    "offline": "Le serveur est injoignable",
+    "forbidden": "Vous n'avez pas le droit de faire ceci",
+    "conflict": "L'état actuel ne le permet pas",
+    "server": "Le serveur a échoué",
+    "unknown": "Erreur inconnue"
+  },
+  "pagination": {
+    "label": "Pages",
+    "previous": "Page précédente",
+    "next": "Page suivante",
+    "page": "Page {{ page }}"
+  },
+  "table": {
+    "refresh": "Rafraîchir",
+    "empty": "Rien à afficher",
+    "failed": "La liste n'a pas pu être chargée"
+  },
+  "validation": {
+    "required": "Ce champ est obligatoire",
+    "max_length": "{{ maxLength }} caractères au plus"
+  }
+}

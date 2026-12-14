@@ -1,0 +1,39 @@
+{
+  "shell": {
+    "skip_to_content": "Aller au contenu",
+    "home": "Accueil",
+    "nav": {
+      "label": "Navigation principale",
+      "sections": {
+        "content": "Contenu",
+        "admin": "Administration",
+        "other": "Autres"
+      }
+    },
+    "breadcrumb": "Fil d'Ariane",
+    "theme": "Thème sombre",
+    "language": "Langue",
+    "logout": "Se déconnecter",
+    "search": {
+      "label": "Rechercher",
+      "scope": "Où chercher",
+      "global": "Partout",
+      "module": "Dans ce module",
+      "results": "Résultats de la recherche",
+      "loading": "Recherche…",
+      "empty": "Aucun résultat",
+      "failed": "La recherche a échoué",
+      "unavailable": "Rien ne peut être recherché"
+    },
+    "not_found": {
+      "title": "Page introuvable",
+      "text": "Cette page n'existe pas ou n'est pas disponible.",
+      "back": "Retour à l'accueil"
+    },
+    "forbidden": {
+      "title": "Accès refusé",
+      "text": "Vous n'avez pas le droit de voir cette page.",
+      "back": "Retour à l'accueil"
+    }
+  }
+}

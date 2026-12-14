@@ -1,0 +1,139 @@
+import { rolesErrorHandler } from '../../roles.error-handler';
+
+import { MgLoader } from '@mgremy/ng-primitives-extended/loader';
+import { MgTable, MgTableBody, MgTableHeader } from '@mgremy/ng-primitives-extended/table';
+import { MgButton } from '@mgremy/ng-primitives/button';
+import {
+  MgDialog,
+  MgDialogDescription,
+  MgDialogOverlay,
+  MgDialogTitle,
+  MgDialogTrigger,
+} from '@mgremy/ng-primitives/dialog';
+import { MgSwitch, MgSwitchThumb } from '@mgremy/ng-primitives/switch';
+
+import { TranslatePipe } from '@ngx-translate/core';
+
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
+import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Router, RouterLink } from '@angular/router';
+import {
+  apiPaginated,
+  AppToast,
+  FilterRequestLogic,
+  FilterRequestOperator,
+  injectAuthorization,
+  Pager,
+  SortHeader,
+} from '@libs/platform';
+import { RolesApi } from '@libs/roles/data-access';
+import { RolesPermissions } from '@libs/roles/model';
+import { finalize, Observable } from 'rxjs';
+
+/** A role: its permissions, the roles it includes, and its deletion */
+@Component({
+  selector: '<%= prefix %>-role-detail-page',
+  imports: [
+    MgButton,
+    MgDialog,
+    MgDialogDescription,
+    MgDialogOverlay,
+    MgDialogTitle,
+    MgDialogTrigger,
+    MgLoader,
+    MgSwitch,
+    MgSwitchThumb,
+    MgTable,
+    MgTableBody,
+    MgTableHeader,
+    Pager,
+    RouterLink,
+    SortHeader,
+    TranslatePipe,
+  ],
+  templateUrl: './role-detail.page.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export default class RoleDetailPage {
+  private readonly _rolesApi = inject(RolesApi);
+  private readonly _router = inject(Router);
+  private readonly _toast = inject(AppToast);
+  private readonly _destroyRef = inject(DestroyRef);
+  private readonly _authorization = injectAuthorization();
+  private readonly _onError = rolesErrorHandler();
+
+  readonly roleId = input.required<string>();
+
+  protected readonly role = rxResource({
+    params: () => this.roleId(),
+    stream: ({ params }) => this._rolesApi.getById(params, this._onError),
+  });
+  protected readonly permissions = rxResource({
+    params: () => this.roleId(),
+    stream: ({ params }) => this._rolesApi.getPermissions(params, this._onError),
+  });
+  /** The roles that this one can include: every other one */
+  protected readonly otherRoles = apiPaginated((request) => this._rolesApi.list(request, this._onError), {
+    where: () => [
+      {
+        propertyName: 'id',
+        filterOperator: FilterRequestOperator.NotEqual,
+        value: this.roleId(),
+        filterLogic: FilterRequestLogic.And,
+      },
+    ],
+  });
+  // mgTable does not accept a readonly array
+  protected readonly otherRows = computed(() => [...this.otherRoles.items()]);
+
+  protected readonly saving = signal(false);
+
+  /** A system role is managed by the back */
+  protected readonly editable = computed(
+    () =>
+      this.role.hasValue() &&
+      !this.role.value().isSystem &&
+      this._authorization.isAuthorized({ permissions: RolesPermissions.Write })
+  );
+
+  protected setPermission(key: string, granted: boolean): void {
+    this._save(this._rolesApi.setPermission(this.roleId(), key, granted, this._onError), () =>
+      this.permissions.reload()
+    );
+  }
+
+  protected setInclusion(includedId: string, granted: boolean): void {
+    this._save(this._rolesApi.setInclusion(this.roleId(), includedId, granted, this._onError), () =>
+      this.role.reload()
+    );
+  }
+
+  protected delete(close: () => void): void {
+    this._save(this._rolesApi.delete(this.roleId(), this._onError), close, () => {
+      this._toast.success({ text: 'roles.detail.deleted' });
+      void this._router.navigate(['/roles']);
+    });
+  }
+
+  /** Sends a change; `settled` runs even when it fails, to show the state of the back again */
+  private _save(request: Observable<unknown>, settled: () => void, succeeded?: () => void): void {
+    this.saving.set(true);
+    request
+      .pipe(
+        finalize(() => {
+          this.saving.set(false);
+          settled();
+        }),
+        takeUntilDestroyed(this._destroyRef)
+      )
+      .subscribe(() => succeeded?.());
+  }
+}

@@ -19,7 +19,7 @@ export default [
       '**/*.mjs',
     ],
     rules: {
-      // Layers, from the project tags: app -> shared -> core (finer, folder-level rules: dependency-cruiser.mjs)
+      // Layers, from the project tags (finer rules between the modules: dependency-cruiser.mjs)
       '@nx/enforce-module-boundaries': [
         'error',
         {
@@ -27,9 +27,15 @@ export default [
           allowCircularSelfDependency: true,
           allow: ['^.*/eslint(\\.base)?\\.config\\.[cm]?js$', '^.*/tools/eslint/.*\\.config\\.[cm]?js$'],
           depConstraints: [
-            { sourceTag: 'app', onlyDependOnLibsWithTags: ['shared', 'core'] },
-            { sourceTag: 'shared', onlyDependOnLibsWithTags: ['shared', 'core'] },
-            { sourceTag: 'core', onlyDependOnLibsWithTags: ['core'] },
+            // The composition root: the platform, the shell and the modules
+            { sourceTag: 'app', onlyDependOnLibsWithTags: ['platform', 'shell', 'module'] },
+            // The shell sees the modules only at runtime, through the module registry of @mgremy/core
+            { sourceTag: 'shell', onlyDependOnLibsWithTags: ['platform'] },
+            { sourceTag: 'platform', onlyDependOnLibsWithTags: [] },
+            // data-access and feature of a module; the model of another module only (dependency-cruiser)
+            { sourceTag: 'module', onlyDependOnLibsWithTags: ['platform', 'module', 'module-model'] },
+            // The model of a module: what other modules may import, so it imports no library
+            { sourceTag: 'module-model', onlyDependOnLibsWithTags: [] },
           ],
         },
       ],

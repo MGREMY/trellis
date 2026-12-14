@@ -1,3 +1,4 @@
+import { Loader } from '../loader';
 import { NavItem } from '../navigation/nav-item';
 import { NotificationHandler } from '../notifications/notification-handler';
 import { SearchProvider } from '../search/search-provider';
@@ -16,8 +17,8 @@ import { Routes } from '@angular/router';
     id: 'posts',
     requires: ['blogs'],
     requirement: { permissions: 'posts:read' },
-    providers: () => import('./posts.providers').then((m) => m.default),
-    routes: () => import('./posts.routes').then((m) => m.default),
+    providers: () => import('./posts.providers'),
+    routes: () => import('./posts.routes'),
     nav: [{ label: 'posts.nav.title', path: 'posts', section: 'content', order: 20 }],
   };
  */
@@ -32,22 +33,22 @@ export interface AppModule<TRequirement = Requirement> {
   readonly requirement?: TRequirement;
   /**
    * Loads the services shared by the pages, the search and the notifications of the module: one instance of each per
-   * session, created at its first use. Classes or `{ provide }` objects only, never `EnvironmentProviders` (the tokens
+   * session, created at its first use, from the default export of the file or the list itself. Classes or `{ provide }` objects only, never `EnvironmentProviders` (the tokens
    * are relayed on the route of the module) nor `multi` providers. A service of a single page goes on its route
    */
-  readonly providers?: () => Promise<Provider[]>;
-  /** Loads the routes, mounted under `/<id>` */
-  readonly routes: () => Promise<Routes>;
+  readonly providers?: Loader<Provider[]>;
+  /** Loads the routes, mounted under `/<id>`: the default export of the file, or the list itself */
+  readonly routes: Loader<Routes>;
   /** Entries added to the navigation */
   readonly nav?: readonly NavItem<TRequirement>[];
   /** What the module adds to the pages of the others, created by `contribute()` */
   readonly slots?: readonly SlotContribution<TRequirement>[];
   /** Loads the translations, by language code. The keys are prefixed by the id of the module */
-  readonly translations?: Readonly<Record<string, () => Promise<object>>>;
-  /** Loads the class searching in the module */
-  readonly search?: () => Promise<Type<SearchProvider<TRequirement>>>;
-  /** Loads the class handling the notifications of the module */
-  readonly notifications?: () => Promise<Type<NotificationHandler>>;
+  readonly translations?: Readonly<Record<string, Loader<object>>>;
+  /** Loads the class searching in the module: the default export of the file, or the class itself */
+  readonly search?: Loader<Type<SearchProvider<TRequirement>>>;
+  /** Loads the class handling the notifications of the module: the default export of the file, or the class itself */
+  readonly notifications?: Loader<Type<NotificationHandler>>;
 }
 
 /** Injection token of the modules of the build, active or not. Provided by `provideAppModules`. */

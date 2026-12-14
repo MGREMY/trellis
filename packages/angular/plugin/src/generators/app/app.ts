@@ -2,6 +2,9 @@ import { formatTask } from '../../utils/format-task';
 import { addAngularApp } from './lib/add-angular-app';
 import { addDocker } from './lib/add-docker';
 import { addMgremy } from './lib/add-mgremy';
+import { addModules } from './lib/add-modules';
+import { addPlatform } from './lib/add-platform';
+import { addShell } from './lib/add-shell';
 import { updateTasks } from './lib/update-tasks';
 import type { NormalizedOptions } from './normalized-options';
 import type { AppGeneratorSchema } from './schema';
@@ -73,6 +76,8 @@ export async function appGenerator(tree: Tree, options: AppGeneratorSchema) {
         '@ng-icons/core': '^33.1.0',
         '@ng-icons/heroicons': '^33.1.0',
         'class-variance-authority': '^0.7.1',
+        /* the notifications module */
+        '@microsoft/signalr': '^11.0.0',
       },
       {}
     )
@@ -83,6 +88,9 @@ export async function appGenerator(tree: Tree, options: AppGeneratorSchema) {
 
   addDocker(tree, normalizedOptions);
   addMgremy(tree, normalizedOptions);
+  await addPlatform(tree, normalizedOptions);
+  await addShell(tree, normalizedOptions);
+  await addModules(tree, normalizedOptions);
   updateTasks(tree, normalizedOptions);
 
   if (!normalizedOptions.skipFormat) {

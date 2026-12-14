@@ -1,0 +1,89 @@
+# Workspace
+
+Angular applications built on the [@mgremy](https://doc.mgremy.xyz) libraries, served behind a
+BFF gateway. Created with the `@mgremy/plugin` preset.
+
+## Getting started
+
+```bash
+pnpm install
+pnpm exec nx g @mgremy/plugin:app <app-name>
+pnpm exec nx g @mgremy/plugin:module <module-id> --app <app-name>
+```
+
+The application runs behind the gateway of its back: start the back first (its `AppHost` in
+development), then the front, and open the application through the gateway, under `/app/`.
+
+```bash
+pnpm exec nx serve <app-name>
+```
+
+## Commands
+
+| Command                                         | Does                                              |
+| ----------------------------------------------- | ------------------------------------------------- |
+| `pnpm exec nx serve <app-name>`                 | serves an application, rebuilt on every change    |
+| `pnpm exec nx build <app-name>`                 | builds an application (production by default)     |
+| `pnpm exec nx test <project>`                   | runs the tests of a project, `--coverage` for it  |
+| `pnpm exec nx affected -t lint test build`      | checks what the current changes touch             |
+| `pnpm run all:lint`, `all:test`, `all:build`    | the same for every project                        |
+| `pnpm run lint:deps`                            | checks the dependency rules (dependency-cruiser)  |
+| `pnpm run format`, `format:check`               | formats the workspace with Prettier, or checks it |
+| `pnpm exec nx graph`                            | shows the projects and their dependencies         |
+
+Each application has its Docker image in `docker/<app-name>/`: nginx serves it under `/app/`, and
+`runtime-config.sh` fills `config.json` from the environment when the container starts.
+
+## Architecture
+
+```
+apps/<app-name>/                 Composition root: the platform, the shell and the modules
+libs/
+├── platform/                    The link with the back: configuration, session, permissions,
+│                                errors, pagination, toasts, translations
+├── shell/                       Layout, navigation, breadcrumb, global search, 404 and 403 pages
+└── modules/<module-id>/         One module, the same id as on the back
+    ├── model/                   Schemas, error codes, permissions, slots: what other modules see
+    ├── data-access/             The endpoints of the module
+    └── feature/                 Descriptor (module.ts), pages, search, translations
+```
+
+`users`, `roles` and `notifications` are the native modules: generated with the application, they
+work with the back as they are, and can be changed or removed like any other module.
+
+### Layers
+
+The imports only go down. ESLint (module boundaries) and dependency-cruiser refuse the others:
+
+| A project tagged | may import                          |
+| ---------------- | ----------------------------------- |
+| `app`            | `platform`, `shell`, `module`       |
+| `shell`          | `platform`                          |
+| `module`         | `platform`, `module`, `module-model` |
+| `platform`       | nothing of the workspace            |
+| `module-model`   | nothing of the workspace            |
+
+- A module only sees the `model` of another module, never its `data-access` nor its `feature`. To
+  show something in the page of another module, it contributes to one of its slots.
+- In a module, `data-access` never imports `feature`.
+- Only `libs/platform/src/lib/config.ts` reads the environments: everything else reads the
+  configuration with `injectConfig()`.
+
+### Configuration
+
+The environments only hold the values of development. Every other environment reads
+`config.json`, filled when the container starts: an empty value stops the start of the
+application.
+
+## Conventions
+
+- Standalone components, `OnPush`, signals (`input()`, `model()`, `computed()`), `inject()`, the
+  control flow (`@if`, `@for`) and the signal forms.
+- Reads go through `rxResource` over the `data-access`; writes subscribe with
+  `takeUntilDestroyed`. The back is the only one deciding what a user may do: the front only hides.
+- The back answers errors as stable codes: each module translates its own (`<module-id>.errors.*`).
+- A file loaded by an `import()` (page, routes, providers) has a default export.
+- Commit messages follow Conventional Commits; Husky runs ESLint and Prettier on the staged files.
+
+The documentation of the libraries is on [doc.mgremy.xyz](https://doc.mgremy.xyz), with its
+`llms.txt` for the AI agents.

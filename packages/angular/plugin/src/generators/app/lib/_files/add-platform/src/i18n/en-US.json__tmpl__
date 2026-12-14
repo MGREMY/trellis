@@ -1,0 +1,43 @@
+{
+  "errors": {
+    "validation_failed": "Some values are invalid",
+    "concurrency_conflict": "Someone else has changed it: reload, then try again",
+    "service_unavailable": "The service is unavailable, try again later",
+    "not_found": "Not found",
+    "invalid": "Invalid value",
+    "required": "This field is required",
+    "invalid_value": "This value is not allowed",
+    "greater_than": "Must be greater than {{ comparisonValue }}",
+    "greater_than_or_equal": "Must be {{ comparisonValue }} or more",
+    "less_than": "Must be less than {{ comparisonValue }}",
+    "less_than_or_equal": "Must be {{ comparisonValue }} or less",
+    "between": "Must be between {{ from }} and {{ to }}",
+    "between_exclusive": "Must be strictly between {{ from }} and {{ to }}",
+    "min_length": "{{ minLength }} characters at least",
+    "max_length": "{{ maxLength }} characters at most",
+    "length": "Between {{ minLength }} and {{ maxLength }} characters",
+    "invalid_email": "Invalid email address",
+    "invalid_format": "Invalid format",
+    "csrf_token_invalid": "Your session has changed: reload the page",
+    "offline": "The server cannot be reached",
+    "forbidden": "You do not have the right to do this",
+    "conflict": "The current state does not allow this",
+    "server": "The server has failed",
+    "unknown": "Unknown error"
+  },
+  "pagination": {
+    "label": "Pages",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page {{ page }}"
+  },
+  "table": {
+    "refresh": "Refresh",
+    "empty": "Nothing to show",
+    "failed": "The list could not be loaded"
+  },
+  "validation": {
+    "required": "This field is required",
+    "max_length": "{{ maxLength }} characters at most"
+  }
+}

@@ -1,0 +1,64 @@
+<div class="mb-4 flex items-center justify-between">
+  <h1 class="text-2xl font-semibold">{{ 'users.list.title' | translate }}</h1>
+  <button
+    mgButton
+    type="button"
+    [disabled]="users.isLoading()"
+    (click)="users.reload()">
+    {{ 'table.refresh' | translate }}
+  </button>
+</div>
+
+<table
+  mgTable
+  [tableHeader]="header"
+  [tableBody]="body"
+  [data]="rows()"
+  [attr.aria-busy]="users.isLoading()">
+  <ng-template #header>
+    <tr mgTableHeader>
+      <th
+        <%= prefix %>SortHeader="userName"
+        [list]="users">
+        {{ 'users.fields.user_name' | translate }}
+      </th>
+      <th
+        <%= prefix %>SortHeader="email"
+        [list]="users">
+        {{ 'users.fields.email' | translate }}
+      </th>
+      <th
+        <%= prefix %>SortHeader="createdAt"
+        [list]="users">
+        {{ 'users.fields.created_at' | translate }}
+      </th>
+    </tr>
+  </ng-template>
+  <ng-template
+    #body
+    let-user>
+    <tr mgTableBody>
+      <td>
+        <a
+          class="underline"
+          [routerLink]="['/users', user.id]">
+          {{ user.userName }}
+        </a>
+      </td>
+      <td>{{ user.email }}</td>
+      <td>{{ user.createdAt | localizedDate }}</td>
+    </tr>
+  </ng-template>
+</table>
+
+@if (users.isLoading()) {
+  <mg-loader />
+} @else if (users.error()) {
+  <p role="alert">{{ 'table.failed' | translate }}</p>
+} @else if (rows().length === 0) {
+  <p>{{ 'table.empty' | translate }}</p>
+}
+
+<<%= prefix %>-pager
+  class="mt-4 block"
+  [list]="users" />

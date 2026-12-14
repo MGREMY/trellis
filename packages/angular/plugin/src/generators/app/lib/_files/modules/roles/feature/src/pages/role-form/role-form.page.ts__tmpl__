@@ -1,0 +1,123 @@
+import { rolesErrorHandler } from '../../roles.error-handler';
+
+import { ApiErrorHandler, hasErrorCode } from '@mgremy/core';
+import { MgLoader } from '@mgremy/ng-primitives-extended/loader';
+import { MgButton } from '@mgremy/ng-primitives/button';
+import { MgError, MgFormField, MgLabel } from '@mgremy/ng-primitives/form-field';
+import { MgInput } from '@mgremy/ng-primitives/input';
+
+import { TranslatePipe } from '@ngx-translate/core';
+
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  effect,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
+import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  FieldTree,
+  form,
+  FormField,
+  FormRoot,
+  maxLength,
+  required,
+  TreeValidationResult,
+} from '@angular/forms/signals';
+import { Router, RouterLink } from '@angular/router';
+import { ApiError, AppToast } from '@libs/platform';
+import { RolesApi } from '@libs/roles/data-access';
+import { ROLE_NAME_MAX_LENGTH, RolesErrors } from '@libs/roles/model';
+import { firstValueFrom } from 'rxjs';
+
+/** What the form edits */
+interface RoleFormModel {
+  name: string;
+}
+
+/** Creates a role, or renames the one of the route */
+@Component({
+  selector: '<%= prefix %>-role-form-page',
+  imports: [
+    FormField,
+    FormRoot,
+    MgButton,
+    MgError,
+    MgFormField,
+    MgInput,
+    MgLabel,
+    MgLoader,
+    RouterLink,
+    TranslatePipe,
+  ],
+  templateUrl: './role-form.page.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export default class RoleFormPage {
+  private readonly _rolesApi = inject(RolesApi);
+  private readonly _router = inject(Router);
+  private readonly _toast = inject(AppToast);
+  private readonly _destroyRef = inject(DestroyRef);
+  private readonly _onError = rolesErrorHandler();
+
+  /** Role to rename, none to create one */
+  readonly roleId = input<string>();
+
+  protected readonly maxLength = ROLE_NAME_MAX_LENGTH;
+  protected readonly role = rxResource({
+    params: () => this.roleId(),
+    stream: ({ params }) => this._rolesApi.getById(params, this._onError),
+  });
+  protected readonly roleForm = form(
+    signal<RoleFormModel>({ name: '' }),
+    (path) => {
+      required(path.name);
+      maxLength(path.name, ROLE_NAME_MAX_LENGTH);
+    },
+    { submission: { action: (field) => this._save(field) } }
+  );
+  protected readonly backLink = computed(() => {
+    const id = this.roleId();
+
+    return id === undefined ? ['/roles'] : ['/roles', id];
+  });
+
+  constructor() {
+    effect(() => {
+      if (this.role.hasValue()) this.roleForm().reset({ name: this.role.value().name });
+    });
+  }
+
+  /** Sends the form; a name already taken is shown on its field, the other errors follow the handler of the module */
+  private async _save(field: FieldTree<RoleFormModel>): Promise<TreeValidationResult> {
+    const { name } = field().value();
+    const role = this.role.hasValue() ? this.role.value() : undefined;
+    let nameTaken = false;
+    const onError: ApiErrorHandler<ApiError> = (error, response) => {
+      if (!hasErrorCode(error, RolesErrors.NameTaken)) return this._onError(error, response);
+
+      nameTaken = true;
+      return 'handled';
+    };
+
+    try {
+      const saved = await firstValueFrom(
+        (role === undefined
+          ? this._rolesApi.create(name, onError)
+          : this._rolesApi.update(role.id, name, role.version, onError)
+        ).pipe(takeUntilDestroyed(this._destroyRef))
+      );
+
+      this._toast.success({ text: 'roles.form.saved', params: { name: saved.name } });
+      void this._router.navigate(['/roles', saved.id]);
+      return undefined;
+    } catch {
+      // The other errors are already shown, by the module or the platform
+      return nameTaken ? { kind: 'nameTaken', fieldTree: field.name } : undefined;
+    }
+  }
+}

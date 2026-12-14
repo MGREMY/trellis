@@ -25,6 +25,11 @@ An `AppModule` is the descriptor of a module: its `id`, `requires`, `optional`, 
 what it adds (`routes`, `nav`, `slots`, `translations`, `search`, `notifications`). It is part of
 the main bundle: everything heavier than a text goes through an `import()`.
 
+Every loader (`providers`, `routes`, `search`, `notifications`, `translations`, the `component` of a
+slot) is a `Loader<T>`: it gives the value, or a file whose default export is the value. A file
+loaded this way has a default export, so that the loader is only `() => import('./blogs.routes')`,
+as the `loadComponent` of the router.
+
 ```typescript
 provideAppModules({
   modules: [USERS_MODULE, BLOGS_MODULE, POSTS_MODULE],
@@ -46,6 +51,8 @@ provideAppModules({
 - a module is active when it is declared, enabled, and every module it `requires` is active,
   transitively (`resolveActiveModules`). A required module is never enabled by the one requiring it;
   a cycle of `requires` is logged and its modules left out;
+- a native module (core on the back: `users`, `roles`, `notifications`) is always active, and is
+  listed in `requires` or `optional` like any other: it documents the dependency;
 - a module enabled on the back but missing from the build is logged;
 - the list is loaded once the user is known, before the first render. An anonymous user has no
   active module. A new session starts without the list, and a late answer goes to the session that
@@ -174,34 +181,49 @@ A module is a set of libraries, so that the other modules only see its contracts
 
 ### Adding a module
 
-1. Its `model` library: types and schemas, its error codes, the slots of its pages.
-2. Its `feature` library: the routes, with the services of the module provided on them, and the
-   translations without the prefix of the id.
+`nx g @mgremy/plugin:module <id> --app <app-name>` writes it; by hand, it is three libraries under
+`libs/modules/<id>/`:
+
+1. `model`: its schemas, its error codes and permissions copied from the back, the slots of its
+   pages.
+2. `data-access`: the client of its API (`@Injectable()`, never `providedIn: 'root'`), each call
+   taking an `onError`.
+3. `feature`: the files loaded by the descriptor, each with a default export, the pages in their
+   folder (`pages/blog-list/blog-list.page.{ts,html}`), and the translations without the prefix of
+   the id.
 
    ```typescript
-   // blogs/feature: shared by the pages, the search and the notifications
-   export const blogsProviders: Provider[] = [BlogsClient, BlogsStore];
+   // blogs.providers.ts: shared by the pages, the search and the notifications
+   const blogsProviders: Provider[] = [BlogsApi, BlogsStore];
+   export default blogsProviders;
 
-   export const blogsRoutes: Routes = [
-     { path: '', component: BlogList },
-     { path: ':id', component: BlogDetail, data: { breadcrumb: blogTitle } },
+   // blogs.routes.ts
+   const routes: Routes = [
+     { path: '', loadComponent: () => import('./pages/blog-list/blog-list.page') },
+     {
+       path: ':blogId',
+       data: { breadcrumb: blogTitle },
+       loadComponent: () => import('./pages/blog-detail/blog-detail.page'),
+     },
    ];
+   export default routes;
    ```
 
-3. Its descriptor, with only `import()` beside the texts:
+   Its descriptor, in `module.ts`, with only `import()` beside the texts:
 
    ```typescript
    export const BLOGS_MODULE: AppModule<AppRequirement> = {
      id: 'blogs', // the id of the back
      requires: ['users'],
      requirement: { permissions: 'blogs:read' },
-     providers: () => import('@app/blogs/feature').then((m) => m.blogsProviders),
-     routes: () => import('@app/blogs/feature').then((m) => m.blogsRoutes),
+     providers: () => import('./blogs.providers'),
+     routes: () => import('./blogs.routes'),
      nav: [{ label: 'blogs.nav.title', path: 'blogs', icon: heroBookOpen, order: 10 }], // its SVG
      translations: {
-       'en-US': () => import('@app/blogs/feature/i18n/en-US.json'),
-       'fr-FR': () => import('@app/blogs/feature/i18n/fr-FR.json'),
+       'en-US': () => import('./i18n/en-US.json'),
+       'fr-FR': () => import('./i18n/fr-FR.json'),
      },
+     search: () => import('./blogs.search'),
    };
    ```
 
@@ -243,7 +265,7 @@ slots: [
   contribute(BLOG_DETAIL_TABS, {
     label: 'posts.tab.title',
     order: 20,
-    component: () => import('@app/posts/feature').then((m) => m.BlogPostsTab), // input blogId
+    component: () => import('./blog-posts-tab/blog-posts-tab'), // default export, input blogId
   }),
 ],
 ```
@@ -253,23 +275,25 @@ knows nothing of it.
 
 ### Search and notifications
 
-A module gives a class, loaded at the first use:
+A module gives a class, loaded at the first use, as the default export of its file. The search sends
+the text to the `/search` endpoint of the module: the back decides what matches, the front builds
+the links.
 
 ```typescript
 @Injectable()
-export class BlogsSearch implements SearchProvider {
+export default class BlogsSearch implements SearchProvider {
   readonly label = 'blogs.search.title';
-  private readonly _client = inject(BlogsClient); // from the providers of the module
+  private readonly _api = inject(BlogsApi); // from the providers of the module
 
-  search(query: string) {
-    return this._client.search(query).pipe(
-      map((blogs) => blogs.map((blog) => ({ title: blog.title, link: ['/blogs', blog.id] })))
+  search(query: string, { scope }: SearchContext) {
+    return this._api.search(query, scope === 'global' ? 5 : 20, () => 'handled').pipe(
+      map((items) => items.map(({ id, title }) => ({ title, link: ['/blogs', id] })))
     );
   }
 }
 
 @Injectable()
-export class BlogsNotifications implements NotificationHandler {
+export default class BlogsNotifications implements NotificationHandler {
   private readonly _store = inject(BlogsStore); // the instance the pages show
 
   render(notification: NotificationEnvelope): RenderedNotification | null {
@@ -296,8 +320,8 @@ export class BlogsNotifications implements NotificationHandler {
 }
 
 // descriptor
-search: () => import('@app/blogs/feature').then((m) => m.BlogsSearch),
-notifications: () => import('@app/blogs/feature').then((m) => m.BlogsNotifications),
+search: () => import('./blogs.search'),
+notifications: () => import('./blogs.notifications'),
 ```
 
 The shell gives each notification to `receive` when it arrives (the real-time connection) and to

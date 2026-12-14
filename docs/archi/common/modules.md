@@ -45,7 +45,7 @@ A module is declared in one of three ways:
 
 | Kind     | Active when                         | Runs                                                     |
 | -------- | ----------------------------------- | -------------------------------------------------------- |
-| `Core`   | always                              | in this process; never listed in `Requires`/`Optional`   |
+| `Core`   | always                              | in this process                                          |
 | `Module` | `Modules:<Section>:Enabled` is true | in this process                                          |
 | `Remote` | `Modules:<Section>:Enabled` is true | in another process, reached through a client of the host |
 
@@ -56,7 +56,8 @@ its implementation assembly is never loaded.
 - `Requires` lists the modules it cannot work without: the host refuses to start when one of them is
   not active. `Optional` lists the modules it uses when they are active (`IOptionalService`,
   `IModuleState.IsActive`, `ModuleEndpointRouteBuilder.IsActive`).
-- Every module listed must be declared, and a core module is never listed: it is always there.
+- Every module listed must be declared. A core module may be listed, to document the dependency: it
+  is always active, so `IsActive` and `TryGet` always find it.
 - The order of declaration is free. Each module only receives its own configuration section.
 
 The front declares the modules of its build. A module is active on the front when it is declared,

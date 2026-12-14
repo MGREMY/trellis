@@ -1,0 +1,11 @@
+import { TranslationSource } from '@mgremy/core';
+
+// One import per language: the bundler cannot follow an import whose path is computed
+const LANGUAGES: Readonly<Record<string, () => Promise<{ default: object }>>> = {
+  'en-US': () => import('../i18n/en-US.json'),
+  'fr-FR': () => import('../i18n/fr-FR.json'),
+};
+
+/** Translations of the shell, under `shell` */
+export const shellTranslations: TranslationSource = async (lang) =>
+  (await LANGUAGES[lang]?.())?.default ?? {};

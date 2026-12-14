@@ -1,0 +1,30 @@
+import { SearchContext, SearchProvider, SearchResult } from '@mgremy/core/modules';
+
+import { inject, Injectable } from '@angular/core';
+import { UsersApi } from '@libs/users/data-access';
+import { map, Observable } from 'rxjs';
+
+/** Searches the users with the `/search` endpoint of the module: the back chooses what matches */
+@Injectable()
+export default class UsersSearchProvider implements SearchProvider {
+  private readonly _api = inject(UsersApi);
+
+  readonly label = 'users.nav.title';
+
+  search(query: string, { scope }: SearchContext): Observable<SearchResult[]> {
+    return (
+      this._api
+        // The search shows the failure in the group of the module
+        .search(query, scope === 'global' ? 5 : 20, () => 'handled')
+        .pipe(
+          map((items) =>
+            items.map(({ id, title, description }) => ({
+              title,
+              description: description ?? undefined,
+              link: ['/users', id],
+            }))
+          )
+        )
+    );
+  }
+}

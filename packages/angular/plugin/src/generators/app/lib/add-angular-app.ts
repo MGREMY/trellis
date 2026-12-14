@@ -1,45 +1,30 @@
 import type { NormalizedOptions } from '../normalized-options';
 
-// Thanks to AnalogJS : https://github.com/analogjs/analog/blob/beta/packages/nx-plugin/src/generators/app/lib/add-angular-app.ts
-//
-// `@nx/angular` exposes its generators only through its `exports` map, which
-// this project's classic `node` module resolution does not consult. Reference
-// the built declaration directly so the type resolves; the runtime entry is
-// imported below via `@nx/angular/generators`.
-import { applicationGenerator } from '@nx/angular/generators';
-import { getWorkspaceLayout, Tree } from '@nx/devkit';
-
-type ApplicationSchema = Parameters<typeof applicationGenerator>[1];
+import { applicationGenerator, E2eTestRunner, UnitTestRunner } from '@nx/angular/generators';
+import { getWorkspaceLayout, joinPathFragments, type Tree } from '@nx/devkit';
 
 /**
- * Generates the base Angular application (standalone, zoneless, esbuild, Vitest).
+ * Generates the base Angular application: standalone, zoneless, built by esbuild, tested by Vitest, without SSR
+ * and without end-to-end tests.
  *
  * @param tree The file tree of the workspace.
  * @param options The normalized generator options.
  */
 export async function addAngularApp(tree: Tree, options: NormalizedOptions) {
-  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-  // @ts-ignore
-  const angularGenerator = await import('@nx/angular/generators');
-  const appsDir = getWorkspaceLayout(tree).appsDir;
-
-  const appOptions: ApplicationSchema = {
+  await applicationGenerator(tree, {
     name: options.name,
-    directory: `${appsDir}/${options.name}`,
+    directory: joinPathFragments(getWorkspaceLayout(tree).appsDir, options.name),
     prefix: options.prefix,
-    linter: 'eslint',
-    unitTestRunner: 'vitest-angular' as ApplicationSchema['unitTestRunner'],
-    e2eTestRunner: 'none' as ApplicationSchema['e2eTestRunner'],
-    standalone: true,
-    bundler: 'esbuild',
-    skipFormat: true,
     tags: options.tags,
+    standalone: true,
     zoneless: true,
+    bundler: 'esbuild',
     ssr: false,
+    linter: 'eslint',
+    unitTestRunner: UnitTestRunner.VitestAngular,
+    e2eTestRunner: E2eTestRunner.None,
     skipTests: false,
-  };
-
-  await angularGenerator.applicationGenerator(tree, {
-    ...appOptions,
+    // The app generator formats every generated file once, at the end
+    skipFormat: true,
   });
 }

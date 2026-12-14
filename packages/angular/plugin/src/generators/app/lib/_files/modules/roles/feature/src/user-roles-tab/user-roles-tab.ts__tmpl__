@@ -1,0 +1,99 @@
+import { rolesErrorHandler } from '../roles.error-handler';
+
+import { MgLoader } from '@mgremy/ng-primitives-extended/loader';
+import { MgTable, MgTableBody, MgTableHeader } from '@mgremy/ng-primitives-extended/table';
+import { MgCheckbox } from '@mgremy/ng-primitives/checkbox';
+import { MgSwitch, MgSwitchThumb } from '@mgremy/ng-primitives/switch';
+
+import { TranslatePipe } from '@ngx-translate/core';
+
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import {
+  apiPaginated,
+  FilterRequestLogic,
+  FilterRequestOperator,
+  injectAuthorization,
+  Pager,
+  SortHeader,
+} from '@libs/platform';
+import { RolesApi } from '@libs/roles/data-access';
+import { RolesPermissions } from '@libs/roles/model';
+import { finalize } from 'rxjs';
+
+/**
+ * Tab of the page of a user: its roles, or with the switch the roles it does not have, to give them. The roles hold
+ * the assignment: the list is the one of the roles, filtered on the user.
+ */
+@Component({
+  selector: '<%= prefix %>-user-roles-tab',
+  imports: [
+    MgCheckbox,
+    MgLoader,
+    MgSwitch,
+    MgSwitchThumb,
+    MgTable,
+    MgTableBody,
+    MgTableHeader,
+    Pager,
+    SortHeader,
+    TranslatePipe,
+  ],
+  templateUrl: './user-roles-tab.html',
+  // A slot renders it in the page of another module, outside of the services of this one
+  providers: [RolesApi],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export default class UserRolesTab {
+  private readonly _rolesApi = inject(RolesApi);
+  private readonly _destroyRef = inject(DestroyRef);
+  private readonly _authorization = injectAuthorization();
+  private readonly _onError = rolesErrorHandler();
+
+  /** Given by the slot of the page of the user */
+  readonly userId = input.required<string>();
+
+  /** `false`: the roles of the user; `true`: the ones it does not have */
+  protected readonly showUnassigned = signal(false);
+
+  protected readonly roles = apiPaginated((request) => this._rolesApi.list(request, this._onError), {
+    where: () => [
+      {
+        propertyName: this.showUnassigned() ? 'users.$none.userId' : 'users.userId',
+        filterOperator: FilterRequestOperator.Equal,
+        value: this.userId(),
+        filterLogic: FilterRequestLogic.And,
+      },
+    ],
+  });
+
+  // mgTable does not accept a readonly array
+  protected readonly rows = computed(() => [...this.roles.items()]);
+  protected readonly saving = signal(false);
+  protected readonly canWrite = computed(() =>
+    this._authorization.isAuthorized({ permissions: RolesPermissions.Write })
+  );
+
+  protected setRole(roleId: string, granted: boolean): void {
+    this.saving.set(true);
+    this._rolesApi
+      .setUser(roleId, this.userId(), granted, this._onError)
+      .pipe(
+        // Even when it fails: the role leaves the list, or the list shows the state of the back again
+        finalize(() => {
+          this.saving.set(false);
+          this.roles.reload();
+        }),
+        takeUntilDestroyed(this._destroyRef)
+      )
+      .subscribe();
+  }
+}

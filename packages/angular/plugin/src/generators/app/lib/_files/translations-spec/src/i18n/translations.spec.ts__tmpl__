@@ -1,0 +1,20 @@
+import enUS from './en-US.json';
+import frFR from './fr-FR.json';
+
+/** Every key of a translation file, nested ones as `a.b.c` */
+function keysOf(translations: object, prefix = ''): string[] {
+  return Object.entries(translations)
+    .flatMap(([key, value]) =>
+      typeof value === 'object' && value !== null
+        ? keysOf(value, `${prefix}${key}.`)
+        : [`${prefix}${key}`]
+    )
+    .sort();
+}
+
+describe('translations', () => {
+  // A new language is added here, next to its file
+  it.each([['fr-FR', frFR]])('should have the keys of en-US in %s', (_, translations) => {
+    expect(keysOf(translations)).toEqual(keysOf(enUS));
+  });
+});

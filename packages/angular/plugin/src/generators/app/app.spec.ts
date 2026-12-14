@@ -125,25 +125,114 @@ describe('app generator', () => {
       expect(tree.read(joinPathFragments(srcFolderPath, 'app', 'app.ts'), 'utf-8')).toContain('RouterOutlet');
 
       expect(tree.read(joinPathFragments(srcFolderPath, 'main.ts'), 'utf-8')).toContain('loadConfig');
-      expect(tree.read(joinPathFragments(srcFolderPath, 'app', 'app.config.ts'), 'utf-8')).toContain('provideAuth()');
-      expect(tree.read(joinPathFragments(srcFolderPath, 'app', 'platform.ts'), 'utf-8')).toContain(
-        'createErrorHandling'
+      expect(tree.read(joinPathFragments(srcFolderPath, 'app', 'app.config.ts'), 'utf-8')).toContain(
+        'providePlatform()'
       );
-      expect(tree.exists(joinPathFragments(srcFolderPath, 'app', 'error-toast.ts'))).toBeTruthy();
       expect(
         JSON.parse(tree.read(joinPathFragments(publicFolderPath, 'assets', 'config.json'), 'utf-8') ?? '{}')
       ).toEqual({
         apiUrl: '${APP_API_URL}',
         defaultLanguage: '${APP_DEFAULT_LANGUAGE}',
       });
-      expect(tree.read(joinPathFragments(srcFolderPath, 'environments', 'environment.ts'), 'utf-8')).not.toContain(
-        'import'
-      );
       expect(tree.exists(joinPathFragments(srcFolderPath, 'app', 'app.config'))).toBeFalsy();
       expect(tree.exists(joinPathFragments(srcFolderPath, 'app', 'app.config.ts'))).toBeTruthy();
-      expect(tree.exists(joinPathFragments(srcFolderPath, 'environments', 'environment.ts'))).toBeTruthy();
-      expect(tree.exists(joinPathFragments(srcFolderPath, 'environments', 'environment.development.ts'))).toBeTruthy();
-      expect(tree.exists(joinPathFragments(srcFolderPath, 'environments', 'environment.production.ts'))).toBeTruthy();
+      expect(tree.exists(joinPathFragments(srcFolderPath, 'environments'))).toBeFalsy();
+    });
+
+    it('should create the platform library, which reads the environments', async () => {
+      const platform = readProjectConfiguration(tree, 'platform');
+      const environments = joinPathFragments('libs', 'platform', 'src', 'environments');
+
+      expect(platform.root).toEqual(joinPathFragments('libs', 'platform'));
+      expect(platform.tags).toEqual(['platform']);
+      expect(tree.read(joinPathFragments('libs', 'platform', 'src', 'lib', 'auth.ts'), 'utf-8')).toContain(
+        '/roles/me/permissions'
+      );
+      expect(tree.exists(joinPathFragments('libs', 'platform', 'README.md'))).toBeFalsy();
+      expect(tree.read(joinPathFragments(environments, 'environment.ts'), 'utf-8')).not.toContain('import');
+      expect(
+        readProjectConfiguration(tree, options.name).targets?.['build']?.configurations?.['production']?.[
+          'fileReplacements'
+        ]
+      ).toEqual([
+        {
+          replace: joinPathFragments(environments, 'environment.ts'),
+          with: joinPathFragments(environments, 'environment.production.ts'),
+        },
+      ]);
+      expect(
+        JSON.parse(tree.read('tsconfig.base.json', 'utf-8') ?? '{}').compilerOptions.paths['@libs/platform']
+      ).toEqual(['libs/platform/src/index.ts']);
+    });
+
+    it('should create the shell library, around every page of the application', async () => {
+      const shell = readProjectConfiguration(tree, 'shell');
+      const routes = tree.read(joinPathFragments('apps', options.name, 'src', 'app', 'app.routes.ts'), 'utf-8');
+
+      expect(shell.root).toEqual(joinPathFragments('libs', 'shell'));
+      expect(shell.tags).toEqual(['shell']);
+      expect(
+        tree.read(
+          joinPathFragments('libs', 'shell', 'src', 'lib', 'layout', 'shell-layout', 'shell-layout.html'),
+          'utf-8'
+        )
+      ).toContain('slotOutlet');
+      expect(routes).toContain('ShellLayout');
+      expect(routes).toContain('moduleRoutes()');
+      expect(tree.read(joinPathFragments('apps', options.name, 'src', 'app', 'app.config.ts'), 'utf-8')).toContain(
+        'provideShell()'
+      );
+    });
+
+    it.each(['users', 'roles', 'notifications'])(
+      'should create the native module %s, split into model, data-access and feature',
+      async (id) => {
+        const tsconfig = JSON.parse(tree.read('tsconfig.base.json', 'utf-8') ?? '{}');
+
+        for (const part of ['model', 'data-access', 'feature']) {
+          const project = readProjectConfiguration(tree, `${id}-${part}`);
+
+          expect(project.root).toEqual(joinPathFragments('libs', 'modules', id, part));
+          expect(project.tags).toEqual([part === 'model' ? 'module-model' : 'module']);
+          expect(tsconfig.compilerOptions.paths[`@libs/${id}/${part}`]).toEqual([
+            joinPathFragments('libs', 'modules', id, part, 'src', 'index.ts'),
+          ]);
+        }
+        expect(tree.read(joinPathFragments('libs', 'modules', id, 'feature', 'src', 'module.ts'), 'utf-8')).toContain(
+          `id: '${id}'`
+        );
+      }
+    );
+
+    it('should test the translations of the libraries, and let the others run without test', async () => {
+      const model = tree.read(joinPathFragments('libs', 'modules', 'users', 'model', 'vite.config.mts'), 'utf-8');
+
+      for (const directory of ['platform', 'shell', 'modules/users/feature', 'modules/roles/feature']) {
+        expect(tree.exists(joinPathFragments('libs', directory, 'src', 'i18n', 'translations.spec.ts'))).toBeTruthy();
+      }
+      expect(tree.exists(joinPathFragments('libs', 'modules', 'users', 'model', 'src', 'i18n'))).toBeFalsy();
+      expect(model).toContain('passWithNoTests: true');
+    });
+
+    it('should register the native modules, the notifications in the top bar of the shell', async () => {
+      const config = tree.read(joinPathFragments('apps', options.name, 'src', 'app', 'app.config.ts'), 'utf-8');
+      const notifications = tree.read(
+        joinPathFragments('libs', 'modules', 'notifications', 'feature', 'src', 'module.ts'),
+        'utf-8'
+      );
+      const packageJson = JSON.parse(tree.read('package.json', 'utf-8') ?? '{}');
+
+      expect(config).toContain('modules: [USERS_MODULE, ROLES_MODULE, NOTIFICATIONS_MODULE]');
+      expect(notifications).toContain('contribute(SHELL_TOOLBAR');
+      expect(packageJson.dependencies['@microsoft/signalr']).toBeDefined();
+    });
+
+    it('should not regenerate the platform library of another application', async () => {
+      tree.write(joinPathFragments('libs', 'platform', 'src', 'lib', 'auth.ts'), 'changed');
+
+      await appGenerator(tree, { ...options, name: 'other' });
+
+      expect(tree.read(joinPathFragments('libs', 'platform', 'src', 'lib', 'auth.ts'), 'utf-8')).toEqual('changed');
     });
 
     it('should serve the application under /app/, with inferred lint', async () => {

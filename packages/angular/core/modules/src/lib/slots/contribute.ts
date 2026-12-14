@@ -1,3 +1,5 @@
+import { Loader } from '../loader';
+
 import { Requirement } from '@mgremy/core/auth';
 import { Slot } from '@mgremy/core/models';
 
@@ -13,8 +15,8 @@ export interface SlotContribution<TRequirement = Requirement> {
   readonly order?: number;
   /** What the user must have to see it, on top of the requirement of its module */
   readonly requirement?: TRequirement;
-  /** Loads the component */
-  readonly component: () => Promise<Type<unknown>>;
+  /** Loads the component: the default export of the file, or the component itself */
+  readonly component: Loader<Type<unknown>>;
 }
 
 /**
@@ -38,8 +40,11 @@ export interface ContributeOptions<TContext extends object, TComponent, TRequire
   order?: number;
   /** What the user must have to see it, on top of the requirement of its module */
   requirement?: NoInfer<TRequirement>;
-  /** Loads the component. Its inputs receive the properties of the context that have the same name */
-  component: (() => Promise<Type<TComponent>>) &
+  /**
+   * Loads the component: the default export of the file, or the component itself. Its inputs receive the properties of
+   * the context that have the same name
+   */
+  component: Loader<Type<TComponent>> &
     ([UnfilledInputs<TComponent, TContext>] extends [never]
       ? unknown
       : { inputsNotFilledByTheSlot: UnfilledInputs<TComponent, TContext> });
@@ -58,7 +63,7 @@ export interface ContributeOptions<TContext extends object, TComponent, TRequire
     contribute(BLOG_DETAIL_TABS, {
       label: 'posts.tab.title',
       order: 20,
-      component: () => import('./blog-posts-tab').then((m) => m.BlogPostsTab),
+      component: () => import('./blog-posts-tab'),
     }),
   ]
  */

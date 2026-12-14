@@ -1,0 +1,26 @@
+{
+  "nav": {
+    "title": "Utilisateurs"
+  },
+  "list": {
+    "title": "Utilisateurs"
+  },
+  "fields": {
+    "user_name": "Nom",
+    "email": "Email",
+    "created_at": "Créé le"
+  },
+  "detail": {
+    "overview": "Aperçu",
+    "delete": "Supprimer",
+    "cancel": "Annuler",
+    "delete_title": "Supprimer « {{ name }} » ?",
+    "delete_text": "L'utilisateur perd tous ses accès. C'est définitif.",
+    "deleted": "L'utilisateur a été supprimé"
+  },
+  "errors": {
+    "not_found": "Cet utilisateur n'existe pas",
+    "deleted": "Cet utilisateur a été supprimé",
+    "last_superadmin": "C'est le dernier superadmin : donnez d'abord le rôle à quelqu'un d'autre"
+  }
+}

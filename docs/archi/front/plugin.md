@@ -25,23 +25,60 @@ opt-in Codecov upload, the same as this repository
 
 ## Application
 
-Wraps `@nx/angular:application`, then:
+Wraps `@nx/angular:application` (standalone, zoneless, esbuild, Vitest, no e2e), then:
 
-- adds Tailwind (PostCSS) and the `@mgremy/*` packages, at the version of the plugin (the packages
-  are released together);
-- replaces the global stylesheet (`@import 'tailwindcss'; @import '@mgremy/styles';`) and the root
-  component;
-- writes a `platform.ts` creating the configuration, the authentication (BFF) and the error handling
-  (a toast) of the application with the factories of `@mgremy/core`, an `app.config.ts` providing
-  them with the storage, the theme and the translations, a `main.ts` loading the configuration
-  before the bootstrap, the environments, `assets/config.json` (`apiUrl`, `defaultLanguage`) and the
-  translation files (no authorization: the application adds it when it needs it);
+- adds Tailwind (PostCSS), the `@mgremy/*` packages at the version of the plugin (the packages are
+  released together) and `@microsoft/signalr` (the notifications);
+- replaces the global stylesheet (`@import 'tailwindcss'; @import '@mgremy/styles';`), the root
+  component, `main.ts` (loads the configuration before the bootstrap), `app.config.ts` (the
+  composition root: the platform, the shell, the modules) and `app.routes.ts` (the shell around
+  every page, the routes of the modules), with `assets/config.json` and the translation files of the
+  application;
+- generates the libraries under `libs/` (`add-library.ts`, see below);
 - serves the application under `/app/` (base href and nginx location), the path the BFF gateway
   routes to the front;
 - adds the Docker image (non-root nginx on 8080, runtime config filled by `runtime-config.sh`) and
   its GitHub workflow when the workspace uses the GitHub CI;
 - adds `@vitest/coverage-v8` at the version of the installed Vitest, and a `@<app-name>/*` path
   alias.
+
+The templates follow the same rules as a hand-written application: a file loaded by an `import()`
+(page, routes, providers, search, slot component) has a default export, so that it is loaded with
+`() => import('./users.routes')` and no `.then`; a component with a template file lives in its own
+folder (`pages/user-list/user-list.page.{ts,html}`), a small template stays in `template:`.
+
+### Libraries
+
+`add-library.ts` wraps `@nx/angular:library`, replaces its example component and its README with the
+templates of `lib/_files/<templates>/` (plus `lib/_files/library/`, the ESLint config), and sets the
+tag and the import path. A library that already exists, generated with another application of the
+workspace, is left untouched.
+
+| Library                         | Import path              | Tag            | Content                                                                                                               |
+| ------------------------------- | ------------------------ | -------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `libs/platform`                 | `@libs/platform`         | `platform`     | configuration and environments, authentication and permissions, errors, pagination, toasts, translations, shell slots |
+| `libs/shell`                    | `@libs/shell`            | `shell`        | layout, navigation, breadcrumb, global search, forbidden and not found pages                                          |
+| `libs/modules/<id>/model`       | `@libs/<id>/model`       | `module-model` | schemas, error codes, permissions, slots: what the other modules may import                                           |
+| `libs/modules/<id>/data-access` | `@libs/<id>/data-access` | `module`       | the endpoints of the module                                                                                           |
+| `libs/modules/<id>/feature`     | `@libs/<id>/feature`     | `module`       | the descriptor (`<ID>_MODULE`), pages, search, error handler, translations                                            |
+
+The native modules are generated with every application (`add-modules.ts`), and the user removes the
+ones they do not need:
+
+- `users`: the users (list, detail, deletion); the back fills them from the token, nothing is
+  edited. The page of a user has a tab slot (`USER_DETAIL_TABS`);
+- `roles` (requires `users`): the roles, their permissions and inclusions, and a tab on the page of
+  a user to give them;
+- `notifications`: no page, a bell added to the top bar of the shell through the `SHELL_TOOLBAR`
+  slot of the platform, with the SignalR stream of the back.
+
+Their routes are the ones of the back (`/api/users`, `/api/roles`, `/api/notifications`), the
+paginated lists use `QUERY`. The preset enforces the layers: the module boundaries
+(`eslint.config.mjs`: `app` → `platform`, `shell`, `module`; `shell` → `platform`; `module` →
+`platform`, `module`, `module-model`) and dependency-cruiser (between modules, only their `model`;
+no `data-access` → `feature`; only `libs/platform/src/lib/config.ts` reads the environments). The
+generated workspace has no markdown documentation: the rules for the AI agents are published with
+the documentation site (`llms.txt`).
 
 The templates are opinionated and made to work with the .NET backend template
 [my-app_back](https://github.com/MGREMY/my-app_back) (BFF gateway, session, `/app/` path); the
@@ -55,30 +92,7 @@ copied to the build output like `generators.json`): `generators` for the code, `
 for the versions of the `@mgremy/*` packages (`alwaysAddToPackageJson: false`; the plugin itself is
 handled by `nx migrate`). The user page is
 [migrations.md](../../../apps/documentation/src/content/documentation/plugin/migrations.md): update
-it with each migration.
-
-| Migration             | Version | Implementation                                       |
-| --------------------- | ------- | ---------------------------------------------------- |
-| `0.26.0-generic-auth` | 0.26.0  | `src/migrations/0.26.0/generic-auth.ts` (and `lib/`) |
-
-`0.26.0-generic-auth` moves a workspace of 0.25 to the factories of `@mgremy/core`: the guards
-(`authGuard`, `notAuthGuard`, `hasRoleGuard` become `authenticatedGuard`, `anonymousGuard` and
-`authorizedGuard`, in `canMatch`), `hasRoles` (becomes `isAuthorized`), the application setup
-(`platform.ts`, `app.config.ts`, `main.ts`, environments, `config.json`, the dependency-cruiser rule
-and `@ngx-translate/http-loader`). It is written with ts-morph, one file per concern in
-`src/migrations/0.26.0/lib/`:
-
-- the files are parsed in memory (`source-files.ts`): the TypeScript files not ignored by git that
-  mention `@mgremy/core`, written back only when they changed;
-- each rewrite validates before it changes anything. What it cannot rewrite safely stays as it is
-  and is added to `Warnings` (file, line, what to do), logged with `logger.warn` at the end. Never
-  leave a half-rewritten construct: a route guard, a `hasRoles` call or a whole application (all its
-  files) is rewritten or not at all;
-- `application.ts` finds the applications through their `app.config.ts`, and the project holding
-  them through the Nx projects; the files of the 0.25 generator are rewritten from what the
-  generator wrote, so a changed shape ends in a warning;
-- a second run changes nothing. The default export formats the changed files (`formatFiles`), the
-  specs call `migrate()` to compare the code, formatted with prettier.
+it with each migration. There is none yet: 0.26 is the first version of the generated workspaces.
 
 To add a migration:
 
@@ -88,7 +102,8 @@ To add a migration:
 - write `src/migrations/<version>/<name>.ts`, with a default export
   `(tree: Tree) => void | Promise<void>`, and its specs next to it, run on a virtual tree
   (`createTreeWithEmptyWorkspace` from `@nx/devkit/testing`). Test helpers live in `*.testing.ts`
-  files, which the build leaves out;
+  files, which the build leaves out. A migration validates before it changes anything, warns about
+  what it cannot rewrite safely, and changes nothing on a second run;
 - document it on the user page.
 
 Users run them with `nx migrate @mgremy/plugin@<version>`, then `nx migrate --run-migrations`.
@@ -97,8 +112,8 @@ Users run them with `nx migrate @mgremy/plugin@<version>`, then `nx migrate --ru
 
 `preset.spec.ts` and `app.spec.ts` run the generators on a virtual tree
 (`createTreeWithEmptyWorkspace`) and check the files and the configuration they produce. The specs
-of a migration do the same with a workspace of the previous version: the files generated by 0.25 are
-fixtures (`generated-025.testing.ts`, copied from the templates of that release).
+of a migration do the same with a workspace of the previous version, whose generated files are
+fixtures.
 
 To try a generator or a migration for real, publish the packages to the local registry and create a
 workspace from it: the `app` generator installs the `@mgremy/*` packages from the registry, see
@@ -108,5 +123,10 @@ workspace from it: the `app` generator installs the `@mgremy/*` packages from th
 
 - The dependency versions written by the app generator are in `app.ts`: bump them with the ones of
   this repository.
-- `@nx/angular` exposes its generators through its `exports` map only: `add-angular-app.ts` imports
-  `@nx/angular/generators` and references its typings directly.
+- `@nx/angular` exposes its generators through its `exports` map only: import
+  `@nx/angular/generators`, never a deep path.
+- The HTML templates are not formatted by Prettier (`prettier.config.mjs`): their element names
+  carry `<%= prefix %>`. Format them by hand: one attribute per line, the `>` of the opening tag at
+  the end of its last attribute, the text on its own line, the closing tag on its own line.
+- A module template imports the others through `@libs/<id>/<part>`, never `@libs/modules/...`: the
+  `modules/` folder is not in the import path.

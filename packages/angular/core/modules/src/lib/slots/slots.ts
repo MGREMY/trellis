@@ -1,4 +1,5 @@
 import { byOrder } from '../by-order';
+import { Loader } from '../loader';
 import { ModuleRegistry } from '../registry/module-registry';
 
 import { Slot } from '@mgremy/core/models';
@@ -11,8 +12,8 @@ declare const contributionContext: unique symbol;
 export interface VisibleContribution<TContext extends object> {
   /** Translation key */
   readonly label: string;
-  /** Loads the component */
-  readonly component: () => Promise<Type<unknown>>;
+  /** Loads the component: the default export of the file, or the component itself */
+  readonly component: Loader<Type<unknown>>;
   /** Carries the type of the context; never set */
   readonly [contributionContext]?: (context: TContext) => TContext;
 }

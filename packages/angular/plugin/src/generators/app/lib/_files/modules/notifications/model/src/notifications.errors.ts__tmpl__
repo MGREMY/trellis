@@ -1,0 +1,5 @@
+/** Error codes of the module, the same as on the back */
+export const NotificationsErrors = {
+  NotFound: 'notifications.not_found',
+  UserRequired: 'notifications.user_required',
+} as const;

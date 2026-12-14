@@ -1,3 +1,4 @@
+import { load } from '../loader';
 import { APP_MODULES, AppModule } from './app-module';
 import { ModuleRegistry } from './module-registry';
 
@@ -46,12 +47,5 @@ async function load(
     loader = translations[fallback];
   }
 
-  return { [id]: unwrapDefault(await loader()) };
-}
-
-/** An `import()` of a JSON file gives its content as the default export. */
-function unwrapDefault(content: object): object {
-  return 'default' in content && typeof content.default === 'object' && content.default !== null
-    ? content.default
-    : content;
+  return { [id]: await load(loader) };
 }

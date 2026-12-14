@@ -13,7 +13,6 @@
   "dependencies": {
     "@nx/devkit": "24.1.0",
     "@nx/angular": "24.1.0",
-    "ts-morph": "^28.0.0",
     "tslib": "^2.3.0"
   },
   "generators": "./generators.json",

@@ -1,0 +1,104 @@
+import { FilterRequest, PaginationRequest, PaginationResponse, SortRequest } from './pagination.model';
+
+import { computed, linkedSignal, Signal, signal, WritableSignal } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { Observable } from 'rxjs';
+
+/** A list of the API loaded one page at a time, see `apiPaginated` */
+export interface ApiPaginated<T> {
+  /** Current page, starting at 1 */
+  readonly page: WritableSignal<number>;
+  readonly pageSize: WritableSignal<number>;
+  /** Sorted properties, in priority order */
+  readonly sort: WritableSignal<readonly SortRequest[]>;
+  readonly filters: WritableSignal<readonly FilterRequest[]>;
+  /** Items of the current page, empty while nothing is loaded or when loading failed */
+  readonly items: Signal<readonly T[]>;
+  /** Number of pages, 0 while nothing is loaded or when loading failed */
+  readonly totalPages: Signal<number>;
+  readonly isLoading: Signal<boolean>;
+  /** The loading error, `undefined` when there is none */
+  readonly error: Signal<unknown>;
+  /** Cycles the sort of a property: none, ascending, descending, none */
+  toggleSort(propertyName: string): void;
+  /** Loads the current page again */
+  reload(): void;
+}
+
+/** Options of `apiPaginated` */
+export interface ApiPaginatedOptions {
+  /**
+   * Filters always sent, before `filters`: what the list is about (the roles of a user). Read in a reactive context:
+   * the list goes back to the first page when they change
+   */
+  readonly where?: () => readonly FilterRequest[];
+}
+
+/**
+ * Creates a list following the pagination format of the API: it loads the page again whenever the page, its size,
+ * the sort or the filters change. Must run in an injection context.
+ *
+ * @param load - Loads a page, with the data-access of the module
+ * @param options - The filters always sent
+ * @returns The list, its state and its current page
+ *
+ * @example
+  protected readonly users = apiPaginated((request) => this._usersApi.list(request, this._onError));
+
+  protected readonly roles = apiPaginated((request) => this._rolesApi.list(request, this._onError), {
+    where: () => [
+      {
+        propertyName: 'users.userId',
+        filterOperator: FilterRequestOperator.Equal,
+        value: this.userId(),
+        filterLogic: FilterRequestLogic.And,
+      },
+    ],
+  });
+ */
+export function apiPaginated<T>(
+  load: (request: PaginationRequest) => Observable<PaginationResponse<T>>,
+  options: ApiPaginatedOptions = {}
+): ApiPaginated<T> {
+  const where = computed(() => options.where?.() ?? []);
+  // Another subject starts again from the first page
+  const page = linkedSignal({ source: where, computation: () => 1 });
+  const pageSize = signal(20);
+  const sort = signal<readonly SortRequest[]>([]);
+  const filters = signal<readonly FilterRequest[]>([]);
+
+  const response = rxResource({
+    params: (): PaginationRequest => ({
+      pageNumber: page(),
+      pageSize: pageSize(),
+      sortRequests: sort(),
+      filterRequests: [...where(), ...filters()],
+    }),
+    stream: ({ params }) => load(params),
+  });
+  // hasValue() is false in the error state, where value() would throw
+  const current = computed(() => (response.hasValue() ? response.value() : undefined));
+
+  return {
+    page,
+    pageSize,
+    sort,
+    filters,
+    items: computed(() => current()?.data ?? []),
+    totalPages: computed(() => current()?.totalPages ?? 0),
+    isLoading: response.isLoading,
+    error: response.error,
+    toggleSort: (propertyName) =>
+      sort.update((sorts) => {
+        const sorted = sorts.find((entry) => entry.propertyName === propertyName);
+
+        if (!sorted) return [...sorts, { propertyName, isDescending: false }];
+        if (!sorted.isDescending) {
+          return sorts.map((entry) => (entry === sorted ? { propertyName, isDescending: true } : entry));
+        }
+
+        return sorts.filter((entry) => entry !== sorted);
+      }),
+    reload: () => void response.reload(),
+  };
+}
