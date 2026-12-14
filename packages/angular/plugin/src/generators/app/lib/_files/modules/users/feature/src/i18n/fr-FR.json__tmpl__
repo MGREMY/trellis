@@ -22,5 +22,8 @@
     "not_found": "Cet utilisateur n'existe pas",
     "deleted": "Cet utilisateur a été supprimé",
     "last_superadmin": "C'est le dernier superadmin : donnez d'abord le rôle à quelqu'un d'autre"
+  },
+  "current_user": {
+    "title": "Utilisateur connecté"
   }
 }

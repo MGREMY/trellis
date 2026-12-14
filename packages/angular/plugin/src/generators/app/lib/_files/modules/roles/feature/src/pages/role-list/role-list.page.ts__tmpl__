@@ -34,7 +34,7 @@ export default class RoleListPage {
   private readonly _authorization = injectAuthorization();
   private readonly _onError = rolesErrorHandler();
 
-  protected readonly roles = apiPaginated((request) => this._rolesApi.list(request, this._onError));
+  protected readonly roles = apiPaginated((request) => this._rolesApi.get(request, this._onError));
 
   // mgTable does not accept a readonly array
   protected readonly rows = computed(() => [...this.roles.items()]);

@@ -34,7 +34,6 @@
           size="20"
           aria-hidden="true" />
       </button>
-      <span class="px-2 text-sm">{{ auth.user()?.name }}</span>
       <button
         mgButton
         type="button"

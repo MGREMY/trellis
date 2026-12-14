@@ -23,7 +23,7 @@ export class UsersApi {
   private readonly _url = `${injectConfig().apiUrl}/users`;
 
   /** One page of the users */
-  list(request: PaginationRequest, onError?: ApiErrorHandler<ApiError>): Observable<PaginationResponse<User>> {
+  get(request: PaginationRequest, onError?: ApiErrorHandler<ApiError>): Observable<PaginationResponse<User>> {
     return this._http
       .request('QUERY', this._url, { body: request, context: onApiError(onError) })
       .pipe(zParse(PaginationResponseSchema(UserSchema)));

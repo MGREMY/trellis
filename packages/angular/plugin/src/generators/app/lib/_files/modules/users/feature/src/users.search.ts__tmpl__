@@ -2,6 +2,7 @@ import { SearchContext, SearchProvider, SearchResult } from '@mgremy/core/module
 
 import { inject, Injectable } from '@angular/core';
 import { UsersApi } from '@libs/users/data-access';
+import { UsersPermissions } from '@libs/users/model';
 import { map, Observable } from 'rxjs';
 
 /** Searches the users with the `/search` endpoint of the module: the back chooses what matches */
@@ -10,6 +11,7 @@ export default class UsersSearchProvider implements SearchProvider {
   private readonly _api = inject(UsersApi);
 
   readonly label = 'users.nav.title';
+  readonly requirement = { permissions: UsersPermissions.Read };
 
   search(query: string, { scope }: SearchContext): Observable<SearchResult[]> {
     return (

@@ -1,0 +1,11 @@
+import { BreadcrumbResolver } from '@mgremy/core/modules';
+
+import { inject } from '@angular/core';
+import { <%= idClass %>Api } from '@libs/<%= id %>/data-access';
+import { map } from 'rxjs';
+
+/** Name of the <%= entityFile %> of the page. Silent when it fails: the page tells the user */
+export const <%= entityProperty %>NameBreadcrumb: BreadcrumbResolver = (route) =>
+  inject(<%= idClass %>Api)
+    .getById(route.params['<%= entityProperty %>Id'], () => 'handled')
+    .pipe(map(({ name }) => name));

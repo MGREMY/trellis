@@ -1,7 +1,7 @@
 import type { NormalizedOptions } from '../normalized-options';
 import { addLibrary } from './add-library';
 
-import { type Tree } from '@nx/devkit';
+import { joinPathFragments, type Tree } from '@nx/devkit';
 
 /** The modules that every application has: its users, their roles and their notifications */
 const NATIVE_MODULES = ['users', 'roles', 'notifications'];
@@ -19,7 +19,7 @@ export async function addModules(tree: Tree, options: NormalizedOptions) {
       await addLibrary(tree, options, {
         folder: `modules/${id}/${part}`,
         tag: part === 'model' ? 'module-model' : 'module',
-        templates: `modules/${id}/${part}`,
+        templates: joinPathFragments(__dirname, '_files', 'modules', id, part),
       });
     }
   }

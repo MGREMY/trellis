@@ -10,6 +10,11 @@
       "factory": "./src/generators/app/app",
       "schema": "./src/generators/app/schema.json",
       "description": "app generator"
+    },
+    "module": {
+      "factory": "./src/generators/module/module",
+      "schema": "./src/generators/module/schema.json",
+      "description": "module generator"
     }
   }
 }

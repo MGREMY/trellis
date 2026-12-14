@@ -1,0 +1,50 @@
+<h1 class="mb-4 text-2xl font-semibold">
+  {{ (<%= entityProperty %>Id() === undefined ? '<%= id %>.form.new_title' : '<%= id %>.form.edit_title') | translate }}
+</h1>
+
+@if (<%= entityProperty %>.isLoading()) {
+  <mg-loader />
+} @else if (<%= entityProperty %>.error()) {
+  <p role="alert">{{ '<%= id %>.errors.not_found' | translate }}</p>
+} @else {
+  <form
+    class="flex max-w-md flex-col gap-4"
+    novalidate
+    [formRoot]="<%= entityProperty %>Form">
+    <div mgFormField>
+      <span mgLabel>{{ '<%= id %>.fields.name' | translate }}</span>
+      <input
+        mgInput
+        [formField]="<%= entityProperty %>Form.name" />
+      <p
+        mgError
+        mgErrorValidator="required">
+        {{ 'validation.required' | translate }}
+      </p>
+      <p
+        mgError
+        mgErrorValidator="maxLength">
+        {{ 'validation.max_length' | translate: { maxLength } }}
+      </p>
+      <p
+        mgError
+        mgErrorValidator="nameTaken">
+        {{ '<%= id %>.errors.name_taken' | translate }}
+      </p>
+    </div>
+    <div class="flex gap-2">
+      <button
+        mgButton
+        variant="primary"
+        type="submit"
+        [disabled]="<%= entityProperty %>Form().submitting()">
+        {{ '<%= id %>.form.save' | translate }}
+      </button>
+      <a
+        mgButton
+        [routerLink]="backLink()">
+        {{ '<%= id %>.form.cancel' | translate }}
+      </a>
+    </div>
+  </form>
+}

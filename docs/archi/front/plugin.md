@@ -9,6 +9,7 @@
 | --------- | ------------------------------------------------- | ----------------------------------------------- |
 | `preset`  | `npx create-nx-workspace --preset=@mgremy/plugin` | `packages/angular/plugin/src/generators/preset` |
 | `app`     | `nx g @mgremy/plugin:app`                         | `packages/angular/plugin/src/generators/app`    |
+| `module`  | `nx g @mgremy/plugin:module <id> --app <app>`     | `packages/angular/plugin/src/generators/module` |
 
 Each generator is a main file (`preset.ts`, `app.ts`) calling one function per concern in `lib/`
 (`add-ci.ts`, `add-docker.ts`, `update-config.ts`...), with its templates in
@@ -83,6 +84,20 @@ the documentation site (`llms.txt`).
 The templates are opinionated and made to work with the .NET backend template
 [my-app_back](https://github.com/MGREMY/my-app_back) (BFF gateway, session, `/app/` path); the
 generated application follows the frontend template `my-app_front`: change them together.
+
+## Module
+
+Generates the three libraries of a module with the `addLibrary` of the application generator, from
+its own templates (`lib/_files/{model,data-access,feature}`), then declares it in the
+`app.config.ts` of the application (`register-module.ts`: the import, and the descriptor at the end
+of the list of `provideAppModules`; a list written another way is left with a warning).
+
+- The id is checked as on the back (lowercase words separated by dashes) and must not exist yet.
+- The templates read the names of the id (`idClass`, `idProperty`, `idConstant`) and of its singular
+  (`entityFile`, `entityClass`, `entityProperty`, `entityConstant`), and the prefix of the
+  application. The singular drops the plural (`ies` → `y`, a final `s`), or is the `entity` option.
+- The templates are the native modules made generic (a name, a creation date, a version): change
+  them together, the native modules being the reference.
 
 ## Migrations
 

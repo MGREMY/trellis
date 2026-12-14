@@ -1,0 +1,25 @@
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { UsersApi } from '@libs/users/data-access';
+
+/**
+ * Name of the signed-in user, in the top bar of the shell. Read from the back, which keeps it: the token only gives
+ * the name it had at sign-in.
+ */
+@Component({
+  selector: '<%= prefix %>-current-user',
+  template: `
+    @if (user.hasValue()) {
+      <span class="px-2 text-sm">{{ user.value().userName }}</span>
+    }
+  `,
+  // A slot renders it in the shell, outside of the services of the module
+  providers: [UsersApi],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export default class CurrentUser {
+  private readonly _usersApi = inject(UsersApi);
+
+  // Silent when it fails: the name is only a hint
+  protected readonly user = rxResource({ stream: () => this._usersApi.getMe(() => 'handled') });
+}

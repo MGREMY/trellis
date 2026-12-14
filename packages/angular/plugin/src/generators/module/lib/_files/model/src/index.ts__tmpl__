@@ -1,0 +1,3 @@
+export * from './<%= entityFile %>.model';
+export * from './<%= id %>.errors';
+export * from './<%= id %>.permissions';

@@ -1,0 +1,62 @@
+<div class="mb-4 flex items-center justify-between gap-2">
+  <h1 class="text-2xl font-semibold">{{ '<%= id %>.list.title' | translate }}</h1>
+  <div class="flex gap-2">
+    @if (canWrite()) {
+      <a
+        mgButton
+        variant="primary"
+        routerLink="new">
+        {{ '<%= id %>.list.new' | translate }}
+      </a>
+    }
+    <button
+      mgButton
+      type="button"
+      [disabled]="<%= idProperty %>.isLoading()"
+      (click)="<%= idProperty %>.reload()">
+      {{ 'table.refresh' | translate }}
+    </button>
+  </div>
+</div>
+
+<table
+  mgTable
+  [tableHeader]="header"
+  [tableBody]="body"
+  [data]="rows()"
+  [attr.aria-busy]="<%= idProperty %>.isLoading()">
+  <ng-template #header>
+    <tr mgTableHeader>
+      <th
+        <%= prefix %>SortHeader="name"
+        [list]="<%= idProperty %>">
+        {{ '<%= id %>.fields.name' | translate }}
+      </th>
+    </tr>
+  </ng-template>
+  <ng-template
+    #body
+    let-item>
+    <tr mgTableBody>
+      <td>
+        <a
+          class="underline"
+          [routerLink]="['/<%= id %>', item.id]">
+          {{ item.name }}
+        </a>
+      </td>
+    </tr>
+  </ng-template>
+</table>
+
+@if (<%= idProperty %>.isLoading()) {
+  <mg-loader />
+} @else if (<%= idProperty %>.error()) {
+  <p role="alert">{{ 'table.failed' | translate }}</p>
+} @else if (rows().length === 0) {
+  <p>{{ 'table.empty' | translate }}</p>
+}
+
+<<%= prefix %>-pager
+  class="mt-4 block"
+  [list]="<%= idProperty %>" />

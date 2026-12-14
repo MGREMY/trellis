@@ -64,7 +64,7 @@ export default class UserRolesTab {
   /** `false`: the roles of the user; `true`: the ones it does not have */
   protected readonly showUnassigned = signal(false);
 
-  protected readonly roles = apiPaginated((request) => this._rolesApi.list(request, this._onError), {
+  protected readonly roles = apiPaginated((request) => this._rolesApi.get(request, this._onError), {
     where: () => [
       {
         propertyName: this.showUnassigned() ? 'users.$none.userId' : 'users.userId',

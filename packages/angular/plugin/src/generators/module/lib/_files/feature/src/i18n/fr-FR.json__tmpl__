@@ -1,0 +1,31 @@
+{
+  "nav": {
+    "title": "<%= idClass %>"
+  },
+  "list": {
+    "title": "<%= idClass %>",
+    "new": "Nouveau"
+  },
+  "fields": {
+    "name": "Nom",
+    "created_at": "Créé le"
+  },
+  "detail": {
+    "rename": "Renommer",
+    "delete": "Supprimer",
+    "delete_title": "Supprimer « {{ name }} » ?",
+    "delete_text": "C'est définitif.",
+    "deleted": "Supprimé"
+  },
+  "form": {
+    "new_title": "Nouveau",
+    "edit_title": "Renommer",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "saved": "« {{ name }} » est enregistré"
+  },
+  "errors": {
+    "not_found": "Cet élément n'existe pas",
+    "name_taken": "Un autre élément porte déjà ce nom"
+  }
+}

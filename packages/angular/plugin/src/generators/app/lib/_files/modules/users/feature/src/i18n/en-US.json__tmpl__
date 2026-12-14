@@ -22,5 +22,8 @@
     "not_found": "This user does not exist",
     "deleted": "This user has been deleted",
     "last_superadmin": "This is the last superadmin: give the role to someone else first"
+  },
+  "current_user": {
+    "title": "Signed-in user"
   }
 }

@@ -1,5 +1,3 @@
-import type { NormalizedOptions } from '../normalized-options';
-
 import { libraryGenerator, UnitTestRunner } from '@nx/angular/generators';
 import { generateFiles, joinPathFragments, offsetFromRoot, type Tree } from '@nx/devkit';
 
@@ -9,8 +7,13 @@ export interface Library {
   readonly folder: string;
   /** Tag read by the module boundaries rule */
   readonly tag: 'platform' | 'shell' | 'module' | 'module-model';
-  /** Folder of its templates, under _files */
+  /** Folder of its templates, an absolute path */
   readonly templates: string;
+}
+
+/** Values read by the templates: the selector prefix at least, and any other name they use */
+export interface LibraryOptions {
+  readonly prefix: string;
 }
 
 /**
@@ -18,10 +21,10 @@ export interface Library {
  * generated with another application of the workspace, is left untouched.
  *
  * @param tree The file tree of the workspace.
- * @param options The normalized generator options.
+ * @param options The values read by the templates.
  * @param library The library to generate.
  */
-export async function addLibrary(tree: Tree, options: NormalizedOptions, library: Library) {
+export async function addLibrary(tree: Tree, options: LibraryOptions, library: Library) {
   const directory = joinPathFragments('libs', library.folder);
   if (tree.exists(directory)) return;
 
@@ -50,7 +53,7 @@ export async function addLibrary(tree: Tree, options: NormalizedOptions, library
     ...options,
     offset: offsetFromRoot(directory),
   });
-  generateFiles(tree, joinPathFragments(__dirname, '_files', library.templates), directory, {
+  generateFiles(tree, library.templates, directory, {
     tmpl: '',
     ...options,
   });

@@ -1,0 +1,20 @@
+import { AppModule } from '@mgremy/core/modules';
+
+import { heroSquares2x2 } from '@ng-icons/heroicons/outline';
+
+import type { AppRequirement } from '@libs/platform';
+import { <%= idClass %>Permissions } from '@libs/<%= id %>/model';
+
+/** Descriptor of the module, in the main bundle: everything else goes through an `import()` */
+export const <%= idConstant %>_MODULE: AppModule<AppRequirement> = {
+  id: '<%= id %>',
+  requirement: { permissions: <%= idClass %>Permissions.Read },
+  providers: () => import('./<%= id %>.providers'),
+  routes: () => import('./<%= id %>.routes'),
+  nav: [{ label: '<%= id %>.nav.title', path: '<%= id %>', icon: heroSquares2x2, section: 'content' }],
+  translations: {
+    'en-US': () => import('./i18n/en-US.json'),
+    'fr-FR': () => import('./i18n/fr-FR.json'),
+  },
+  search: () => import('./<%= id %>.search'),
+};

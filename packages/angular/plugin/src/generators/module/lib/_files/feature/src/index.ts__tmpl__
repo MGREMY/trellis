@@ -1,0 +1,1 @@
+export { <%= idConstant %>_MODULE } from './module';

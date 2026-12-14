@@ -15,7 +15,7 @@ export class NotificationsApi {
   private readonly _url = `${injectConfig().apiUrl}/notifications`;
 
   /** The latest notifications of the user */
-  list(onError?: ApiErrorHandler<ApiError>): Observable<StoredNotification[]> {
+  get(onError?: ApiErrorHandler<ApiError>): Observable<StoredNotification[]> {
     return this._http
       .get(this._url, { context: onApiError(onError) })
       .pipe(zParse(z.array(StoredNotificationSchema)));

@@ -67,7 +67,7 @@ export class NotificationCenter {
   private _loadStored(): void {
     this._api
       // The bell shows the failure itself
-      .list(() => 'handled')
+      .get(() => 'handled')
       .pipe(takeUntilDestroyed(this._destroyRef))
       .subscribe({
         next: (notifications) => {

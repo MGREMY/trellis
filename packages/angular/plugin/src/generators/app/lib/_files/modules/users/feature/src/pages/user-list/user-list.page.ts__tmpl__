@@ -34,7 +34,7 @@ export default class UserListPage {
   private readonly _usersApi = inject(UsersApi);
   private readonly _onError = usersErrorHandler();
 
-  protected readonly users = apiPaginated((request) => this._usersApi.list(request, this._onError));
+  protected readonly users = apiPaginated((request) => this._usersApi.get(request, this._onError));
 
   // mgTable does not accept a readonly array
   protected readonly rows = computed(() => [...this.users.items()]);

@@ -23,7 +23,7 @@ export class RolesApi {
   private readonly _url = `${injectConfig().apiUrl}/roles`;
 
   /** One page of the roles */
-  list(request: PaginationRequest, onError?: ApiErrorHandler<ApiError>): Observable<PaginationResponse<Role>> {
+  get(request: PaginationRequest, onError?: ApiErrorHandler<ApiError>): Observable<PaginationResponse<Role>> {
     return this._http
       .request('QUERY', this._url, { body: request, context: onApiError(onError) })
       .pipe(zParse(PaginationResponseSchema(RoleSchema)));

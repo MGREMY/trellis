@@ -1,17 +1,35 @@
-import { AppModule } from '@mgremy/core/modules';
+import { AppModule, contribute } from '@mgremy/core/modules';
 
 import { heroUsers } from '@ng-icons/heroicons/outline';
 
+import { AppRequirement, SHELL_TOOLBAR } from '@libs/platform';
 import { UsersPermissions } from '@libs/users/model';
-import type { AppRequirement } from '@libs/platform';
 
-/** Descriptor of the module, in the main bundle: everything else goes through an `import()` */
+/**
+ * Descriptor of the module, in the main bundle: everything else goes through an `import()`. No requirement on the
+ * whole module: every user sees their own name in the top bar, only the readers see the users.
+ */
 export const USERS_MODULE: AppModule<AppRequirement> = {
   id: 'users',
-  requirement: { permissions: UsersPermissions.Read },
   providers: () => import('./users.providers'),
   routes: () => import('./users.routes'),
-  nav: [{ label: 'users.nav.title', path: 'users', icon: heroUsers, section: 'admin', order: 10 }],
+  nav: [
+    {
+      label: 'users.nav.title',
+      path: 'users',
+      icon: heroUsers,
+      section: 'admin',
+      order: 10,
+      requirement: { permissions: UsersPermissions.Read },
+    },
+  ],
+  slots: [
+    contribute(SHELL_TOOLBAR, {
+      label: 'users.current_user.title',
+      order: 100,
+      component: () => import('./current-user/current-user'),
+    }),
+  ],
   translations: {
     'en-US': () => import('./i18n/en-US.json'),
     'fr-FR': () => import('./i18n/fr-FR.json'),

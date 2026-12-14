@@ -1,0 +1,45 @@
+import { <%= idProperty %>ErrorHandler } from '../../<%= id %>.error-handler';
+
+import { MgLoader } from '@mgremy/ng-primitives-extended/loader';
+import { MgTable, MgTableBody, MgTableHeader } from '@mgremy/ng-primitives-extended/table';
+import { MgButton } from '@mgremy/ng-primitives/button';
+
+import { TranslatePipe } from '@ngx-translate/core';
+
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { apiPaginated, injectAuthorization, Pager, SortHeader } from '@libs/platform';
+import { <%= idClass %>Api } from '@libs/<%= id %>/data-access';
+import { <%= idClass %>Permissions } from '@libs/<%= id %>/model';
+
+/** The <%= id %>, one page at a time */
+@Component({
+  selector: '<%= prefix %>-<%= entityFile %>-list-page',
+  imports: [
+    MgButton,
+    MgLoader,
+    MgTable,
+    MgTableBody,
+    MgTableHeader,
+    Pager,
+    RouterLink,
+    SortHeader,
+    TranslatePipe,
+  ],
+  templateUrl: './<%= entityFile %>-list.page.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export default class <%= entityClass %>ListPage {
+  private readonly _api = inject(<%= idClass %>Api);
+  private readonly _authorization = injectAuthorization();
+  private readonly _onError = <%= idProperty %>ErrorHandler();
+
+  protected readonly <%= idProperty %> = apiPaginated((request) => this._api.get(request, this._onError));
+
+  // mgTable does not accept a readonly array
+  protected readonly rows = computed(() => [...this.<%= idProperty %>.items()]);
+
+  protected readonly canWrite = computed(() =>
+    this._authorization.isAuthorized({ permissions: <%= idClass %>Permissions.Write })
+  );
+}

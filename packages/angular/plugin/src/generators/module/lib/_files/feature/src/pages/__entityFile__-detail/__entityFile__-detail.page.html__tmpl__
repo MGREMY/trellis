@@ -1,0 +1,59 @@
+@if (<%= entityProperty %>.hasValue()) {
+  @let current = <%= entityProperty %>.value();
+
+  <div class="mb-4 flex items-center justify-between gap-2">
+    <h1 class="text-2xl font-semibold">{{ current.name }}</h1>
+    @if (canWrite()) {
+      <div class="flex gap-2">
+        <a
+          mgButton
+          routerLink="edit">
+          {{ '<%= id %>.detail.rename' | translate }}
+        </a>
+        <button
+          mgButton
+          variant="danger"
+          type="button"
+          [mgDialogTrigger]="confirmDelete">
+          {{ '<%= id %>.detail.delete' | translate }}
+        </button>
+      </div>
+    }
+  </div>
+
+  <dl class="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1">
+    <dt class="font-semibold">{{ '<%= id %>.fields.created_at' | translate }}</dt>
+    <dd>{{ current.createdAt | localizedDate: 'longDate' }}</dd>
+  </dl>
+
+  <ng-template
+    #confirmDelete
+    let-close="close">
+    <div mgDialogOverlay>
+      <div mgDialog>
+        <h2 mgDialogTitle>{{ '<%= id %>.detail.delete_title' | translate: { name: current.name } }}</h2>
+        <p mgDialogDescription>{{ '<%= id %>.detail.delete_text' | translate }}</p>
+        <div class="mt-4 flex items-center justify-end gap-2">
+          <button
+            mgButton
+            type="button"
+            (click)="close()">
+            {{ '<%= id %>.form.cancel' | translate }}
+          </button>
+          <button
+            mgButton
+            variant="danger"
+            type="button"
+            [disabled]="deleting()"
+            (click)="delete(close)">
+            {{ '<%= id %>.detail.delete' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+} @else if (<%= entityProperty %>.isLoading()) {
+  <mg-loader />
+} @else {
+  <p role="alert">{{ '<%= id %>.errors.not_found' | translate }}</p>
+}
