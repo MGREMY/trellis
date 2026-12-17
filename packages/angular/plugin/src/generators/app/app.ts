@@ -64,7 +64,7 @@ export async function appGenerator(tree: Tree, options: AppGeneratorSchema) {
         postcss: '^8.5.0',
 
         /* mgremy */
-        'ng-primitives': '^0.131.2',
+        'ng-primitives': '^0.132.0',
         '@mgremy/core': mgremyVersion,
         '@mgremy/styles': mgremyVersion,
         '@mgremy/ng-primitives': mgremyVersion,
