@@ -1,5 +1,3 @@
-import type { NormalizedOptions } from '../normalized-options';
-
 import { type Tree } from '@nx/devkit';
 
 const PNPM_WORKSPACE = 'pnpm-workspace.yaml';
@@ -26,7 +24,7 @@ const unquote = (name: string) => name.replace(/^['"]|['"]$/g, '');
  * Writes the `allowBuilds` block of pnpm-workspace.yaml. An existing block is completed: a choice already made
  * (`true` / `false`) is kept, a pending one (pnpm writes `set this to true or false`) is denied.
  */
-export function addPnpmConfig(tree: Tree, options: NormalizedOptions) {
+export function addPnpmConfig(tree: Tree) {
   const lines = (tree.read(PNPM_WORKSPACE, 'utf-8') ?? '').split('\n');
   const start = lines.findIndex((line) => /^allowBuilds:\s*$/.test(line));
 

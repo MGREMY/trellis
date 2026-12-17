@@ -6,7 +6,7 @@ import { createTreeWithEmptyWorkspace } from '@nx/devkit/testing';
 
 describe('preset generator', () => {
   let tree: Tree;
-  const options: PresetGeneratorSchema = { ci: 'github' };
+  const options: PresetGeneratorSchema = { pipeline: 'github' };
 
   beforeEach(async () => {
     tree = createTreeWithEmptyWorkspace({
@@ -108,6 +108,14 @@ describe('preset generator', () => {
     expect(tree.exists(joinPathFragments('.github', 'workflows', 'pull_request.yml'))).toBeTruthy();
     expect(tree.exists(joinPathFragments('.github', 'workflows', 'reusable_codecov.yml'))).toBeTruthy();
     expect(tree.read('codecov.yml', 'utf-8')).toContain('carryforward: true');
+  });
+
+  it('should not add the ci without a pipeline', async () => {
+    tree = createTreeWithEmptyWorkspace({ layout: 'apps-libs' });
+    await presetGenerator(tree, { pipeline: 'none' });
+
+    expect(tree.exists('.github')).toBeFalsy();
+    expect(tree.exists('codecov.yml')).toBeFalsy();
   });
 
   it('should report the test coverage in Cobertura', async () => {

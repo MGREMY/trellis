@@ -3,16 +3,9 @@ import { addCi } from './lib/add-ci';
 import { addFiles } from './lib/add-files';
 import { addPnpmConfig } from './lib/add-pnpm-config';
 import { updateConfig } from './lib/update-config';
-import type { NormalizedOptions } from './normalized-options';
 import type { PresetGeneratorSchema } from './schema';
 
 import { formatFiles, GeneratorCallback, runTasksInSerial, type Tree } from '@nx/devkit';
-
-function normalizeOptions(schema: PresetGeneratorSchema): NormalizedOptions {
-  return {
-    ci: schema.ci,
-  };
-}
 
 /**
  * Generates a new Nx workspace configured for @mgremy Angular applications.
@@ -23,14 +16,13 @@ function normalizeOptions(schema: PresetGeneratorSchema): NormalizedOptions {
  */
 export async function presetGenerator(tree: Tree, options: PresetGeneratorSchema) {
   const tasks: GeneratorCallback[] = [];
-  const normalizedOptions = normalizeOptions(options);
 
-  addFiles(tree, normalizedOptions);
-  addPnpmConfig(tree, normalizedOptions);
-  tasks.push(updateConfig(tree, normalizedOptions));
+  addFiles(tree);
+  addPnpmConfig(tree);
+  tasks.push(updateConfig(tree));
 
-  if (normalizedOptions.ci !== 'none') {
-    addCi(tree, normalizedOptions);
+  if (options.pipeline !== 'none') {
+    addCi(tree);
   }
 
   await formatFiles(tree);
@@ -41,5 +33,3 @@ export async function presetGenerator(tree: Tree, options: PresetGeneratorSchema
 }
 
 export default presetGenerator;
-
-export type { NormalizedOptions } from './normalized-options';

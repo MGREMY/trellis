@@ -21,7 +21,7 @@ export function addDocker(tree: Tree, options: NormalizedOptions) {
     outputPath,
   });
 
-  // The image workflow is only added to workspaces using GitHub Actions (preset with `ci: github`)
+  // The image workflow is only added to workspaces using GitHub Actions (preset with `pipeline: github`)
   if (tree.exists(joinPathFragments('.github', 'workflows'))) {
     generateFiles(tree, joinPathFragments(__dirname, '_files', 'add-docker-ci'), `.`, {
       tmpl: '',

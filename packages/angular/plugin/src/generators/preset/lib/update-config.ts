@@ -1,5 +1,3 @@
-import type { NormalizedOptions } from '../normalized-options';
-
 import {
   addDependenciesToPackageJson,
   GeneratorCallback,
@@ -14,10 +12,9 @@ import {
  * Updates the Nx configuration and the dependencies of the workspace.
  *
  * @param tree The file tree of the workspace.
- * @param options The normalized generator options.
  * @returns A callback that installs the dependencies.
  */
-export function updateConfig(tree: Tree, options: NormalizedOptions): GeneratorCallback {
+export function updateConfig(tree: Tree): GeneratorCallback {
   const nxJson = readNxJson(tree) ?? {};
   const plugins = (nxJson.plugins ?? []).filter(
     (plugin) => (typeof plugin === 'string' ? plugin : plugin.plugin) !== '@nx/playwright/plugin'

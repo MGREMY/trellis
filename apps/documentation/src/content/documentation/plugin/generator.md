@@ -32,9 +32,9 @@ The workspace comes with:
 
 ### Options
 
-| Option | Values             | Default  | Description                       |
-| ------ | ------------------ | -------- | --------------------------------- |
-| `ci`   | `github` \| `none` | `github` | Adds the GitHub Actions workflows |
+| Option     | Values             | Default  | Description                       |
+| ---------- | ------------------ | -------- | --------------------------------- |
+| `pipeline` | `github` \| `none` | `github` | Adds the GitHub Actions workflows |
 
 With `github`, the pull request workflow lints, tests and builds the affected projects. The coverage
 is uploaded to [Codecov](https://codecov.io) once the `CODECOV_ENABLED` repository variable is set

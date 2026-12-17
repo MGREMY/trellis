@@ -20,9 +20,12 @@ Each generator is a main file (`preset.ts`, `app.ts`) calling one function per c
 
 Creates a pnpm Nx workspace with `apps/` and `libs/`, the target defaults (lint, test with coverage,
 build), ESLint, Prettier, commitlint, Husky and lint-staged, dependency-cruiser (`lint:deps`) and
-the pnpm configuration. With `ci: github` (default), it adds the pull request workflow and the
+the pnpm configuration. With `pipeline: github` (default), it adds the pull request workflow and the
 opt-in Codecov upload, the same as this repository
 ([ci-and-release.md](../common/ci-and-release.md)).
+
+The option is not named `ci`: `create-nx-workspace` uses that name as an alias of `nxCloud`, and
+passes its value to the preset.
 
 ## Application
 

@@ -4,7 +4,7 @@
   "title": "Preset",
   "type": "object",
   "properties": {
-    "ci": {
+    "pipeline": {
       "type": "string",
       "enum": ["github", "none"],
       "default": "github",
