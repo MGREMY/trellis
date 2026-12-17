@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="..\MyApp.Domain.Models\MyApp.Domain.Models.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- ISpecification, And / Or / Not and Spec(): this project only holds the specifications of the entities -->
+        <PackageReference Include="MGremy.Specifications"/>
+    </ItemGroup>
+
+</Project>

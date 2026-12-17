@@ -1,0 +1,36 @@
+<Project>
+
+    <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))"/>
+
+    <!-- Test code is never packed and needs no XML documentation (CS1591 only applies to the packages) -->
+    <PropertyGroup>
+        <IsPackable>false</IsPackable>
+        <IsPublishable>false</IsPublishable>
+        <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    </PropertyGroup>
+
+    <!-- Test projects (*.Tests): xUnit v3 on Microsoft.Testing.Platform v2, run by "dotnet test" (see global.json) -->
+    <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
+        <OutputType>Exe</OutputType>
+        <IsTestProject>true</IsTestProject>
+    </PropertyGroup>
+
+    <ItemGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
+        <PackageReference Include="xunit.v3"/>
+        <PackageReference Include="Microsoft.Testing.Platform"/>
+        <PackageReference Include="Microsoft.Testing.Extensions.TrxReport"/>
+        <PackageReference Include="coverlet.MTP"/>
+        <PackageReference Include="Shouldly"/>
+        <PackageReference Include="NSubstitute"/>
+
+        <ProjectReference Include="$(MSBuildThisFileDirectory)MGremy.Tests.Shared/MGremy.Tests.Shared.csproj"/>
+
+        <Using Include="Xunit"/>
+        <Using Include="Shouldly"/>
+        <Using Include="MGremy.Tests.Shared.Categories"/>
+
+        <!-- coverlet.MTP settings (authoritative include, see testconfig.json) -->
+        <None Include="$(MSBuildThisFileDirectory)testconfig.json" Link="testconfig.json" CopyToOutputDirectory="PreserveNewest"/>
+    </ItemGroup>
+
+</Project>

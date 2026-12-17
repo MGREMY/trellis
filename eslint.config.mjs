@@ -43,6 +43,8 @@ export default [
             { sourceTag: 'ui', onlyDependOnLibsWithTags: ['ui'] },
             { sourceTag: 'core', onlyDependOnLibsWithTags: ['core'] },
             { sourceTag: 'tooling', onlyDependOnLibsWithTags: ['tooling'] },
+            // .NET projects (@nx/dotnet, NxTag items in packages/dotnet/Directory.Build.props)
+            { sourceTag: 'dotnet', onlyDependOnLibsWithTags: ['dotnet'] },
           ],
         },
       ],

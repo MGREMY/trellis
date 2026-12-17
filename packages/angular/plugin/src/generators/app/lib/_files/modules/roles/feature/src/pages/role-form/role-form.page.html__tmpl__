@@ -1,0 +1,50 @@
+<h1 class="mb-4 text-2xl font-semibold">
+  {{ (roleId() === undefined ? 'roles.form.new_title' : 'roles.form.edit_title') | translate }}
+</h1>
+
+@if (role.isLoading()) {
+  <mg-loader />
+} @else if (role.error()) {
+  <p role="alert">{{ 'roles.errors.not_found' | translate }}</p>
+} @else {
+  <form
+    class="flex max-w-md flex-col gap-4"
+    novalidate
+    [formRoot]="roleForm">
+    <div mgFormField>
+      <span mgLabel>{{ 'roles.fields.name' | translate }}</span>
+      <input
+        mgInput
+        [formField]="roleForm.name" />
+      <p
+        mgError
+        mgErrorValidator="required">
+        {{ 'validation.required' | translate }}
+      </p>
+      <p
+        mgError
+        mgErrorValidator="maxLength">
+        {{ 'validation.max_length' | translate: { maxLength } }}
+      </p>
+      <p
+        mgError
+        mgErrorValidator="nameTaken">
+        {{ 'roles.errors.name_taken' | translate }}
+      </p>
+    </div>
+    <div class="flex gap-2">
+      <button
+        mgButton
+        variant="primary"
+        type="submit"
+        [disabled]="roleForm().submitting()">
+        {{ 'roles.form.save' | translate }}
+      </button>
+      <a
+        mgButton
+        [routerLink]="backLink()">
+        {{ 'roles.form.cancel' | translate }}
+      </a>
+    </div>
+  </form>
+}

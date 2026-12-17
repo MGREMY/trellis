@@ -1,0 +1,53 @@
+import { ApiErrorHandler, onApiError } from '@mgremy/core';
+import { zParse } from '@mgremy/core/utils';
+
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { User, UserSchema } from '@libs/users/model';
+import {
+  ApiError,
+  injectConfig,
+  PaginationRequest,
+  PaginationResponse,
+  PaginationResponseSchema,
+  SearchItem,
+  SearchItemSchema,
+} from '@libs/platform';
+import * as z from 'zod';
+import { Observable } from 'rxjs';
+
+/** Endpoints of the module. Each call receives the function handling its errors */
+@Injectable()
+export class UsersApi {
+  private readonly _http = inject(HttpClient);
+  private readonly _url = `${injectConfig().apiUrl}/users`;
+
+  /** One page of the users */
+  get(request: PaginationRequest, onError?: ApiErrorHandler<ApiError>): Observable<PaginationResponse<User>> {
+    return this._http
+      .request('QUERY', this._url, { body: request, context: onApiError(onError) })
+      .pipe(zParse(PaginationResponseSchema(UserSchema)));
+  }
+
+  /** Users matching a text, chosen by the back */
+  search(query: string, take: number, onError?: ApiErrorHandler<ApiError>): Observable<SearchItem[]> {
+    return this._http
+      .get(`${this._url}/search`, { params: { q: query, take }, context: onApiError(onError) })
+      .pipe(zParse(z.array(SearchItemSchema)));
+  }
+
+  /** The signed-in user */
+  getMe(onError?: ApiErrorHandler<ApiError>): Observable<User> {
+    return this._http.get(`${this._url}/me`, { context: onApiError(onError) }).pipe(zParse(UserSchema));
+  }
+
+  /** One user */
+  getById(id: string, onError?: ApiErrorHandler<ApiError>): Observable<User> {
+    return this._http.get(`${this._url}/${id}`, { context: onApiError(onError) }).pipe(zParse(UserSchema));
+  }
+
+  /** Deletes a user */
+  delete(id: string, onError?: ApiErrorHandler<ApiError>): Observable<unknown> {
+    return this._http.delete(`${this._url}/${id}`, { context: onApiError(onError) });
+  }
+}

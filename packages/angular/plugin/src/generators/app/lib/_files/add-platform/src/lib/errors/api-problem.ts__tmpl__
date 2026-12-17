@@ -1,0 +1,36 @@
+import { ProblemDetailsSchema } from '@mgremy/core/models';
+
+import * as z from 'zod';
+
+const ErrorParamsSchema = z.record(
+  z.string(),
+  z.union([z.string(), z.number(), z.boolean(), z.null()])
+);
+
+/** Schema of one invalid value of a request */
+export const FieldErrorSchema = z.object({
+  /** JSON pointer of the value in the body of the request (`/name`), empty for the whole body */
+  pointer: z.string(),
+  code: z.string(),
+  /** Values of the broken rule, such as its limits (`maxLength`) */
+  params: ErrorParamsSchema.nullish(),
+});
+
+/** One invalid value of a request */
+export type FieldError = z.output<typeof FieldErrorSchema>;
+
+/** Schema of the errors of the API: RFC 9457 problems with a stable code, never a text to display */
+export const ApiProblemSchema = ProblemDetailsSchema.extend({
+  /** Code of the platform (`not_found`) or of a module (`users.not_found`) */
+  code: z.string().nullish(),
+  params: ErrorParamsSchema.nullish(),
+  /** The invalid values, with the code `validation_failed` */
+  errors: z.array(FieldErrorSchema).nullish(),
+  traceId: z.string().nullish(),
+});
+
+/** An error of the API */
+export type ApiProblem = z.output<typeof ApiProblemSchema>;
+
+/** What the error handlers receive: a problem, or `offline` when the server cannot be reached */
+export type ApiError = ApiProblem | { kind: 'offline' };

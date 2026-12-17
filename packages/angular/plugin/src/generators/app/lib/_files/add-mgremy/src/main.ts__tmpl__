@@ -1,0 +1,23 @@
+import { App } from './app/app';
+import { appConfig } from './app/app.config';
+
+import { bootstrapApplication } from '@angular/platform-browser';
+import { loadConfig, provideConfig } from '@libs/platform';
+
+loadConfig()
+  .then((config) =>
+    bootstrapApplication(App, {
+      ...appConfig,
+      providers: [...appConfig.providers, provideConfig(config)],
+    })
+  )
+  .catch((err: unknown) => {
+    console.error(err);
+
+    // Without configuration (or if the bootstrap failed) nothing can be rendered: show a minimal message
+    const message = document.createElement('p');
+    message.setAttribute('role', 'alert');
+    message.className = 'p-4 text-red-700';
+    message.textContent = 'The application could not be started. Please try again later.';
+    document.body.replaceChildren(message);
+  });

@@ -1,0 +1,29 @@
+{
+  "nav": {
+    "title": "Users"
+  },
+  "list": {
+    "title": "Users"
+  },
+  "fields": {
+    "user_name": "Name",
+    "email": "Email",
+    "created_at": "Created on"
+  },
+  "detail": {
+    "overview": "Overview",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "delete_title": "Delete “{{ name }}”?",
+    "delete_text": "The user loses every access. This cannot be undone.",
+    "deleted": "The user has been deleted"
+  },
+  "errors": {
+    "not_found": "This user does not exist",
+    "deleted": "This user has been deleted",
+    "last_superadmin": "This is the last superadmin: give the role to someone else first"
+  },
+  "current_user": {
+    "title": "Signed-in user"
+  }
+}

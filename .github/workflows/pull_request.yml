@@ -13,9 +13,15 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# The test jobs reuse the build of the job "main", through the Nx cache. By default it is out of the workspace, and its
+# database is named after the machine: another runner would not find it
+env:
+  NX_CACHE_DIRECTORY: .nx/cache
+  NX_DB_NAME: ci
+
 jobs:
   main:
-    name: Format, lint, test & build the code
+    name: Format, lint & build the code
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -39,8 +45,22 @@ jobs:
           node-version-file: .nvmrc
           cache: 'pnpm'
 
+      # SDK read from global.json (Microsoft.Testing.Platform runner)
+      - name: Install .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      # The inferred .NET targets run with --no-restore
+      - name: Restore the .NET projects
+        run: dotnet restore MGremy.slnx
+
+      # NX_BASE / NX_HEAD: the base of the pull request, or on main the last commit with a successful run
+      - name: Set the affected base and head
+        uses: nrwl/nx-set-shas@v5
 
       - name: Check formatting
         run: pnpm run format:check
@@ -52,29 +72,143 @@ jobs:
       - name: Sync
         run: pnpm exec nx sync
 
+      - name: Lint & build the code
+        run: pnpm exec nx affected -t lint typecheck build
+
+      - name: Keep the build for the tests
+        uses: actions/cache/save@v4
+        with:
+          path: .nx
+          key: nx-${{ github.run_id }}
+
+  test-angular:
+    name: Test the Angular code
+    needs: main
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # nx-set-shas looks for the last successful run on main
+      actions: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Version read from the "packageManager" field of package.json
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - name: Install NodeJS
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: 'pnpm'
+
+      # SDK read from global.json (Microsoft.Testing.Platform runner)
+      - name: Install .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The inferred .NET targets run with --no-restore
+      - name: Restore the .NET projects
+        run: dotnet restore MGremy.slnx
+
       # NX_BASE / NX_HEAD: the base of the pull request, or on main the last commit with a successful run
       - name: Set the affected base and head
         uses: nrwl/nx-set-shas@v5
 
-      - name: Lint & build the code
-        run: pnpm exec nx affected -t lint typecheck build
+      - name: Get the build
+        uses: actions/cache/restore@v4
+        with:
+          path: .nx
+          key: nx-${{ github.run_id }}
 
-      # Coverage settings are in the vite.config.mts of each project; reports land in coverage/
-      - name: Test the code
-        run: pnpm exec nx affected -t test --coverage
+      # Coverage settings in the vite.config.mts of each project, reports in coverage/packages/angular/
+      - name: Test the Angular code
+        run: pnpm exec nx affected -t test --coverage --exclude='tag:dotnet'
 
       - name: Upload coverage
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: coverage
+          name: coverage-angular
+          path: coverage
+          if-no-files-found: ignore
+
+  test-dotnet:
+    name: Test the .NET code
+    needs: main
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # nx-set-shas looks for the last successful run on main
+      actions: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Version read from the "packageManager" field of package.json
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - name: Install NodeJS
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: 'pnpm'
+
+      # SDK read from global.json (Microsoft.Testing.Platform runner)
+      - name: Install .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # The inferred .NET targets run with --no-restore
+      - name: Restore the .NET projects
+        run: dotnet restore MGremy.slnx
+
+      # NX_BASE / NX_HEAD: the base of the pull request, or on main the last commit with a successful run
+      - name: Set the affected base and head
+        uses: nrwl/nx-set-shas@v5
+
+      - name: Get the build
+        uses: actions/cache/restore@v4
+        with:
+          path: .nx
+          key: nx-${{ github.run_id }}
+
+      # coverlet.MTP always collects the coverage (test target options in nx.json), reports in coverage/packages/dotnet/.
+      # Integration tests start their engines with Testcontainers (Docker of the runner)
+      - name: Test the .NET code
+        run: pnpm exec nx affected -t test --exclude='!tag:dotnet'
+
+      - name: Upload coverage
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-dotnet
           path: coverage
           if-no-files-found: ignore
 
   # Opt-in: set the repository variable CODECOV_ENABLED to "true" once the repository is linked on codecov.io.
   codecov:
     name: Codecov
-    needs: main
+    # Waits for both tests, whether they pass or not
+    needs: [test-angular, test-dotnet]
     if: ${{ !cancelled() && vars.CODECOV_ENABLED == 'true' }}
     permissions:
       contents: read

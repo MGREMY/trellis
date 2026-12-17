@@ -1,0 +1,41 @@
+import { usersErrorHandler } from '../../users.error-handler';
+
+import { LocalizedDatePipe } from '@mgremy/core/pipes';
+import { MgLoader } from '@mgremy/ng-primitives-extended/loader';
+import { MgTable, MgTableBody, MgTableHeader } from '@mgremy/ng-primitives-extended/table';
+import { MgButton } from '@mgremy/ng-primitives/button';
+
+import { TranslatePipe } from '@ngx-translate/core';
+
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { apiPaginated, Pager, SortHeader } from '@libs/platform';
+import { UsersApi } from '@libs/users/data-access';
+
+/** The users, one page at a time */
+@Component({
+  selector: '<%= prefix %>-user-list-page',
+  imports: [
+    LocalizedDatePipe,
+    MgButton,
+    MgLoader,
+    MgTable,
+    MgTableBody,
+    MgTableHeader,
+    Pager,
+    RouterLink,
+    SortHeader,
+    TranslatePipe,
+  ],
+  templateUrl: './user-list.page.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export default class UserListPage {
+  private readonly _usersApi = inject(UsersApi);
+  private readonly _onError = usersErrorHandler();
+
+  protected readonly users = apiPaginated((request) => this._usersApi.get(request, this._onError));
+
+  // mgTable does not accept a readonly array
+  protected readonly rows = computed(() => [...this.users.items()]);
+}

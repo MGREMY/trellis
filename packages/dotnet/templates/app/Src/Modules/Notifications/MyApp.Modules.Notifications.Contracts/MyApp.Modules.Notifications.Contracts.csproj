@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- What every other module may know: the id, the error codes and the messages -->
+
+</Project>

@@ -1,0 +1,4 @@
+import { defineSlot } from '@mgremy/core/models';
+
+/** Tabs that the other modules add to the page of a user (the roles of the user) */
+export const USER_DETAIL_TABS = defineSlot<{ userId: string }>('users.detail.tabs');

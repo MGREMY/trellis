@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "$id": "Preset",
+  "title": "Preset",
+  "type": "object",
+  "properties": {
+    "pipeline": {
+      "type": "string",
+      "enum": ["github", "none"],
+      "default": "github",
+      "description": "Continuous integration added to the workspace: GitHub Actions, or none.",
+      "x-prompt": {
+        "message": "Which continuous integration do you want?",
+        "type": "list",
+        "items": [
+          {
+            "value": "github",
+            "label": "github"
+          },
+          {
+            "value": "none",
+            "label": "none"
+          }
+        ]
+      }
+    }
+  },
+  "required": [],
+  "description": "Creates an Nx workspace for Angular applications built on the @mgremy libraries."
+}

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="../../../Platform/MGremy.Platform/MGremy.Platform.csproj"/>
+        <ProjectReference Include="../TestModules/MGremy.Platform.TestModules.Samples.Abstractions/MGremy.Platform.TestModules.Samples.Abstractions.csproj"/>
+        <!-- Built and copied next to the tests, which run it in a fresh process (assembly loading) -->
+        <ProjectReference Include="../TestModules/MGremy.Platform.TestModules.Samples.Host/MGremy.Platform.TestModules.Samples.Host.csproj"/>
+
+        <PackageReference Include="Microsoft.Extensions.Hosting"/>
+    </ItemGroup>
+
+</Project>

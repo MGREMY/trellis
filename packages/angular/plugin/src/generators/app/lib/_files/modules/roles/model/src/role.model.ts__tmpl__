@@ -1,0 +1,31 @@
+import * as z from 'zod';
+
+/** Schema of a role returned by the API */
+export const RoleSchema = z.object({
+  id: z.guid(),
+  name: z.string(),
+  /** Created by the back (superadmin): it cannot be renamed nor deleted */
+  isSystem: z.boolean(),
+  /** Version read with the role, sent back by a change: the API refuses it when the role changed since */
+  version: z.number(),
+  /** Roles whose permissions this one also gives */
+  includedRoleIds: z.array(z.guid()),
+});
+
+/** A role: a set of permissions given to users */
+export type Role = z.output<typeof RoleSchema>;
+
+/** Schema of a permission of a role */
+export const RolePermissionSchema = z.object({
+  /** `users:read` */
+  key: z.string(),
+  granted: z.boolean(),
+  /** Whether the module of the permission is active */
+  active: z.boolean(),
+});
+
+/** A permission of a role */
+export type RolePermission = z.output<typeof RolePermissionSchema>;
+
+/** Longest name accepted by the API */
+export const ROLE_NAME_MAX_LENGTH = 100;

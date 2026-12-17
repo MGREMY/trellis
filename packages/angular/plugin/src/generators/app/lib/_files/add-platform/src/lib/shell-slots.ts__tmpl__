@@ -1,0 +1,7 @@
+import { defineSlot } from '@mgremy/core/models';
+
+/**
+ * Top bar of the shell, beside the preferences of the user: a module adds what must stay in sight on every page (the
+ * bell of the notifications). Declared by the platform, which the shell and the modules both see.
+ */
+export const SHELL_TOOLBAR = defineSlot<Record<string, never>>('shell.toolbar');

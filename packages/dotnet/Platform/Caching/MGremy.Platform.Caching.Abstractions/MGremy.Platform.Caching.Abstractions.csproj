@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>MGremy.Platform.Caching.Abstractions</PackageId>
+        <Description>The cache of a modular monolith as the modules see it: one cache per module, whose keys and tags cannot collide with the ones of another module. With the replaceable part it relies on: the cache engine.</Description>
+        <PackageTags>abstractions;modular-monolith;cache</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../../MGremy.Platform.Abstractions/MGremy.Platform.Abstractions.csproj"/>
+    </ItemGroup>
+
+</Project>

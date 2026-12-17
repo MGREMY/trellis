@@ -1,0 +1,41 @@
+import { ShellBreadcrumb } from '../../breadcrumb/shell-breadcrumb/shell-breadcrumb';
+import { ShellNav } from '../../nav/shell-nav/shell-nav';
+import { GlobalSearch } from '../../search/global-search/global-search';
+import { LanguageMenu } from '../language-menu';
+
+import { THEME_SERVICE } from '@mgremy/core';
+import { injectSlot, SlotOutlet } from '@mgremy/core/modules';
+import { MgButton } from '@mgremy/ng-primitives/button';
+
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { heroMoon } from '@ng-icons/heroicons/outline';
+import { TranslatePipe } from '@ngx-translate/core';
+
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { injectAuth, SHELL_TOOLBAR } from '@libs/platform';
+
+/** What surrounds every page: navigation, breadcrumb, search, what the modules add to the top bar, preferences */
+@Component({
+  selector: '<%= prefix %>-shell-layout',
+  imports: [
+    GlobalSearch,
+    LanguageMenu,
+    MgButton,
+    NgIcon,
+    RouterLink,
+    RouterOutlet,
+    ShellBreadcrumb,
+    ShellNav,
+    SlotOutlet,
+    TranslatePipe,
+  ],
+  templateUrl: './shell-layout.html',
+  providers: [provideIcons({ heroMoon })],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ShellLayout {
+  protected readonly auth = injectAuth();
+  protected readonly theme = inject(THEME_SERVICE);
+  protected readonly toolbar = injectSlot(SHELL_TOOLBAR);
+}

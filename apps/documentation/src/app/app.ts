@@ -55,7 +55,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
             mgButton
             variant="ghost"
             size="sm"
-            href="https://github.com/mgremy/nx_source"
+            href="https://github.com/mgremy/trellis"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub repository">
@@ -94,9 +94,8 @@ export class AppComponent {
 
   protected readonly theme = this._themeService.theme;
   protected readonly links = [
-    // The documentation routes start at its folders: the first one is the overview of the core library
-    { label: 'Documentation', path: '/documentation/core' },
-    { label: 'Browse', path: '/browse' },
+    { label: 'Trellis', path: '/trellis' },
+    { label: 'ng-primitives', path: '/ng-primitives' },
   ];
 
   toggleTheme(): void {

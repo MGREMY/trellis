@@ -1,0 +1,8 @@
+/**
+ * Values of the local development: the dev server serves `assets/config.json` with its `${...}` placeholders, which
+ * leave these values in place.
+ */
+export const environment = {
+  apiUrl: '/api',
+  defaultLanguage: 'en-US',
+};

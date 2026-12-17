@@ -1,0 +1,10 @@
+{
+  "bell": {
+    "title": "Notifications",
+    "open": "Notifications, {{ count }} unread",
+    "unread": "unread",
+    "empty": "No notification",
+    "failed": "The notifications could not be loaded",
+    "mark_read": "Mark as read"
+  }
+}

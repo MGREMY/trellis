@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>MGremy.Platform.Caching.FusionCache.Redis</PackageId>
+        <Description>Redis for the FusionCache of a modular monolith: the distributed cache (L2) shared by every instance, and the backplane that propagates the changes to the memory cache (L1) of every instance.</Description>
+        <PackageTags>modular-monolith;cache;fusioncache;redis</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../MGremy.Platform.Caching.FusionCache/MGremy.Platform.Caching.FusionCache.csproj"/>
+
+        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis"/>
+        <PackageReference Include="ZiggyCreatures.FusionCache.Backplane.StackExchangeRedis"/>
+    </ItemGroup>
+
+</Project>

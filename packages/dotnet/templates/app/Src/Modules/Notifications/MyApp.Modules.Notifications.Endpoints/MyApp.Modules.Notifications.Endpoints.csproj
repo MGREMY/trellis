@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- The HTTP side of the module, with its SignalR hub. Only the API references this project -->
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\MyApp.Modules.Notifications.Abstractions\MyApp.Modules.Notifications.Abstractions.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="MGremy.Platform.AspNetCore"/>
+        <PackageReference Include="MGremy.Platform.Realtime.Abstractions"/>
+    </ItemGroup>
+
+</Project>

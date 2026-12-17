@@ -1,0 +1,22 @@
+import { AppModule, contribute } from '@mgremy/core/modules';
+
+import { AppRequirement, SHELL_TOOLBAR } from '@libs/platform';
+
+/**
+ * Descriptor of the module, in the main bundle: everything else goes through an `import()`. Every user has
+ * notifications: no requirement. No page either: everything is in the bell, in the top bar of the shell.
+ */
+export const NOTIFICATIONS_MODULE: AppModule<AppRequirement> = {
+  id: 'notifications',
+  routes: () => Promise.resolve([]),
+  slots: [
+    contribute(SHELL_TOOLBAR, {
+      label: 'notifications.bell.title',
+      component: () => import('./notification-bell/notification-bell'),
+    }),
+  ],
+  translations: {
+    'en-US': () => import('./i18n/en-US.json'),
+    'fr-FR': () => import('./i18n/fr-FR.json'),
+  },
+};

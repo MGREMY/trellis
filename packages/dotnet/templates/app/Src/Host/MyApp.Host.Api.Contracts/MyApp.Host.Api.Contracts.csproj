@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- What the endpoints of every module share. The API types are built from the service ones, never the opposite -->
+    <ItemGroup>
+        <ProjectReference Include="..\..\Services\MyApp.Services.Abstractions\MyApp.Services.Abstractions.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="FluentValidation"/>
+    </ItemGroup>
+
+</Project>

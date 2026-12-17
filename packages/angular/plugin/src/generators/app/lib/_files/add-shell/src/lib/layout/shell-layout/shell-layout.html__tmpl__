@@ -1,0 +1,57 @@
+<button
+  mgButton
+  type="button"
+  class="sr-only focus:not-sr-only focus:absolute focus:z-20"
+  (click)="main.focus()">
+  {{ 'shell.skip_to_content' | translate }}
+</button>
+
+<div class="flex min-h-screen flex-col">
+  <header
+    class="flex flex-wrap items-center gap-4 border-b border-neutral-200 px-4 py-2 dark:border-white/10">
+    <a
+      routerLink="/"
+      class="font-semibold">
+      {{ 'app.title' | translate }}
+    </a>
+    <<%= prefix %>-global-search class="max-w-md flex-1" />
+    <div class="ml-auto flex items-center gap-1">
+      @for (item of toolbar(); track item) {
+        <ng-container
+          [slotOutlet]="item"
+          [slotOutletContext]="{}" />
+      }
+      <<%= prefix %>-language-menu />
+      <button
+        mgButton
+        variant="ghost"
+        type="button"
+        [attr.aria-label]="'shell.theme' | translate"
+        [attr.aria-pressed]="theme.theme() === 'dark'"
+        (click)="theme.toggle()">
+        <ng-icon
+          name="heroMoon"
+          size="20"
+          aria-hidden="true" />
+      </button>
+      <button
+        mgButton
+        type="button"
+        (click)="auth.logout()">
+        {{ 'shell.logout' | translate }}
+      </button>
+    </div>
+  </header>
+
+  <div class="flex flex-1 flex-col md:flex-row">
+    <<%= prefix %>-shell-nav
+      class="border-neutral-200 p-4 max-md:border-b md:w-56 md:border-r dark:border-white/10" />
+    <main
+      #main
+      class="min-w-0 flex-1 p-6"
+      tabindex="-1">
+      <<%= prefix %>-shell-breadcrumb class="mb-4 block" />
+      <router-outlet />
+    </main>
+  </div>
+</div>

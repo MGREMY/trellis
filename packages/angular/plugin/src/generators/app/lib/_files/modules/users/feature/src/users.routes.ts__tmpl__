@@ -1,0 +1,27 @@
+import { userNameBreadcrumb } from './user-name.breadcrumb';
+
+import { Routes } from '@angular/router';
+import { authorizedGuard } from '@libs/platform';
+import { UsersPermissions } from '@libs/users/model';
+
+const routes: Routes = [
+  {
+    path: '',
+    canMatch: [authorizedGuard({ permissions: UsersPermissions.Read })],
+    data: { breadcrumb: 'users.nav.title' },
+    children: [
+      {
+        path: '',
+        pathMatch: 'full',
+        loadComponent: () => import('./pages/user-list/user-list.page'),
+      },
+      {
+        path: ':userId',
+        data: { breadcrumb: userNameBreadcrumb },
+        loadComponent: () => import('./pages/user-detail/user-detail.page'),
+      },
+    ],
+  },
+];
+
+export default routes;

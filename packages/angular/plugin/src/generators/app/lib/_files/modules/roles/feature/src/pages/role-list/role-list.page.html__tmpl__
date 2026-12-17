@@ -1,0 +1,64 @@
+<div class="mb-4 flex items-center justify-between gap-2">
+  <h1 class="text-2xl font-semibold">{{ 'roles.list.title' | translate }}</h1>
+  <div class="flex gap-2">
+    @if (canWrite()) {
+      <a
+        mgButton
+        variant="primary"
+        routerLink="new">
+        {{ 'roles.list.new' | translate }}
+      </a>
+    }
+    <button
+      mgButton
+      type="button"
+      [disabled]="roles.isLoading()"
+      (click)="roles.reload()">
+      {{ 'table.refresh' | translate }}
+    </button>
+  </div>
+</div>
+
+<table
+  mgTable
+  [tableHeader]="header"
+  [tableBody]="body"
+  [data]="rows()"
+  [attr.aria-busy]="roles.isLoading()">
+  <ng-template #header>
+    <tr mgTableHeader>
+      <th
+        <%= prefix %>SortHeader="name"
+        [list]="roles">
+        {{ 'roles.fields.name' | translate }}
+      </th>
+      <th>{{ 'roles.fields.system' | translate }}</th>
+    </tr>
+  </ng-template>
+  <ng-template
+    #body
+    let-role>
+    <tr mgTableBody>
+      <td>
+        <a
+          class="underline"
+          [routerLink]="['/roles', role.id]">
+          {{ role.name }}
+        </a>
+      </td>
+      <td>{{ (role.isSystem ? 'roles.fields.yes' : 'roles.fields.no') | translate }}</td>
+    </tr>
+  </ng-template>
+</table>
+
+@if (roles.isLoading()) {
+  <mg-loader />
+} @else if (roles.error()) {
+  <p role="alert">{{ 'table.failed' | translate }}</p>
+} @else if (rows().length === 0) {
+  <p>{{ 'table.empty' | translate }}</p>
+}
+
+<<%= prefix %>-pager
+  class="mt-4 block"
+  [list]="roles" />

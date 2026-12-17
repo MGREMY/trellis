@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="../../../../Platform/Realtime/MGremy.Platform.Realtime.Abstractions/MGremy.Platform.Realtime.Abstractions.csproj"/>
+    </ItemGroup>
+
+</Project>

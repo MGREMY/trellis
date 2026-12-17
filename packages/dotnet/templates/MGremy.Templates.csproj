@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>MGremy.Templates</PackageId>
+        <Description>Templates of dotnet new for a modular monolith built with the MGremy packages: mgremy-app generates the application, mgremy-module adds a business module to it.</Description>
+        <PackageTags>dotnet-new;templates;modular-monolith;aspnetcore</PackageTags>
+
+        <!-- The package only holds the sources of the templates: nothing is compiled -->
+        <PackageType>Template</PackageType>
+        <EnableDefaultItems>false</EnableDefaultItems>
+        <IncludeBuildOutput>false</IncludeBuildOutput>
+        <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+        <NoWarn>$(NoWarn);NU5128</NoWarn>
+        <!-- Keeps .gitignore and .template.config, left out of a package by default -->
+        <NoDefaultExcludes>true</NoDefaultExcludes>
+
+        <TemplatePackages>app/Directory.Packages.props</TemplatePackages>
+        <VersionedTemplatePackages>$(BaseIntermediateOutputPath)Directory.Packages.props</VersionedTemplatePackages>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- A folder, where NuGet adds the path of each file: it takes the full path of a file without extension (Dockerfile) for a folder -->
+        <None Include="app/**/*" Exclude="app/**/bin/**;app/**/obj/**;$(TemplatePackages)" Pack="true" PackagePath="content/app/"/>
+        <None Include="module/**/*" Exclude="module/**/bin/**;module/**/obj/**" Pack="true" PackagePath="content/module/"/>
+        <None Include="$(VersionedTemplatePackages)" Pack="true" PackagePath="content/$(TemplatePackages)"/>
+    </ItemGroup>
+
+    <!-- A generated application uses the MGremy packages of the same version as its template -->
+    <Target Name="SetMGremyVersion" BeforeTargets="GenerateNuspec">
+        <WriteLinesToFile File="$(VersionedTemplatePackages)"
+                          Lines="$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/$(TemplatePackages)').Replace('MGREMY_VERSION', '$(PackageVersion)').Replace(';', '%3B'))"
+                          Overwrite="true"/>
+    </Target>
+
+</Project>

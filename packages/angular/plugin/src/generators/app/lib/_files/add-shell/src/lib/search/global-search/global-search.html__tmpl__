@@ -1,0 +1,76 @@
+<button
+  mgButton
+  type="button"
+  class="w-full justify-start text-neutral-500 dark:text-neutral-400"
+  [mgDialogTrigger]="searchDialog">
+  <ng-icon
+    name="heroMagnifyingGlass"
+    size="16"
+    aria-hidden="true" />
+  {{ 'shell.search.label' | translate }}
+</button>
+
+<ng-template
+  #searchDialog
+  let-close="close">
+  <!-- A click outside of the dialog closes it, as Escape does -->
+  <div mgDialogOverlay>
+    <div
+      mgDialog
+      class="flex max-h-[80vh] w-full max-w-xl flex-col gap-3"
+      role="search"
+      [attr.aria-label]="'shell.search.label' | translate">
+      <input
+        #field
+        mgInput
+        type="search"
+        autocomplete="off"
+        class="w-full"
+        [attr.aria-label]="'shell.search.label' | translate"
+        [placeholder]="'shell.search.label' | translate"
+        [value]="text()"
+        (input)="text.set(field.value)" />
+
+      @if (query(); as query) {
+        <div
+          class="flex flex-col gap-3 overflow-y-auto text-sm"
+          role="region"
+          [attr.aria-label]="'shell.search.results' | translate">
+          @if (searchableModule()) {
+            <div
+              class="flex gap-2"
+              role="group"
+              [attr.aria-label]="'shell.search.scope' | translate">
+              @for (option of scopes; track option) {
+                <button
+                  mgButton
+                  size="sm"
+                  type="button"
+                  [variant]="scope() === option ? 'primary' : 'default'"
+                  [attr.aria-pressed]="scope() === option"
+                  (click)="chosenScope.set(option)">
+                  {{ 'shell.search.' + option | translate }}
+                </button>
+              }
+            </div>
+          }
+
+          @for (source of sources(); track source.module.id) {
+            <<%= prefix %>-search-group
+              [source]="source"
+              [query]="query"
+              [scope]="scope()"
+              (selected)="clear(); close()" />
+          } @empty {
+            <p role="status">
+              {{
+                (loaded.isLoading() ? 'shell.search.loading' : 'shell.search.unavailable')
+                  | translate
+              }}
+            </p>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ng-template>

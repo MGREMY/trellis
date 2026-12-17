@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="../../../../Platform/Caching/MGremy.Platform.Caching.Abstractions/MGremy.Platform.Caching.Abstractions.csproj"/>
+        <!-- The caches belong to modules: the tests declare them with AddModules -->
+        <ProjectReference Include="../../../../Platform/MGremy.Platform/MGremy.Platform.csproj"/>
+
+        <PackageReference Include="Microsoft.Extensions.Hosting"/>
+    </ItemGroup>
+
+</Project>

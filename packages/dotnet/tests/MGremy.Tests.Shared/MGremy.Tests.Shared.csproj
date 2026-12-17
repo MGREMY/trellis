@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- Shared test infrastructure (categories, conventions, PostgreSQL, Redis and RabbitMQ containers, database): a library, not a test project -->
+
+    <ItemGroup>
+        <PackageReference Include="xunit.v3.extensibility.core"/>
+        <PackageReference Include="Shouldly"/>
+        <PackageReference Include="Testcontainers.PostgreSql"/>
+        <PackageReference Include="Testcontainers.Redis"/>
+        <PackageReference Include="Testcontainers.RabbitMq"/>
+        <PackageReference Include="Respawn"/>
+        <PackageReference Include="Npgsql"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Relational"/>
+    </ItemGroup>
+
+</Project>

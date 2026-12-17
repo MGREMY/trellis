@@ -1,0 +1,72 @@
+<Project>
+
+    <!-- Central package management: every PackageReference of packages/dotnet takes its version from here -->
+    <PropertyGroup>
+        <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    </PropertyGroup>
+
+    <!-- Roslyn (source generator) -->
+    <ItemGroup>
+        <PackageVersion Include="Microsoft.CodeAnalysis.Analyzers" Version="5.12.0"/>
+        <PackageVersion Include="Microsoft.CodeAnalysis.CSharp" Version="5.12.0"/>
+    </ItemGroup>
+
+    <!-- Microsoft.Extensions and EF Core (MGremy.Platform.*) -->
+    <ItemGroup>
+        <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0"/>
+        <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="11.0.0"/>
+    </ItemGroup>
+
+    <!-- HTTP (MGremy.Platform.AspNetCore) -->
+    <ItemGroup>
+        <PackageVersion Include="Asp.Versioning.Http" Version="10.2.3"/>
+        <PackageVersion Include="Asp.Versioning.Mvc.ApiExplorer" Version="10.2.1"/>
+        <PackageVersion Include="Asp.Versioning.OpenApi" Version="10.2.3"/>
+        <PackageVersion Include="FluentValidation" Version="12.2.0"/>
+        <!-- Stays in 10: Asp.Versioning.OpenApi refuses Microsoft.OpenApi 3, which the version 11 requires -->
+        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15"/>
+    </ItemGroup>
+
+    <!-- Cache, realtime and scheduling (MGremy.Platform.Caching.*, .Realtime.Redis, .Scheduling.Quartz) -->
+    <ItemGroup>
+        <PackageVersion Include="ZiggyCreatures.FusionCache" Version="2.10.0"/>
+        <PackageVersion Include="ZiggyCreatures.FusionCache.Backplane.StackExchangeRedis" Version="2.10.0"/>
+        <PackageVersion Include="ZiggyCreatures.FusionCache.Serialization.SystemTextJson" Version="2.10.0"/>
+        <PackageVersion Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="11.0.0"/>
+        <PackageVersion Include="StackExchange.Redis" Version="3.4.35"/>
+        <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="11.0.0"/>
+        <PackageVersion Include="Quartz" Version="4.9.2"/>
+        <PackageVersion Include="Quartz.Extensions.DependencyInjection" Version="4.9.2"/>
+        <PackageVersion Include="Quartz.Serialization.SystemTextJson" Version="4.9.2"/>
+        <PackageVersion Include="Npgsql" Version="11.0.0"/>
+    </ItemGroup>
+
+    <!-- File storage (MGremy.Platform.Storage.S3) -->
+    <ItemGroup>
+        <PackageVersion Include="AWSSDK.S3" Version="4.1.4.3"/>
+    </ItemGroup>
+
+    <!-- Messages (MGremy.Platform.Messaging.Transport.RabbitMq) -->
+    <ItemGroup>
+        <PackageVersion Include="RabbitMQ.Client" Version="7.2.2"/>
+    </ItemGroup>
+
+    <!-- Tests -->
+    <ItemGroup>
+        <PackageVersion Include="xunit.v3" Version="4.0.3"/>
+        <PackageVersion Include="xunit.v3.extensibility.core" Version="4.0.3"/>
+        <PackageVersion Include="Microsoft.Testing.Platform" Version="2.5.3"/>
+        <PackageVersion Include="Microsoft.Testing.Extensions.TrxReport" Version="2.5.3"/>
+        <PackageVersion Include="coverlet.MTP" Version="10.1.1"/>
+        <PackageVersion Include="Shouldly" Version="4.3.0"/>
+        <PackageVersion Include="NSubstitute" Version="6.2.0"/>
+        <PackageVersion Include="Testcontainers.PostgreSql" Version="4.17.0"/>
+        <PackageVersion Include="Respawn" Version="7.0.0"/>
+        <PackageVersion Include="Testcontainers.Redis" Version="4.17.0"/>
+        <PackageVersion Include="Testcontainers.RabbitMq" Version="4.17.0"/>
+        <PackageVersion Include="Microsoft.Extensions.Hosting" Version="11.0.0"/>
+        <PackageVersion Include="Microsoft.AspNetCore.TestHost" Version="11.0.0"/>
+        <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0"/>
+    </ItemGroup>
+
+</Project>

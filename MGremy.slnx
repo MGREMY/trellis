@@ -1,0 +1,78 @@
+<Solution>
+    <Folder Name="/Packages/">
+        <Project Path="packages/dotnet/MGremy.Specifications/MGremy.Specifications.csproj" />
+        <Project Path="packages/dotnet/templates/MGremy.Templates.csproj" />
+    </Folder>
+    <Folder Name="/Packages/Platform/">
+        <Project Path="packages/dotnet/Platform/MGremy.Platform.Abstractions/MGremy.Platform.Abstractions.csproj" />
+        <Project Path="packages/dotnet/Platform/MGremy.Platform/MGremy.Platform.csproj" />
+        <Project Path="packages/dotnet/Platform/MGremy.Platform.EntityFrameworkCore/MGremy.Platform.EntityFrameworkCore.csproj" />
+        <Project Path="packages/dotnet/Platform/MGremy.Platform.AspNetCore/MGremy.Platform.AspNetCore.csproj" />
+        <Project Path="packages/dotnet/Platform/MGremy.Platform.AspNetCore.EntityFrameworkCore/MGremy.Platform.AspNetCore.EntityFrameworkCore.csproj" />
+    </Folder>
+    <Folder Name="/Packages/Platform/Caching/">
+        <Project Path="packages/dotnet/Platform/Caching/MGremy.Platform.Caching.Abstractions/MGremy.Platform.Caching.Abstractions.csproj" />
+        <Project Path="packages/dotnet/Platform/Caching/MGremy.Platform.Caching.FusionCache/MGremy.Platform.Caching.FusionCache.csproj" />
+        <Project Path="packages/dotnet/Platform/Caching/MGremy.Platform.Caching.FusionCache.Redis/MGremy.Platform.Caching.FusionCache.Redis.csproj" />
+    </Folder>
+    <Folder Name="/Packages/Platform/Messaging/">
+        <Project Path="packages/dotnet/Platform/Messaging/MGremy.Platform.Messaging.Abstractions/MGremy.Platform.Messaging.Abstractions.csproj" />
+        <Project Path="packages/dotnet/Platform/Messaging/MGremy.Platform.Messaging.Storage.EntityFrameworkCore/MGremy.Platform.Messaging.Storage.EntityFrameworkCore.csproj" />
+        <Project Path="packages/dotnet/Platform/Messaging/MGremy.Platform.Messaging.Transport.RabbitMq/MGremy.Platform.Messaging.Transport.RabbitMq.csproj" />
+        <Project Path="packages/dotnet/Platform/Messaging/MGremy.Platform.Messaging/MGremy.Platform.Messaging.csproj" />
+    </Folder>
+    <Folder Name="/Packages/Platform/Realtime/">
+        <Project Path="packages/dotnet/Platform/Realtime/MGremy.Platform.Realtime.Abstractions/MGremy.Platform.Realtime.Abstractions.csproj" />
+        <Project Path="packages/dotnet/Platform/Realtime/MGremy.Platform.Realtime.Redis/MGremy.Platform.Realtime.Redis.csproj" />
+    </Folder>
+    <Folder Name="/Packages/Platform/Scheduling/">
+        <Project Path="packages/dotnet/Platform/Scheduling/MGremy.Platform.Scheduling.Abstractions/MGremy.Platform.Scheduling.Abstractions.csproj" />
+        <Project Path="packages/dotnet/Platform/Scheduling/MGremy.Platform.Scheduling.Quartz/MGremy.Platform.Scheduling.Quartz.csproj" />
+    </Folder>
+    <Folder Name="/Packages/Platform/Storage/">
+        <Project Path="packages/dotnet/Platform/Storage/MGremy.Platform.Storage.Abstractions/MGremy.Platform.Storage.Abstractions.csproj" />
+        <Project Path="packages/dotnet/Platform/Storage/MGremy.Platform.Storage.Local/MGremy.Platform.Storage.Local.csproj" />
+        <Project Path="packages/dotnet/Platform/Storage/MGremy.Platform.Storage.S3/MGremy.Platform.Storage.S3.csproj" />
+    </Folder>
+    <Folder Name="/Tests/">
+        <Project Path="packages/dotnet/tests/MGremy.Specifications.Tests/MGremy.Specifications.Tests.csproj" />
+        <Project Path="packages/dotnet/tests/MGremy.Tests.Shared/MGremy.Tests.Shared.csproj" />
+    </Folder>
+    <Folder Name="/Tests/Platform/">
+        <Project Path="packages/dotnet/tests/Platform/MGremy.Platform.Abstractions.Tests/MGremy.Platform.Abstractions.Tests.csproj" />
+        <Project Path="packages/dotnet/tests/Platform/MGremy.Platform.AspNetCore.Tests/MGremy.Platform.AspNetCore.Tests.csproj" />
+        <Project Path="packages/dotnet/tests/Platform/MGremy.Platform.AspNetCore.EntityFrameworkCore.Tests/MGremy.Platform.AspNetCore.EntityFrameworkCore.Tests.csproj" />
+        <Project Path="packages/dotnet/tests/Platform/MGremy.Platform.EntityFrameworkCore.Tests/MGremy.Platform.EntityFrameworkCore.Tests.csproj" />
+        <Project Path="packages/dotnet/tests/Platform/MGremy.Platform.Tests/MGremy.Platform.Tests.csproj" />
+    </Folder>
+    <Folder Name="/Tests/Platform/Caching/">
+        <Project Path="packages/dotnet/tests/Platform/Caching/MGremy.Platform.Caching.Abstractions.Tests/MGremy.Platform.Caching.Abstractions.Tests.csproj" />
+        <Project Path="packages/dotnet/tests/Platform/Caching/MGremy.Platform.Caching.FusionCache.Tests/MGremy.Platform.Caching.FusionCache.Tests.csproj" />
+        <Project Path="packages/dotnet/tests/Platform/Caching/MGremy.Platform.Caching.FusionCache.Redis.Tests/MGremy.Platform.Caching.FusionCache.Redis.Tests.csproj" />
+    </Folder>
+    <Folder Name="/Tests/Platform/Messaging/">
+        <Project Path="packages/dotnet/tests/Platform/Messaging/MGremy.Platform.Messaging.Abstractions.Tests/MGremy.Platform.Messaging.Abstractions.Tests.csproj" />
+        <Project Path="packages/dotnet/tests/Platform/Messaging/MGremy.Platform.Messaging.Tests/MGremy.Platform.Messaging.Tests.csproj" />
+        <Project Path="packages/dotnet/tests/Platform/Messaging/MGremy.Platform.Messaging.Storage.EntityFrameworkCore.Tests/MGremy.Platform.Messaging.Storage.EntityFrameworkCore.Tests.csproj" />
+        <Project Path="packages/dotnet/tests/Platform/Messaging/MGremy.Platform.Messaging.Transport.RabbitMq.Tests/MGremy.Platform.Messaging.Transport.RabbitMq.Tests.csproj" />
+    </Folder>
+    <Folder Name="/Tests/Platform/Realtime/">
+        <Project Path="packages/dotnet/tests/Platform/Realtime/MGremy.Platform.Realtime.Abstractions.Tests/MGremy.Platform.Realtime.Abstractions.Tests.csproj" />
+        <Project Path="packages/dotnet/tests/Platform/Realtime/MGremy.Platform.Realtime.Redis.Tests/MGremy.Platform.Realtime.Redis.Tests.csproj" />
+    </Folder>
+    <Folder Name="/Tests/Platform/Scheduling/">
+        <Project Path="packages/dotnet/tests/Platform/Scheduling/MGremy.Platform.Scheduling.Abstractions.Tests/MGremy.Platform.Scheduling.Abstractions.Tests.csproj" />
+        <Project Path="packages/dotnet/tests/Platform/Scheduling/MGremy.Platform.Scheduling.Quartz.Tests/MGremy.Platform.Scheduling.Quartz.Tests.csproj" />
+    </Folder>
+    <Folder Name="/Tests/Platform/Storage/">
+        <Project Path="packages/dotnet/tests/Platform/Storage/MGremy.Platform.Storage.Abstractions.Tests/MGremy.Platform.Storage.Abstractions.Tests.csproj" />
+        <Project Path="packages/dotnet/tests/Platform/Storage/MGremy.Platform.Storage.Local.Tests/MGremy.Platform.Storage.Local.Tests.csproj" />
+        <Project Path="packages/dotnet/tests/Platform/Storage/MGremy.Platform.Storage.S3.Tests/MGremy.Platform.Storage.S3.Tests.csproj" />
+    </Folder>
+    <Folder Name="/Tests/Platform/TestModules/">
+        <Project Path="packages/dotnet/tests/Platform/TestModules/MGremy.Platform.TestModules.Samples.Abstractions/MGremy.Platform.TestModules.Samples.Abstractions.csproj" />
+        <Project Path="packages/dotnet/tests/Platform/TestModules/MGremy.Platform.TestModules.Samples.Contracts/MGremy.Platform.TestModules.Samples.Contracts.csproj" />
+        <Project Path="packages/dotnet/tests/Platform/TestModules/MGremy.Platform.TestModules.Samples.Host/MGremy.Platform.TestModules.Samples.Host.csproj" />
+        <Project Path="packages/dotnet/tests/Platform/TestModules/MGremy.Platform.TestModules.Samples.Services/MGremy.Platform.TestModules.Samples.Services.csproj" />
+    </Folder>
+</Solution>

@@ -1,0 +1,30 @@
+import { AppModule, contribute } from '@mgremy/core/modules';
+
+import { heroShieldCheck } from '@ng-icons/heroicons/outline';
+
+import type { AppRequirement } from '@libs/platform';
+import { RolesPermissions } from '@libs/roles/model';
+import { USER_DETAIL_TABS } from '@libs/users/model';
+
+/** Descriptor of the module, in the main bundle: everything else goes through an `import()` */
+export const ROLES_MODULE: AppModule<AppRequirement> = {
+  id: 'roles',
+  // Its tab is on the page of a user
+  requires: ['users'],
+  requirement: { permissions: RolesPermissions.Read },
+  providers: () => import('./roles.providers'),
+  routes: () => import('./roles.routes'),
+  nav: [{ label: 'roles.nav.title', path: 'roles', icon: heroShieldCheck, section: 'admin', order: 20 }],
+  slots: [
+    contribute(USER_DETAIL_TABS, {
+      label: 'roles.user_tab.title',
+      order: 10,
+      component: () => import('./user-roles-tab/user-roles-tab'),
+    }),
+  ],
+  translations: {
+    'en-US': () => import('./i18n/en-US.json'),
+    'fr-FR': () => import('./i18n/fr-FR.json'),
+  },
+  search: () => import('./roles.search'),
+};

@@ -1,0 +1,9 @@
+/** Error codes of the module, the same as on the back. Their messages are in the translations, under `errors` */
+export const RolesErrors = {
+  NotFound: 'roles.not_found',
+  NameTaken: 'roles.name_taken',
+  SystemRole: 'roles.system_role',
+  InclusionCycle: 'roles.inclusion_cycle',
+  LastSuperadmin: 'roles.last_superadmin',
+  UnknownPermission: 'roles.unknown_permission',
+} as const;

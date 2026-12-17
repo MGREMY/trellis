@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- The migrations of AppDbContext and their SQL scripts. EF Core loads this project by its name
+         (ModelConstant.MigrationsAssembly): every host that applies or checks the migrations references it -->
+    <ItemGroup>
+        <ProjectReference Include="..\MyApp.Domain.Models\MyApp.Domain.Models.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- compile is needed by SqlScriptMigrationsGenerator (design-time only, not flowing to other projects) -->
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>compile; runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- Scripts run by SqlScriptMigration, embedded as "SqlScripts/<MigrationId>/<Before|After>/<path>.sql" -->
+        <EmbeddedResource Include="SqlScripts\**\*.sql"
+                          LogicalName="SqlScripts/$([System.String]::Copy('%(RecursiveDir)').Replace('\', '/'))%(Filename)%(Extension)"/>
+    </ItemGroup>
+
+</Project>

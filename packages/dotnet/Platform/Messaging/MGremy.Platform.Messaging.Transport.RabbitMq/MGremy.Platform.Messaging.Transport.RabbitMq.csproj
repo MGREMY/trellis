@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>MGremy.Platform.Messaging.Transport.RabbitMq</PackageId>
+        <Description>Carries the messages of a modular monolith through RabbitMQ: one exchange per module, one queue per module and message, one error queue per queue.</Description>
+        <PackageTags>modular-monolith;messaging;rabbitmq</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../MGremy.Platform.Messaging.Abstractions/MGremy.Platform.Messaging.Abstractions.csproj"/>
+
+        <PackageReference Include="RabbitMQ.Client"/>
+    </ItemGroup>
+
+</Project>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- The messages the module handles. Only the Worker references this project -->
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\Domain\MyApp.Domain.Models\MyApp.Domain.Models.csproj"/>
+        <ProjectReference Include="..\..\..\Domain\MyApp.Domain.Specifications\MyApp.Domain.Specifications.csproj"/>
+        <ProjectReference Include="..\..\Users\MyApp.Modules.Users.Contracts\MyApp.Modules.Users.Contracts.csproj"/>
+        <ProjectReference Include="..\MyApp.Modules.Roles.Contracts\MyApp.Modules.Roles.Contracts.csproj"/>
+        <!-- Only for the keys of the cache (RolesConstant) -->
+        <ProjectReference Include="..\MyApp.Modules.Roles.Services\MyApp.Modules.Roles.Services.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="MGremy.Platform.Caching.Abstractions"/>
+        <PackageReference Include="MGremy.Platform.Messaging.Abstractions"/>
+    </ItemGroup>
+
+</Project>

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+    <!-- Applies the migrations, creates the superadmin role, then exits. Also the startup project of the EF Core tools -->
+    <ItemGroup>
+        <ProjectReference Include="..\..\Domain\MyApp.Domain.Migrations\MyApp.Domain.Migrations.csproj"/>
+        <ProjectReference Include="..\..\Domain\MyApp.Domain.Models\MyApp.Domain.Models.csproj"/>
+        <ProjectReference Include="..\..\ServiceDefaults\ServiceDefaults.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.Extensions.Hosting"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- EF Core tools only look for design-time services in the startup project: point them to the Migrations ones -->
+        <AssemblyAttribute Include="Microsoft.EntityFrameworkCore.Design.DesignTimeServicesReferenceAttribute">
+            <_Parameter1>MyApp.Domain.Migrations.SqlScriptMigrations.SqlScriptDesignTimeServices, MyApp.Domain.Migrations</_Parameter1>
+        </AssemblyAttribute>
+    </ItemGroup>
+
+</Project>

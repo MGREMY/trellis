@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="../../../Platform/MGremy.Platform.AspNetCore/MGremy.Platform.AspNetCore.csproj"/>
+
+        <PackageReference Include="Microsoft.AspNetCore.TestHost"/>
+    </ItemGroup>
+
+    <!-- Usings of the Web SDK, which this test project (Microsoft.NET.Sdk) does not get implicitly -->
+    <ItemGroup>
+        <Using Include="Microsoft.AspNetCore.Builder"/>
+        <Using Include="Microsoft.AspNetCore.Http"/>
+        <Using Include="Microsoft.Extensions.DependencyInjection"/>
+        <Using Include="Microsoft.Extensions.Hosting"/>
+        <Using Include="Asp.Versioning"/>
+        <Using Include="MGremy.Platform.AspNetCore.Modules"/>
+        <Using Include="MGremy.Platform.AspNetCore.Modules.Extensions"/>
+        <Using Include="MGremy.Platform.AspNetCore.Authorization.Extensions"/>
+        <Using Include="MGremy.Platform.AspNetCore.Errors.Extensions"/>
+        <Using Include="MGremy.Platform.Modules"/>
+    </ItemGroup>
+
+</Project>

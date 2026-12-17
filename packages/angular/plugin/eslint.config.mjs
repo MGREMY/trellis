@@ -1,0 +1,46 @@
+import baseConfig from '../../../eslint.config.mjs';
+import jsdoc from '../../../tools/eslint/jsdoc.config.mjs';
+
+import jsonParser from 'jsonc-eslint-parser';
+
+export default [
+  ...baseConfig,
+  ...jsdoc,
+  {
+    files: ['**/*.ts'],
+    rules: {
+      '@typescript-eslint/no-unused-vars': 'off',
+      '@typescript-eslint/no-empty-interface': 'off',
+      '@typescript-eslint/no-empty-object-type': 'off',
+      '@typescript-eslint/no-wrapper-object-types': 'off',
+    },
+  },
+  {
+    files: ['**/*.json'],
+    rules: {
+      '@nx/dependency-checks': [
+        'error',
+        {
+          ignoredFiles: [
+            '{projectRoot}/eslint.config.{js,cjs,mjs,ts,cts,mts}',
+            '{projectRoot}/vitest.config.{js,ts,mjs,mts}',
+            // Helpers of the specs, left out of the build
+            '{projectRoot}/src/**/*.testing.ts',
+          ],
+        },
+      ],
+    },
+    languageOptions: {
+      parser: jsonParser,
+    },
+  },
+  {
+    files: ['**/package.json', '**/generators.json'],
+    rules: {
+      '@nx/nx-plugin-checks': 'error',
+    },
+    languageOptions: {
+      parser: jsonParser,
+    },
+  },
+];

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>MGremy.Platform.Realtime.Abstractions</PackageId>
+        <Description>Realtime signals of a modular monolith: short-lived signals broadcast to every running instance on global channels, with the replaceable engine that carries them.</Description>
+        <PackageTags>abstractions;modular-monolith;realtime;signals</PackageTags>
+    </PropertyGroup>
+
+</Project>

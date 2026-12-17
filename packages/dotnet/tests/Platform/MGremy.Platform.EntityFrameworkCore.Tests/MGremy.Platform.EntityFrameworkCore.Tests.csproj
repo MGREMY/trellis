@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="../../../Platform/MGremy.Platform.EntityFrameworkCore/MGremy.Platform.EntityFrameworkCore.csproj"/>
+        <!-- The check runs through the startup checks of AddModules -->
+        <ProjectReference Include="../../../Platform/MGremy.Platform/MGremy.Platform.csproj"/>
+
+        <PackageReference Include="Microsoft.Extensions.Hosting"/>
+        <!-- Real database for the migrations (ContainersFixture) -->
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL"/>
+    </ItemGroup>
+
+</Project>

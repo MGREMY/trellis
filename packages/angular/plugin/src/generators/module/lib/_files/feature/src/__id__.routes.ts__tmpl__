@@ -1,0 +1,6 @@
+import { Routes } from '@angular/router';
+
+/** Routes of the module, under `/<%= id %>` */
+const routes: Routes = [];
+
+export default routes;

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="../../../../Platform/Messaging/MGremy.Platform.Messaging.Storage.EntityFrameworkCore/MGremy.Platform.Messaging.Storage.EntityFrameworkCore.csproj"/>
+        <!-- The stores are registered through AddMessaging -->
+        <ProjectReference Include="../../../../Platform/Messaging/MGremy.Platform.Messaging/MGremy.Platform.Messaging.csproj"/>
+
+        <!-- Real database (ContainersFixture) -->
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL"/>
+    </ItemGroup>
+
+</Project>

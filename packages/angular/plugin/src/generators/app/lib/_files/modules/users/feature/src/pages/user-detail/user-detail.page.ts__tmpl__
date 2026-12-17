@@ -1,0 +1,95 @@
+import { usersErrorHandler } from '../../users.error-handler';
+
+import { injectSlot, SlotOutlet } from '@mgremy/core/modules';
+import { LocalizedDatePipe } from '@mgremy/core/pipes';
+import { MgLoader } from '@mgremy/ng-primitives-extended/loader';
+import { MgButton } from '@mgremy/ng-primitives/button';
+import {
+  MgDialog,
+  MgDialogDescription,
+  MgDialogOverlay,
+  MgDialogTitle,
+  MgDialogTrigger,
+} from '@mgremy/ng-primitives/dialog';
+import { NgpTabButton, NgpTabList, NgpTabPanel, NgpTabset } from 'ng-primitives/tabs';
+
+import { TranslatePipe } from '@ngx-translate/core';
+
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
+import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Router } from '@angular/router';
+import { AppToast, injectAuthorization } from '@libs/platform';
+import { UsersApi } from '@libs/users/data-access';
+import { USER_DETAIL_TABS, UsersPermissions } from '@libs/users/model';
+import { finalize } from 'rxjs';
+
+/** A user, and the tabs that the other modules add to it */
+@Component({
+  selector: '<%= prefix %>-user-detail-page',
+  imports: [
+    LocalizedDatePipe,
+    MgButton,
+    MgDialog,
+    MgDialogDescription,
+    MgDialogOverlay,
+    MgDialogTitle,
+    MgDialogTrigger,
+    MgLoader,
+    NgpTabButton,
+    NgpTabList,
+    NgpTabPanel,
+    NgpTabset,
+    SlotOutlet,
+    TranslatePipe,
+  ],
+  templateUrl: './user-detail.page.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export default class UserDetailPage {
+  private readonly _usersApi = inject(UsersApi);
+  private readonly _router = inject(Router);
+  private readonly _toast = inject(AppToast);
+  private readonly _destroyRef = inject(DestroyRef);
+  private readonly _authorization = injectAuthorization();
+  private readonly _onError = usersErrorHandler();
+
+  readonly userId = input.required<string>();
+
+  protected readonly user = rxResource({
+    params: () => this.userId(),
+    stream: ({ params }) => this._usersApi.getById(params, this._onError),
+  });
+
+  protected readonly tabs = injectSlot(USER_DETAIL_TABS);
+  protected readonly openTab = signal<string | undefined>('overview');
+  protected readonly deleting = signal(false);
+
+  protected readonly canDelete = computed(() =>
+    this._authorization.isAuthorized({ permissions: UsersPermissions.Write })
+  );
+
+  protected delete(close: () => void): void {
+    this.deleting.set(true);
+    this._usersApi
+      .delete(this.userId(), this._onError)
+      .pipe(
+        finalize(() => {
+          this.deleting.set(false);
+          close();
+        }),
+        takeUntilDestroyed(this._destroyRef)
+      )
+      .subscribe(() => {
+        this._toast.success({ text: 'users.detail.deleted' });
+        void this._router.navigate(['/users']);
+      });
+  }
+}

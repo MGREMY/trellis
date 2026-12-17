@@ -1,0 +1,22 @@
+{
+  "name": "@mgremy/plugin",
+  "version": "0.25.0",
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "url": "https://github.com/MGREMY/trellis"
+  },
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "dependencies": {
+    "@nx/devkit": "24.1.0",
+    "@nx/angular": "24.1.0",
+    "tslib": "^2.3.0"
+  },
+  "generators": "./generators.json",
+  "nx-migrations": {
+    "migrations": "./migrations.json"
+  }
+}

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="../../../../Platform/Messaging/MGremy.Platform.Messaging.Abstractions/MGremy.Platform.Messaging.Abstractions.csproj"/>
+        <!-- The consumers and the schedules belong to modules: the tests declare them with AddModules -->
+        <ProjectReference Include="../../../../Platform/MGremy.Platform/MGremy.Platform.csproj"/>
+
+        <PackageReference Include="Microsoft.Extensions.Hosting"/>
+    </ItemGroup>
+
+</Project>

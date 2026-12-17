@@ -1,0 +1,44 @@
+import nx from '@nx/eslint-plugin';
+
+export default [
+  ...nx.configs['flat/base'],
+  ...nx.configs['flat/typescript'],
+  ...nx.configs['flat/javascript'],
+  {
+    ignores: ['**/dist', '**/node_modules', '**/.angular', '**/.nx', '**/tmp', '**/out-tsc'],
+  },
+  {
+    files: [
+      '**/*.ts',
+      '**/*.tsx',
+      '**/*.cts',
+      '**/*.mts',
+      '**/*.js',
+      '**/*.jsx',
+      '**/*.cjs',
+      '**/*.mjs',
+    ],
+    rules: {
+      // Layers, from the project tags (finer rules between the modules: dependency-cruiser.mjs)
+      '@nx/enforce-module-boundaries': [
+        'error',
+        {
+          enforceBuildableLibDependency: true,
+          allowCircularSelfDependency: true,
+          allow: ['^.*/eslint(\\.base)?\\.config\\.[cm]?js$', '^.*/tools/eslint/.*\\.config\\.[cm]?js$'],
+          depConstraints: [
+            // The composition root: the platform, the shell and the modules
+            { sourceTag: 'app', onlyDependOnLibsWithTags: ['platform', 'shell', 'module'] },
+            // The shell sees the modules only at runtime, through the module registry of @mgremy/core
+            { sourceTag: 'shell', onlyDependOnLibsWithTags: ['platform'] },
+            { sourceTag: 'platform', onlyDependOnLibsWithTags: [] },
+            // data-access and feature of a module; the model of another module only (dependency-cruiser)
+            { sourceTag: 'module', onlyDependOnLibsWithTags: ['platform', 'module', 'module-model'] },
+            // The model of a module: what other modules may import, so it imports no library
+            { sourceTag: 'module-model', onlyDependOnLibsWithTags: [] },
+          ],
+        },
+      ],
+    },
+  },
+];

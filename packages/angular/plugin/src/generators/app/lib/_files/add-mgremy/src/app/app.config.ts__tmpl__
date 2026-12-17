@@ -1,0 +1,30 @@
+import { appRoutes } from './app.routes';
+
+import { provideAppModules } from '@mgremy/core/modules';
+
+import { provideNgIconsConfig } from '@ng-icons/core';
+
+import {
+  ApplicationConfig,
+  provideBrowserGlobalErrorListeners,
+  provideZonelessChangeDetection,
+} from '@angular/core';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { NOTIFICATIONS_MODULE } from '@libs/notifications/feature';
+import { providePlatform } from '@libs/platform';
+import { ROLES_MODULE } from '@libs/roles/feature';
+import { provideShell } from '@libs/shell';
+import { USERS_MODULE } from '@libs/users/feature';
+
+/** Composition root: the platform, the shell and the modules */
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideZonelessChangeDetection(),
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(appRoutes, withComponentInputBinding()),
+    provideNgIconsConfig({ size: '16px' }),
+    providePlatform(),
+    provideShell(),
+    provideAppModules({ modules: [USERS_MODULE, ROLES_MODULE, NOTIFICATIONS_MODULE] }),
+  ],
+};

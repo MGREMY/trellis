@@ -1,0 +1,66 @@
+import * as z from 'zod';
+
+/** Comparison applied by a `FilterRequest` to a property */
+export enum FilterRequestOperator {
+  Equal = 0,
+  NotEqual = 1,
+  LessThan = 2,
+  LessThanOrEqual = 3,
+  GreaterThan = 4,
+  GreaterThanOrEqual = 5,
+  Contains = 6,
+  NotContains = 7,
+  StartWith = 8,
+  EndWith = 9,
+}
+
+/** How a `FilterRequest` combines with the previous ones */
+export enum FilterRequestLogic {
+  And = 0,
+  Or = 1,
+}
+
+/** Filter on one property, optionally with nested filters */
+export interface FilterRequest {
+  readonly propertyName: string;
+  readonly filterOperator: FilterRequestOperator;
+  /** `null` compares with null */
+  readonly value: string | null;
+  readonly filterLogic: FilterRequestLogic;
+  readonly filters?: readonly FilterRequest[];
+}
+
+/** Sort on one property */
+export interface SortRequest {
+  readonly propertyName: string;
+  readonly isDescending: boolean;
+}
+
+/** Request for one page: the body of a `QUERY` on a list of the API */
+export interface PaginationRequest {
+  readonly pageNumber: number;
+  readonly pageSize: number;
+  readonly sortRequests?: readonly SortRequest[];
+  readonly filterRequests?: readonly FilterRequest[];
+}
+
+/** One page returned by the API */
+export interface PaginationResponse<T> {
+  readonly pageNumber: number;
+  readonly pageSize: number;
+  readonly hasNextPage: boolean;
+  readonly hasPreviousPage: boolean;
+  readonly totalPages: number;
+  readonly data: readonly T[];
+}
+
+/** Builds the schema of a page whose items match `itemSchema` */
+export const PaginationResponseSchema = <T extends z.ZodType>(itemSchema: T) =>
+  z.object({
+    pageNumber: z.number(),
+    pageSize: z.number(),
+    hasNextPage: z.boolean(),
+    hasPreviousPage: z.boolean(),
+    totalPages: z.number(),
+    data: z.array(itemSchema),
+  });

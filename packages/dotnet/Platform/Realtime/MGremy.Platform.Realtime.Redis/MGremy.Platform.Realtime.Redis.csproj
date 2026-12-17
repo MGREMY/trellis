@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>MGremy.Platform.Realtime.Redis</PackageId>
+        <Description>Realtime signals of a modular monolith on Redis publish/subscribe: the IRealtimeSignal of MGremy.Platform.Realtime.Abstractions, delivered to every running instance.</Description>
+        <PackageTags>modular-monolith;realtime;redis;pubsub</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../MGremy.Platform.Realtime.Abstractions/MGremy.Platform.Realtime.Abstractions.csproj"/>
+
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection"/>
+        <PackageReference Include="StackExchange.Redis"/>
+    </ItemGroup>
+
+</Project>

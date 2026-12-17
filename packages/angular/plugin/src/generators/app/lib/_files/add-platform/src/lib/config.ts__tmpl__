@@ -1,0 +1,19 @@
+import { environment } from '../environments/environment';
+
+import { createConfig } from '@mgremy/core';
+
+import * as z from 'zod';
+
+/**
+ * Configuration of the application: `assets/config.json` at runtime, over the build-time environment (the values of
+ * the local development). An empty value fails the validation: the application does not start.
+ */
+export const { loadConfig, provideConfig, injectConfig } = createConfig({
+  schema: z.object({
+    /** Base URL of the API, behind the same origin as the application */
+    apiUrl: z.string().min(1),
+    /** Language of a user who has not chosen one */
+    defaultLanguage: z.string().min(1),
+  }),
+  environment,
+});

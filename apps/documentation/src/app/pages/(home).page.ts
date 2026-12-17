@@ -1,4 +1,5 @@
 import { HomeEventForm } from '../components/home/home-event-form';
+import { HomeModule } from '../components/home/home-module';
 import { HomeSnippet } from '../components/home/home-snippet';
 
 import { THEME_SERVICE } from '@mgremy/core';
@@ -12,17 +13,174 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [RouterLink, MgButton, MgSwitch, MgSwitchThumb, NgIcon, HomeSnippet, HomeEventForm],
+  imports: [
+    RouterLink,
+    MgButton,
+    MgSwitch,
+    MgSwitchThumb,
+    NgIcon,
+    HomeModule,
+    HomeSnippet,
+    HomeEventForm,
+  ],
   template: `
     <main class="mx-auto flex max-w-5xl flex-col gap-24 px-5 pt-16 pb-24 sm:px-8 sm:pt-24">
       <section class="flex flex-col gap-8">
         <div class="flex max-w-3xl flex-col gap-5">
           <h1 class="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-            Styled Angular components, on your own elements
+            A .NET back and an Angular front that fit together
           </h1>
           <p class="max-w-2xl text-lg text-pretty text-ink/70">
+            Trellis generates both applications, and the modules inside them. A module has the same
+            id on each side: its routes, its permissions and its errors follow. Try another one.
+          </p>
+        </div>
+
+        <app-home-module />
+
+        <div class="flex flex-wrap gap-2">
+          <a
+            mgButton
+            variant="primary"
+            routerLink="/trellis">
+            Discover Trellis
+          </a>
+          <a
+            mgButton
+            variant="ghost"
+            routerLink="/ng-primitives">
+            Only need the components?
+          </a>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-8">
+        <div class="flex max-w-2xl flex-col gap-3">
+          <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">
+            Two applications, ready to run
+          </h2>
+          <p class="text-ink/70">
+            The templates are opinionated, and made for each other: the gateway of the back serves
+            the front and holds the session, so the browser never sees a token.
+          </p>
+        </div>
+
+        <div class="grid gap-12 md:grid-cols-2">
+          <div class="flex min-w-0 flex-col gap-4">
+            <h3 class="text-lg font-semibold">The back</h3>
+            <pre
+              class="overflow-x-auto rounded-lg bg-surface px-4 py-3 font-mono text-xs ring-1 ring-line sm:text-sm"><code><span class="block">dotnet new install MGremy.Templates</span><span class="block">dotnet new mgremy-app -n MyWiki</span></code></pre>
+            <ul class="flex list-disc flex-col gap-1.5 pl-5 text-sm text-ink/70 marker:text-ink/30">
+              <li>An API made of modules, a Worker and a database migrator</li>
+              <li>A gateway with the login, through OpenID Connect</li>
+              <li>Users, roles and notifications already written</li>
+              <li>Everything started by one command, with Aspire</li>
+            </ul>
+            <a
+              class="text-sm font-medium underline underline-offset-4"
+              routerLink="/trellis/back/application/create">
+              Create the back
+            </a>
+          </div>
+          <div class="flex min-w-0 flex-col gap-4">
+            <h3 class="text-lg font-semibold">The front</h3>
+            <pre
+              class="overflow-x-auto rounded-lg bg-surface px-4 py-3 font-mono text-xs ring-1 ring-line sm:text-sm"><code><span class="block">npx create-nx-workspace --preset=&#64;mgremy/plugin</span><span class="block">nx g &#64;mgremy/plugin:app</span></code></pre>
+            <ul class="flex list-disc flex-col gap-1.5 pl-5 text-sm text-ink/70 marker:text-ink/30">
+              <li>A layout with its navigation, its search and its notifications</li>
+              <li>The pages of the users and of the roles</li>
+              <li>Translations, and a configuration read at startup</li>
+              <li>A Docker image, the GitHub workflows, lint and tests</li>
+            </ul>
+            <a
+              class="text-sm font-medium underline underline-offset-4"
+              routerLink="/trellis/front/application/create">
+              Create the front
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-8">
+        <div class="flex max-w-2xl flex-col gap-3">
+          <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">
+            The packages behind them
+          </h2>
+          <p class="text-ink/70">
+            The generated code is yours. What every application needs stays in packages, on NuGet
+            and on npm, released together with one version.
+          </p>
+        </div>
+
+        <div class="grid gap-12 md:grid-cols-2">
+          <div class="flex min-w-0 flex-col gap-5">
+            <div class="flex flex-col gap-2">
+              <h3 class="text-lg font-semibold">.NET</h3>
+              <p class="text-sm text-ink/70">
+                A module only knows the contracts, the host chooses the engines. See
+                <a
+                  class="font-medium text-ink underline underline-offset-4"
+                  routerLink="/trellis/back/packages"
+                  >every .NET package</a
+                >.
+              </p>
+            </div>
+            <dl class="divide-y divide-line border-y border-line">
+              @for (service of dotnetServices; track service.name) {
+                <div class="flex flex-col gap-1 py-3">
+                  <dt class="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <a
+                      class="font-medium hover:underline hover:underline-offset-4"
+                      [routerLink]="service.path">
+                      {{ service.name }}
+                    </a>
+                    <code class="text-xs text-ink/60">{{ service.provider }}</code>
+                  </dt>
+                  <dd class="text-sm text-ink/70">{{ service.description }}</dd>
+                </div>
+              }
+            </dl>
+          </div>
+          <div class="flex min-w-0 flex-col gap-5">
+            <div class="flex flex-col gap-2">
+              <h3 class="text-lg font-semibold">Angular</h3>
+              <p class="text-sm text-ink/70">
+                Each service is set up once, in the configuration of the application. See
+                <a
+                  class="font-medium text-ink underline underline-offset-4"
+                  routerLink="/trellis/front/packages"
+                  >every Angular package</a
+                >.
+              </p>
+            </div>
+            <dl class="divide-y divide-line border-y border-line">
+              @for (service of angularServices; track service.name) {
+                <div class="flex flex-col gap-1 py-3">
+                  <dt class="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <a
+                      class="font-medium hover:underline hover:underline-offset-4"
+                      [routerLink]="service.path">
+                      {{ service.name }}
+                    </a>
+                    <code class="text-xs text-ink/60">{{ service.provider }}</code>
+                  </dt>
+                  <dd class="text-sm text-ink/70">{{ service.description }}</dd>
+                </div>
+              }
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="flex flex-col gap-8">
+        <div class="flex max-w-3xl flex-col gap-3">
+          <h2 class="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
+            Styled components, on your own elements
+          </h2>
+          <p class="text-pretty text-ink/70">
             Put a directive on a native element: it gets the behavior and the accessibility of
-            ng-primitives, and a style you can change. Try the values below.
+            ng-primitives, and a style you can change. The components work in any Angular
+            application, with or without Trellis. Try the values below.
           </p>
         </div>
 
@@ -44,13 +202,13 @@ import { RouterLink } from '@angular/router';
             <a
               mgButton
               variant="primary"
-              routerLink="/documentation/ng-primitives">
+              routerLink="/ng-primitives">
               Get started
             </a>
             <a
               mgButton
               variant="ghost"
-              routerLink="/browse">
+              routerLink="/ng-primitives/components">
               Browse the components
             </a>
           </div>
@@ -59,10 +217,10 @@ import { RouterLink } from '@angular/router';
 
       <section class="flex flex-col gap-8">
         <div class="flex max-w-2xl flex-col gap-3">
-          <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">Built to work together</h2>
+          <h3 class="text-lg font-semibold">A form, with eight of them</h3>
           <p class="text-ink/70">
-            A form made of eight components and the signal forms of Angular: the errors show up in
-            their field, the date opens in a popover, and creating the event shows a toast.
+            With the signal forms of Angular: the errors show up in their field, the date opens in a
+            popover, and creating the event shows a toast.
           </p>
         </div>
 
@@ -95,72 +253,6 @@ import { RouterLink } from '@angular/router';
           </div>
         </div>
       </section>
-
-      <section class="grid gap-12 md:grid-cols-2">
-        <div class="flex min-w-0 flex-col gap-5">
-          <div class="flex flex-col gap-3">
-            <h2 class="text-2xl font-semibold tracking-tight">The application around them</h2>
-            <p class="text-ink/70">
-              <a
-                class="font-medium text-ink underline underline-offset-4"
-                routerLink="/documentation/core"
-                >&#64;mgremy/core</a
-              >
-              gives the services most applications need, each set up in
-              <code class="text-ink">app.config.ts</code>.
-            </p>
-          </div>
-          <dl class="divide-y divide-line border-y border-line">
-            @for (service of services; track service.name) {
-              <div class="flex flex-col gap-1 py-3">
-                <dt class="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <a
-                    class="font-medium hover:underline hover:underline-offset-4"
-                    [routerLink]="service.path">
-                    {{ service.name }}
-                  </a>
-                  <code class="text-xs text-ink/60">{{ service.provider }}</code>
-                </dt>
-                <dd class="text-sm text-ink/70">{{ service.description }}</dd>
-              </div>
-            }
-          </dl>
-        </div>
-
-        <div class="flex min-w-0 flex-col gap-5">
-          <div class="flex flex-col gap-3">
-            <h2 class="text-2xl font-semibold tracking-tight">A new application, ready to run</h2>
-            <p class="text-ink/70">
-              The
-              <a
-                class="font-medium text-ink underline underline-offset-4"
-                routerLink="/documentation/plugin/generator"
-                >Nx generators</a
-              >
-              create a workspace and an application that already use every library.
-            </p>
-          </div>
-          <pre
-            class="overflow-x-auto rounded-lg bg-surface px-4 py-3 font-mono text-xs ring-1 ring-line sm:text-sm"><code><span class="block">npx create-nx-workspace --preset=&#64;mgremy/plugin</span><span class="block">nx g &#64;mgremy/plugin:app</span></code></pre>
-          <ul class="flex list-disc flex-col gap-1.5 pl-5 text-sm text-ink/70 marker:text-ink/30">
-            <li>The libraries, Tailwind and the configuration of every service</li>
-            <li>Translations and a runtime configuration read at startup</li>
-            <li>A Docker image and the GitHub workflows</li>
-            <li>Lint, tests with coverage, Prettier and commit hooks</li>
-          </ul>
-          <p class="text-sm text-ink/70">
-            The templates are opinionated: they expect the backend of
-            <a
-              class="font-medium text-ink underline underline-offset-4"
-              href="https://github.com/MGREMY/my-app_back"
-              target="_blank"
-              rel="noopener noreferrer"
-              >my-app_back</a
-            >
-            in front of the application.
-          </p>
-        </div>
-      </section>
     </main>
 
     <footer class="mx-auto max-w-5xl px-5 sm:px-8">
@@ -170,7 +262,7 @@ import { RouterLink } from '@angular/router';
         <div class="flex gap-5">
           <a
             class="hover:text-ink"
-            href="https://github.com/MGREMY/nx_source"
+            href="https://github.com/MGREMY/trellis"
             target="_blank"
             rel="noopener noreferrer">
             GitHub
@@ -201,30 +293,57 @@ export default class HomePage {
   /** Class of the example: none follows the page, the opposite theme shows the nesting */
   protected readonly exampleTheme = computed(() => (this.opposite() ? this.oppositeTheme() : ''));
 
-  protected readonly services = [
+  protected readonly dotnetServices = [
+    {
+      name: 'HTTP',
+      provider: 'UseModules()',
+      description: 'Routes, versions, permissions, validation and errors of the modules.',
+      path: '/trellis/back/packages/http',
+    },
+    {
+      name: 'Messaging',
+      provider: 'AddMessaging()',
+      description: 'Messages saved with the data, then sent through RabbitMQ.',
+      path: '/trellis/back/packages/messaging',
+    },
+    {
+      name: 'Scheduling',
+      provider: 'AddScheduling()',
+      description: 'Tasks run on a schedule, with Quartz.NET.',
+      path: '/trellis/back/packages/scheduling',
+    },
+    {
+      name: 'Caching',
+      provider: 'AddCaching()',
+      description: 'In memory, shared between the instances through Redis.',
+      path: '/trellis/back/packages/caching',
+    },
+  ];
+
+  protected readonly angularServices = [
     {
       name: 'Configuration',
-      provider: 'provideRuntimeConfig()',
+      provider: 'createConfig()',
       description: 'Values read at startup from assets/config.json, over the build-time ones.',
-      path: '/documentation/core/services/config',
+      path: '/trellis/front/packages/config',
     },
     {
       name: 'Authentication',
-      provider: 'provideAuthConfig()',
+      provider: 'createAuth()',
       description: 'Session handled by a BFF: the browser never holds a token.',
-      path: '/documentation/core/services/auth',
+      path: '/trellis/front/packages/auth',
     },
     {
       name: 'Theme',
-      provider: 'provideThemeConfig()',
+      provider: 'provideTheme()',
       description: 'Light, dark or the system preference, set on the page.',
-      path: '/documentation/core/services/theme',
+      path: '/trellis/front/packages/theme',
     },
     {
       name: 'Translation',
-      provider: 'provideTranslationConfig()',
+      provider: 'provideTranslation()',
       description: 'The current language and the translations of the application.',
-      path: '/documentation/core/services/translation',
+      path: '/trellis/front/packages/translation',
     },
   ];
 

@@ -1,0 +1,48 @@
+{
+  "nav": {
+    "title": "Roles"
+  },
+  "list": {
+    "title": "Roles",
+    "new": "New role"
+  },
+  "fields": {
+    "name": "Name",
+    "system": "System",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "detail": {
+    "rename": "Rename",
+    "delete": "Delete",
+    "permissions": "Permissions",
+    "inactive_module": "module not active",
+    "included_roles": "Included roles",
+    "included_roles_text": "This role also gives the permissions of the roles it includes.",
+    "system": "This role is managed by the application: it cannot be changed.",
+    "delete_title": "Delete “{{ name }}”?",
+    "delete_text": "Its users lose its permissions. This cannot be undone.",
+    "deleted": "The role has been deleted",
+    "included": "Included"
+  },
+  "form": {
+    "new_title": "New role",
+    "edit_title": "Rename the role",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saved": "“{{ name }}” is saved"
+  },
+  "user_tab": {
+    "title": "Roles",
+    "show_unassigned": "Show the roles the user does not have",
+    "assigned": "Assigned"
+  },
+  "errors": {
+    "not_found": "This role does not exist",
+    "name_taken": "Another role already has this name",
+    "system_role": "This role is managed by the application",
+    "inclusion_cycle": "This role already includes the other one, through other roles",
+    "last_superadmin": "This is the last superadmin: give the role to someone else first",
+    "unknown_permission": "This permission does not exist"
+  }
+}

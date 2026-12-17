@@ -1,0 +1,11 @@
+import { BreadcrumbResolver } from '@mgremy/core/modules';
+
+import { inject } from '@angular/core';
+import { RolesApi } from '@libs/roles/data-access';
+import { map } from 'rxjs';
+
+/** Name of the role of the page. Silent when it fails: the page tells the user */
+export const roleNameBreadcrumb: BreadcrumbResolver = (route) =>
+  inject(RolesApi)
+    .getById(route.params['roleId'], () => 'handled')
+    .pipe(map((role) => role.name));

@@ -1,0 +1,58 @@
+import { BellItem, NotificationCenter } from '../notification-center';
+
+import { LocalizedDatePipe } from '@mgremy/core/pipes';
+import { MgButton } from '@mgremy/ng-primitives/button';
+import { MgPopover, MgPopoverTrigger } from '@mgremy/ng-primitives/popover';
+
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { heroBell } from '@ng-icons/heroicons/outline';
+import { TranslatePipe } from '@ngx-translate/core';
+
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { NotificationsApi, provideNotificationStream } from '@libs/notifications/data-access';
+
+/**
+ * Notifications of the user, in a popover. Added to the top bar of the shell by a slot, so outside of the services of
+ * the module: it provides its own, for the session.
+ */
+@Component({
+  selector: '<%= prefix %>-notification-bell',
+  imports: [
+    LocalizedDatePipe,
+    MgButton,
+    MgPopover,
+    MgPopoverTrigger,
+    NgIcon,
+    RouterLink,
+    TranslatePipe,
+  ],
+  templateUrl: './notification-bell.html',
+  providers: [
+    NotificationsApi,
+    provideNotificationStream(),
+    NotificationCenter,
+    provideIcons({ heroBell }),
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export default class NotificationBell {
+  private readonly _router = inject(Router);
+  protected readonly center = inject(NotificationCenter);
+
+  protected readonly items = computed(() =>
+    this.center.items().map(({ notification, rendered }) => ({
+      notification,
+      rendered,
+      // A URL with its query is parsed: routerLink would encode it again
+      link:
+        typeof rendered.link === 'string'
+          ? this._router.parseUrl(rendered.link)
+          : rendered.link && this._router.createUrlTree(rendered.link),
+    }))
+  );
+
+  protected open({ notification }: Pick<BellItem, 'notification'>): void {
+    if (!notification.isRead) this.center.markRead(notification.id);
+  }
+}

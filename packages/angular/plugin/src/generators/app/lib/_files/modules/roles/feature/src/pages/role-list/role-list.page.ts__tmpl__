@@ -1,0 +1,45 @@
+import { rolesErrorHandler } from '../../roles.error-handler';
+
+import { MgLoader } from '@mgremy/ng-primitives-extended/loader';
+import { MgTable, MgTableBody, MgTableHeader } from '@mgremy/ng-primitives-extended/table';
+import { MgButton } from '@mgremy/ng-primitives/button';
+
+import { TranslatePipe } from '@ngx-translate/core';
+
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { apiPaginated, injectAuthorization, Pager, SortHeader } from '@libs/platform';
+import { RolesApi } from '@libs/roles/data-access';
+import { RolesPermissions } from '@libs/roles/model';
+
+/** The roles, one page at a time */
+@Component({
+  selector: '<%= prefix %>-role-list-page',
+  imports: [
+    MgButton,
+    MgLoader,
+    MgTable,
+    MgTableBody,
+    MgTableHeader,
+    Pager,
+    RouterLink,
+    SortHeader,
+    TranslatePipe,
+  ],
+  templateUrl: './role-list.page.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export default class RoleListPage {
+  private readonly _rolesApi = inject(RolesApi);
+  private readonly _authorization = injectAuthorization();
+  private readonly _onError = rolesErrorHandler();
+
+  protected readonly roles = apiPaginated((request) => this._rolesApi.get(request, this._onError));
+
+  // mgTable does not accept a readonly array
+  protected readonly rows = computed(() => [...this.roles.items()]);
+
+  protected readonly canWrite = computed(() =>
+    this._authorization.isAuthorized({ permissions: RolesPermissions.Write })
+  );
+}

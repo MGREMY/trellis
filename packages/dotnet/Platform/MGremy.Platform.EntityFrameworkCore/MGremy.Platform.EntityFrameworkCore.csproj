@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>MGremy.Platform.EntityFrameworkCore</PackageId>
+        <Description>Entity Framework Core for the hosts of a modular monolith: refuses to start on a database with pending migrations.</Description>
+        <PackageTags>modular-monolith;efcore;migrations;startup</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../MGremy.Platform.Abstractions/MGremy.Platform.Abstractions.csproj"/>
+
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Relational"/>
+    </ItemGroup>
+
+</Project>

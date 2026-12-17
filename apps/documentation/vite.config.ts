@@ -1,5 +1,7 @@
 /// <reference types="vitest" />
 
+import { llmsPlugin } from './llms-plugin';
+
 import analog from '@analogjs/platform';
 import angular from '@analogjs/vite-plugin-angular';
 import { nxReadySignal } from '@nx/vite/plugins/nx-ready-signal.plugin';
@@ -55,23 +57,17 @@ export default defineConfig(({ mode }) => {
               },
             },
             highlighter: {
-              additionalLangs: ['bash'],
+              additionalLangs: ['bash', 'csharp', 'http', 'nginx', 'xml', 'yaml'],
               themes: ['material-theme-lighter', 'material-theme-darker'],
             },
           },
         },
       }),
-      // Analog 3 reads these options from angular() only: analog() silently ignores them
       angular({
         liveReload: true,
-        fileReplacements: [
-          {
-            replace: 'apps/documentation/src/environments/environment.ts',
-            with: `apps/documentation/src/environments/environment.${mode}.ts`,
-          },
-        ],
       }),
       sourceQueryPlugin(),
+      llmsPlugin(),
       nxReadySignal(),
     ],
     define: {

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>MGremy.Platform.Messaging.Storage.EntityFrameworkCore</PackageId>
+        <Description>Stores the outbox and the inbox of the messaging of a modular monolith in the DbContext of the application, on any database EF Core supports. The tables come with the migrations of the application.</Description>
+        <PackageTags>modular-monolith;messaging;outbox;inbox;efcore</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../MGremy.Platform.Messaging.Abstractions/MGremy.Platform.Messaging.Abstractions.csproj"/>
+
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Relational"/>
+    </ItemGroup>
+
+</Project>

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>MGremy.Platform.Storage.S3</PackageId>
+        <Description>File storage of a modular monolith in an S3 bucket (AWS, MinIO, SeaweedFS or any S3-compatible service): one bucket per storage, one key prefix per module.</Description>
+        <PackageTags>modular-monolith;storage;files;s3</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../MGremy.Platform.Storage.Abstractions/MGremy.Platform.Storage.Abstractions.csproj"/>
+
+        <PackageReference Include="AWSSDK.S3"/>
+    </ItemGroup>
+
+</Project>

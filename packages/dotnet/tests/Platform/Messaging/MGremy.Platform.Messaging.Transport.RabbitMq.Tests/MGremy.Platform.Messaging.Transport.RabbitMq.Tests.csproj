@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="../../../../Platform/Messaging/MGremy.Platform.Messaging.Transport.RabbitMq/MGremy.Platform.Messaging.Transport.RabbitMq.csproj"/>
+        <!-- The messages go from end to end: the engine, its storage and the modules -->
+        <ProjectReference Include="../../../../Platform/Messaging/MGremy.Platform.Messaging/MGremy.Platform.Messaging.csproj"/>
+        <ProjectReference Include="../../../../Platform/Messaging/MGremy.Platform.Messaging.Storage.EntityFrameworkCore/MGremy.Platform.Messaging.Storage.EntityFrameworkCore.csproj"/>
+        <ProjectReference Include="../../../../Platform/MGremy.Platform/MGremy.Platform.csproj"/>
+
+        <PackageReference Include="Microsoft.Extensions.Hosting"/>
+        <!-- Real database (ContainersFixture) -->
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL"/>
+        <!-- Reads and writes the queues as another application would -->
+        <PackageReference Include="RabbitMQ.Client"/>
+    </ItemGroup>
+
+</Project>

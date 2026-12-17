@@ -1,16 +1,26 @@
 {
   "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "parallel": 4,
   "namedInputs": {
-    "default": ["{projectRoot}/**/*", "sharedGlobals"],
+    "default": [
+      "sharedGlobals",
+      "{projectRoot}/**/*",
+      "!{projectRoot}/**/bin/**/*",
+      "!{projectRoot}/**/obj/**/*"
+    ],
     "production": [
       "default",
       "!{projectRoot}/eslint.config.mjs",
       "!{projectRoot}/**/*.spec.ts",
-      "!{projectRoot}/tsconfig.spec.json"
+      "!{projectRoot}/tsconfig.spec.json",
+      "!{projectRoot}/**/*.Tests/**/*"
     ],
     "sharedGlobals": []
   },
   "targetDefaults": {
+    "nx-release-publish": {
+      "dependsOn": ["build"]
+    },
     "@nx/angular:package": {
       "cache": true,
       "dependsOn": ["^build"],
@@ -35,7 +45,29 @@
         "testTargetName": "test",
         "testMode": "run"
       },
-      "include": ["packages/**/*"]
+      "include": ["packages/angular/**/*", "tools/trellis-plugin/**/*"]
+    },
+    {
+      "plugin": "@nx/dotnet",
+      "include": ["packages/dotnet/**"],
+      "exclude": ["packages/dotnet/templates/app/**", "packages/dotnet/templates/module/**"],
+      "options": {
+        "test": {
+          "outputs": ["{workspaceRoot}/coverage/packages/dotnet/{projectName}"],
+          "options": {
+            "cwd": ".",
+            "args": [
+              "--project",
+              "{projectRoot}",
+              "--no-build",
+              "--no-restore",
+              "--coverlet",
+              "--results-directory",
+              "coverage/packages/dotnet/{projectName}"
+            ]
+          }
+        }
+      }
     }
   ],
   "generators": {
@@ -54,10 +86,38 @@
     }
   },
   "release": {
-    "projects": ["packages/**"],
+    "projects": [
+      "core",
+      "styles",
+      "ng-primitives",
+      "ng-primitives-extended",
+      "plugin",
+      "MGremy.Specifications",
+      "MGremy.Platform",
+      "MGremy.Platform.EntityFrameworkCore",
+      "MGremy.Platform.Abstractions",
+      "MGremy.Platform.AspNetCore",
+      "MGremy.Platform.AspNetCore.EntityFrameworkCore",
+      "MGremy.Platform.Caching.Abstractions",
+      "MGremy.Platform.Caching.FusionCache",
+      "MGremy.Platform.Caching.FusionCache.Redis",
+      "MGremy.Platform.Storage.Abstractions",
+      "MGremy.Platform.Storage.Local",
+      "MGremy.Platform.Storage.S3",
+      "MGremy.Platform.Realtime.Abstractions",
+      "MGremy.Platform.Realtime.Redis",
+      "MGremy.Platform.Scheduling.Abstractions",
+      "MGremy.Platform.Scheduling.Quartz",
+      "MGremy.Platform.Messaging.Abstractions",
+      "MGremy.Platform.Messaging.Storage.EntityFrameworkCore",
+      "MGremy.Platform.Messaging.Transport.RabbitMq",
+      "MGremy.Platform.Messaging",
+      "MGremy.Templates"
+    ],
     "projectsRelationship": "fixed",
     "version": {
       "preVersionCommand": "pnpm exec nx run-many --target=build",
+      "versionActions": "tools/trellis-plugin/src/release/version-actions.ts",
       "conventionalCommits": true,
       "updateDependents": "always",
       "applyPreidToDependents": true

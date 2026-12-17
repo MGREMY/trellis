@@ -1,0 +1,11 @@
+import * as z from 'zod';
+
+/** Schema of a result of the `/search` endpoint of a module: what matches is chosen by the back */
+export const SearchItemSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  description: z.string().nullish(),
+});
+
+/** A result of the `/search` endpoint of a module */
+export type SearchItem = z.output<typeof SearchItemSchema>;

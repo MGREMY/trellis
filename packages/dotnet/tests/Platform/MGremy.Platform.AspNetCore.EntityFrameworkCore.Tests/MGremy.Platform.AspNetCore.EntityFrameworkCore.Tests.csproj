@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="../../../Platform/MGremy.Platform.AspNetCore.EntityFrameworkCore/MGremy.Platform.AspNetCore.EntityFrameworkCore.csproj"/>
+
+        <PackageReference Include="Microsoft.AspNetCore.TestHost"/>
+    </ItemGroup>
+
+</Project>

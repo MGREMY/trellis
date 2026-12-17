@@ -1,0 +1,30 @@
+import { MgButton } from '@mgremy/ng-primitives/button';
+
+import { TranslatePipe } from '@ngx-translate/core';
+
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { injectAuth } from '@libs/platform';
+
+/**
+ * Shown by the Gateway when it refuses a login that the identity provider accepted (deleted account, API
+ * unreachable). There is no session: the page is public, outside the shell
+ */
+@Component({
+  selector: '<%= prefix %>-account-unavailable-page',
+  imports: [MgButton, TranslatePipe],
+  template: `
+    <h1 class="text-2xl font-semibold">{{ 'shell.account_unavailable.title' | translate }}</h1>
+    <p class="my-4">{{ 'shell.account_unavailable.text' | translate }}</p>
+    <button
+      mgButton
+      type="button"
+      (click)="auth.login('/')">
+      {{ 'shell.account_unavailable.login' | translate }}
+    </button>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'block p-6' },
+})
+export class AccountUnavailablePage {
+  protected readonly auth = injectAuth();
+}

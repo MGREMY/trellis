@@ -1,0 +1,15 @@
+import { AppModule } from '@mgremy/core/modules';
+
+import type { AppRequirement } from '@libs/platform';
+import { <%= idClass %>Permissions } from '@libs/<%= id %>/model';
+
+/** Descriptor of the module, in the main bundle: everything else goes through an `import()` */
+export const <%= idConstant %>_MODULE: AppModule<AppRequirement> = {
+  id: '<%= id %>',
+  requirement: { permissions: <%= idClass %>Permissions.Read },
+  routes: () => import('./<%= id %>.routes'),
+  translations: {
+    'en-US': () => import('./i18n/en-US.json'),
+    'fr-FR': () => import('./i18n/fr-FR.json'),
+  },
+};

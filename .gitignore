@@ -9,7 +9,7 @@ out-tsc
 node_modules
 
 # IDEs and editors
-/.idea
+.idea/
 .project
 .classpath
 .c9/
@@ -53,3 +53,16 @@ vitest.config.*.timestamp*
 
 # Dependency graph generation
 dependency-graph.svg
+
+# .NET (build outputs, test results; packages are packed into dist/packages/dotnet)
+**/bin/
+**/obj/
+/artifacts/
+**/TestResults/
+.vs/
+*.user
+*.DotSettings.user
+*.binlog
+coverage.cobertura*.xml
+*.nupkg
+*.snupkg

@@ -1,5 +1,12 @@
-# Each project is uploaded with its own flag (see .github/workflows/reusable_codecov.yml). A pull request only tests
-# the affected projects: the last coverage of the others is carried forward.
+# One flag per stack, angular and dotnet (see .github/workflows/reusable_codecov.yml). The last coverage of a stack that a
+# pull request does not test is carried forward.
 flag_management:
   default_rules:
     carryforward: true
+  individual_flags:
+    - name: angular
+      paths:
+        - packages/angular/
+    - name: dotnet
+      paths:
+        - packages/dotnet/

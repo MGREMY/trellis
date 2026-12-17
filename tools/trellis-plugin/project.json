@@ -1,0 +1,41 @@
+{
+  "name": "trellis-plugin",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "tools/trellis-plugin/src",
+  "projectType": "library",
+  "tags": ["tooling"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/tools/trellis-plugin",
+        "main": "tools/trellis-plugin/src/index.ts",
+        "tsConfig": "tools/trellis-plugin/tsconfig.lib.json",
+        "assets": [
+          "tools/trellis-plugin/*.md",
+          {
+            "input": "./tools/trellis-plugin/src",
+            "glob": "**/!(*.ts)",
+            "output": "./src"
+          },
+          {
+            "input": "./tools/trellis-plugin/src",
+            "glob": "**/*.d.ts",
+            "output": "./src"
+          },
+          {
+            "input": "./tools/trellis-plugin",
+            "glob": "generators.json",
+            "output": "."
+          },
+          {
+            "input": "./tools/trellis-plugin",
+            "glob": "executors.json",
+            "output": "."
+          }
+        ]
+      }
+    }
+  }
+}

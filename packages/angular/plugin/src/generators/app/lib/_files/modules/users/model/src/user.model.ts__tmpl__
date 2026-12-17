@@ -1,0 +1,16 @@
+import { isoDate } from '@mgremy/core/models';
+
+import * as z from 'zod';
+
+/** Schema of a user returned by the API. The back fills it from the token at each sign-in: it is not edited here */
+export const UserSchema = z.object({
+  id: z.guid(),
+  userName: z.string(),
+  email: z.string(),
+  createdAt: isoDate,
+  /** Version read with the user, sent back by a change: the API refuses it when the user changed since */
+  version: z.number(),
+});
+
+/** A user */
+export type User = z.output<typeof UserSchema>;

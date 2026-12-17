@@ -1,0 +1,5 @@
+/** Permissions of the module, the same as on the back */
+export const <%= idClass %>Permissions = {
+  Read: '<%= id %>:read',
+  Write: '<%= id %>:write',
+} as const;
