@@ -85,6 +85,10 @@ The introduction and the guides are in both, ng-primitives is in the front. In t
 the API from the metadata. The description of a page is its first paragraph. A new folder of pages
 must be added to `DOCUMENTATIONS`, as in the sidebar.
 
+The links hold `__SITE_URL__` in the build: nginx replaces it by the address of the request, so that
+the same image works on `doc.*` and on `next.doc.*`. The proxy must pass `Host` and
+`X-Forwarded-Proto`.
+
 The overview pages link to these files with `<a href="..." download>`: without `download`, the
 router of the site would take the link.
 

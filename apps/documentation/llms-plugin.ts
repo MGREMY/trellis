@@ -5,7 +5,8 @@ import type { Plugin } from 'vite';
 import { globSync, readFileSync } from 'fs';
 import { basename, join } from 'path';
 
-const SITE = 'https://doc.mgremy.xyz';
+/** Address of the site, unknown at build time: replaced by the one of the request, by nginx and the dev server */
+const SITE = '__SITE_URL__';
 const CONTENT = join(__dirname, 'src/content');
 const METADATA = join(__dirname, '../../tmp/packages');
 
@@ -76,7 +77,7 @@ export function llmsPlugin(): Plugin {
         if (file === undefined) return next();
 
         response.setHeader('Content-Type', 'text/plain; charset=utf-8');
-        response.end(file);
+        response.end(file.replaceAll(SITE, `http://${request.headers.host}`));
       });
     },
     generateBundle() {

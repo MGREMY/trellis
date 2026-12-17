@@ -86,9 +86,9 @@ the hosts choose them, in their `Program.cs`.
 ## For the AI agents
 
 This documentation also exists as plain Markdown. Download the files of the side you work on, or
-give their address to your agent:
+copy the address of a link for your agent:
 
-| Side  | List of the pages                                                                | All the pages in one file                                                                       | Address                                         |
-| ----- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| Back  | <a href="/trellis/back/llms.txt" download="trellis-back-llms.txt">llms.txt</a>   | <a href="/trellis/back/llms-full.txt" download="trellis-back-llms-full.txt">llms-full.txt</a>   | `https://doc.mgremy.xyz/trellis/back/llms.txt`  |
-| Front | <a href="/trellis/front/llms.txt" download="trellis-front-llms.txt">llms.txt</a> | <a href="/trellis/front/llms-full.txt" download="trellis-front-llms-full.txt">llms-full.txt</a> | `https://doc.mgremy.xyz/trellis/front/llms.txt` |
+| Side  | List of the pages                                                                | All the pages in one file                                                                       |
+| ----- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Back  | <a href="/trellis/back/llms.txt" download="trellis-back-llms.txt">llms.txt</a>   | <a href="/trellis/back/llms-full.txt" download="trellis-back-llms-full.txt">llms-full.txt</a>   |
+| Front | <a href="/trellis/front/llms.txt" download="trellis-front-llms.txt">llms.txt</a> | <a href="/trellis/front/llms-full.txt" download="trellis-front-llms-full.txt">llms-full.txt</a> |
