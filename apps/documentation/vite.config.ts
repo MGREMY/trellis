@@ -55,7 +55,7 @@ export default defineConfig(({ mode }) => {
               },
             },
             highlighter: {
-              additionalLangs: ['bash'],
+              additionalLangs: ['bash', 'csharp', 'http', 'nginx', 'xml', 'yaml'],
               themes: ['material-theme-lighter', 'material-theme-darker'],
             },
           },

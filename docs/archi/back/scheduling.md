@@ -73,6 +73,7 @@ builder.Services.AddScheduling(s => s.UseQuartz(o => o.Store = new PostgresQuart
 - `PostgresQuartzStore` uses the `NpgsqlDataSource` of the application and creates the missing
   Quartz tables at start, in the default schema of the connection.
 - Without a store, each Worker runs every task, and a missed run is lost.
+- When the host stops, the token of the running tasks is cancelled, then the host waits for them.
 
 ## Cron
 

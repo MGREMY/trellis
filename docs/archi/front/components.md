@@ -115,8 +115,8 @@ The documentation reads the JSDoc of the directives
 2. The entry point and one folder per directive
    ([libraries.md](libraries.md#adding-an-entry-point)).
 3. The specs of the root and of the parts ([tests.md](tests.md)).
-4. Its page `apps/documentation/src/content/browse/<component>.md` and its playground
-   ([documentation.md](documentation.md)).
+4. Its page `apps/documentation/src/content/ng-primitives/components/<component>.md` and its
+   playground ([documentation.md](documentation.md)).
 
 The extended components (`@mgremy/ng-primitives-extended`) follow the same pattern; those without an
 ng-primitives counterpart (`mg-table`, `mg-loader`) are components with their own template.

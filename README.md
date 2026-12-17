@@ -7,8 +7,8 @@ applications get regular npm and NuGet packages.
 The libraries give an Angular application its foundations (configuration, BFF authentication, theme,
 translation...) and a set of styled, accessible components built on the headless
 [ng-primitives](https://angularprimitives.com). The `@mgremy/plugin` Nx generators create a
-workspace and an application already wired with them, made to run behind the .NET backend template
-[my-app_back](https://github.com/MGREMY/my-app_back).
+workspace and an application already wired with them, made to run behind the .NET application of the
+`MGremy.Templates` package (`dotnet new mgremy-app`).
 
 Architecture, conventions and step-by-step recipes (adding a component, a recipe, an entry point, a
 service...) are documented in [AGENTS.md](AGENTS.md) and, topic by topic, in
@@ -16,13 +16,13 @@ service...) are documented in [AGENTS.md](AGENTS.md) and, topic by topic, in
 
 ## Packages
 
-| Package                          | Content                                                                                                                                               |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@mgremy/core`                   | Factories (config, BFF auth, authorization, error handling, pagination), guards, storage, theme, translation, pipes, resolvers, validators, utilities |
-| `@mgremy/styles`                 | Style recipes ([cva](https://cva.style)) of the components and their precompiled CSS                                                                  |
-| `@mgremy/ng-primitives`          | Styled components on ng-primitives: `mg*` directives, one entry point per component                                                                   |
-| `@mgremy/ng-primitives-extended` | Components ng-primitives does not provide                                                                                                             |
-| `@mgremy/plugin`                 | Nx preset and Angular application generator                                                                                                           |
+| Package                          | Content                                                                                                                                   |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `@mgremy/core`                   | Factories (config, BFF auth, authorization, error handling), guards, storage, theme, translation, pipes, resolvers, validators, utilities |
+| `@mgremy/styles`                 | Style recipes ([cva](https://cva.style)) of the components and their precompiled CSS                                                      |
+| `@mgremy/ng-primitives`          | Styled components on ng-primitives: `mg*` directives, one entry point per component                                                       |
+| `@mgremy/ng-primitives-extended` | Components ng-primitives does not provide                                                                                                 |
+| `@mgremy/plugin`                 | Nx preset, Angular application and module generators                                                                                      |
 
 | NuGet package                                           | Content                                                                                          |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
@@ -41,6 +41,7 @@ service...) are documented in [AGENTS.md](AGENTS.md) and, topic by topic, in
 | `MGremy.Platform.Messaging.Abstractions`, `Messaging`   | Messages between modules: outbox, inbox, retries, error queues                                   |
 | `MGremy.Platform.Messaging.Storage.EntityFrameworkCore` | The outbox and the inbox in the `DbContext` of the application                                   |
 | `MGremy.Platform.Messaging.Transport.RabbitMq`          | The messages carried by RabbitMQ                                                                 |
+| `MGremy.Templates`                                      | `dotnet new` templates: the back-end application and its modules                                 |
 
 A module only references the `*.Abstractions` packages; the host chooses the engines.
 
@@ -112,20 +113,24 @@ pnpm add @mgremy/core
 
 The configuration, the authentication, the authorization and the error handling are created by the
 application with `createConfig`, `createAuth`, `createAuthorization` and `createErrorHandling`, then
-provided in `app.config.ts`. The storage and the theme are registered by their `provide*Config()`
-function and injected through their token (`STORAGE_SERVICE`, `THEME_SERVICE`).
+provided in `app.config.ts`. The storage and the theme are registered by `provideStorage()` and
+`provideTheme()`, and injected through their token (`STORAGE_SERVICE`, `THEME_SERVICE`).
 
 ### A new application
 
 ```bash
+# Back
+dotnet new install MGremy.Templates
+dotnet new mgremy-app -n MyWiki
+
+# Front
 npx create-nx-workspace --preset=@mgremy/plugin
 nx g @mgremy/plugin:app
 ```
 
 The generated application uses every library, a runtime configuration, translations, a Docker image
-and the GitHub workflows. The templates are opinionated: they expect the BFF gateway of
-[my-app_back](https://github.com/MGREMY/my-app_back) in front of the application (served under
-`/app/`).
+and the GitHub workflows. The templates are opinionated: the front expects the BFF gateway of the
+back in front of it (served under `/app/`).
 
 ## Prerequisites
 

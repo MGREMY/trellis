@@ -94,9 +94,8 @@ export class AppComponent {
 
   protected readonly theme = this._themeService.theme;
   protected readonly links = [
-    // The documentation routes start at its folders: the first one is the overview of the core library
-    { label: 'Documentation', path: '/documentation/core' },
-    { label: 'Browse', path: '/browse' },
+    { label: 'Trellis', path: '/trellis/back/application/create' },
+    { label: 'ng-primitives', path: '/ng-primitives' },
   ];
 
   toggleTheme(): void {

@@ -8,12 +8,17 @@
 The site is an [AnalogJS](https://analogjs.org) application, prerendered as static pages. Every
 Markdown file of `src/content/` is a route, rendered inside the layout of its section:
 
-| Route                 | Layout                                          | Content                                                       |
-| --------------------- | ----------------------------------------------- | ------------------------------------------------------------- |
-| `/`                   | `pages/(home).page.ts`                          | Home                                                          |
-| `/documentation/...`  | `pages/documentation.page.ts`                   | `content/documentation/**`: installation, configuration, APIs |
-| `/browse`             | `pages/browse.page.ts` + `browse/index.page.ts` | Grid of the components, with a search and a theme toggle      |
-| `/browse/<component>` | `pages/browse.page.ts`                          | `content/browse/<component>.md`: playground, examples, API    |
+| Route                       | Layout                        | Content                                                                   |
+| --------------------------- | ----------------------------- | ------------------------------------------------------------------------- |
+| `/`                         | `pages/(home).page.ts`        | Home                                                                      |
+| `/trellis/...`              | `pages/trellis.page.ts`       | `content/trellis/**`: the application, its libraries, its generators      |
+| `/ng-primitives/...`        | `pages/ng-primitives.page.ts` | `content/ng-primitives/**`: the guides of ng-primitives and of its styles |
+| `/ng-primitives/components` | `pages/ng-primitives.page.ts` | Grid of the components (`pages/ng-primitives/components/index.page.ts`)   |
+| `.../components/<name>`     | `pages/ng-primitives.page.ts` | `content/ng-primitives/components/<name>.md`: playground, examples, API   |
+
+Trellis and ng-primitives are two separate documentations, each with its own sidebar: the components
+are used without the application too. The sidebar of each one lists its folders, in order, with
+their title (`injectSections`): a new folder is not shown until it is added to its layout.
 
 `components/app-page-layout.ts` is the layout of both sections: a flat sidebar on the left (one
 title per folder or package, then its links), the page in the center, the headings of the page on
@@ -34,8 +39,8 @@ Front matter of a page:
 ```yaml
 ---
 name: Button # Label in the sidebar and on the grid
-order: 1 # Position in its section (documentation), the index first
-package: 'ng-primitives' # Section in the browse sidebar (component pages)
+order: 1 # Position in its section, the index first
+package: 'ng-primitives' # Section in the sidebar (component pages)
 sourceUrl: 'https://github.com/mgremy/trellis/tree/main/packages/angular/ng-primitives/button'
 primitiveUrl: 'https://angularprimitives.com/primitives/button'
 ---
@@ -96,7 +101,7 @@ export default class Button {
   number.
 - The code below the preview is the template, with `[name]="name()"` replaced by the current value,
   default values left out: keep that binding form.
-- The grid of `/browse` renders the same component with its default inputs, scaled down to fit
+- The grid of the components renders the same component with its default inputs, scaled down to fit
   (`app-thumbnail`). Overlays (dialog, menu, toast...) only show their trigger.
 - One playground per component. Examples (`src/examples/<component>/<name>.ts`, rendered by
   `<app-examples>`) are kept for what the playground cannot show (accordion orientation, range and
@@ -127,6 +132,6 @@ asks for it (`sync.applyChanges`).
   plugin in its daemon.
 - The headings rendered by a component (date picker label) are skipped by the anchors and "On this
   page" only inside `app-playground` and `app-example`.
-- The Markdown renderer of Analog does not escape inline code: `` `<html>` `` becomes a real element
-  and shows as an empty code span. Write the angle brackets as entities inside inline code:
-  `` `&lt;html&gt;` `` (code blocks are not affected).
+- Inline code is escaped by the renderer: write `<html>` as it is, an entity (`&lt;`) shows as text.
+- A code block in a language Shiki did not load makes the page fail: add the language to
+  `additionalLangs` in `vite.config.ts`.

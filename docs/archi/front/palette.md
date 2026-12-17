@@ -6,7 +6,7 @@
 The recipes use the Tailwind palette directly, prefixed (`mg:bg-sky-500/10`): there is no color
 token. The same color and the same shades are used by every component, so that the variants look the
 same everywhere. The documentation shows it on its Palette page
-(`apps/documentation/src/content/documentation/ng-primitives/palette.md`): update both together.
+(`apps/documentation/src/content/ng-primitives/styles/palette.md`): update both together.
 
 ## Variants
 

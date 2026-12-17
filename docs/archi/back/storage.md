@@ -46,12 +46,12 @@ blogs.AddStorage().AddStorage("documents");
 | `IFileStorageService`                | the default storage, when the module uses it       |
 | `IFileStorageFactory`                | any storage the module uses: `Create("documents")` |
 
-| Method        | Does                                                                                                                            |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `SaveAsync`   | writes a stream (read as it goes, never held whole) or bytes, replacing the file; a `null` name generates one; returns the name |
-| `GetAsync`    | opens a file; `FileNotFoundException` when it does not exist                                                                    |
-| `ExistsAsync` | tells whether a file exists                                                                                                     |
-| `DeleteAsync` | deletes a file, nothing when it does not exist                                                                                  |
+| Method        | Does                                                                                                                                                     |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SaveAsync`   | writes a stream (read as it goes, never held whole) or bytes, replacing the file; the stream is left open; a `null` name generates one; returns the name |
+| `GetAsync`    | opens a file; `FileNotFoundException` when it does not exist                                                                                             |
+| `ExistsAsync` | tells whether a file exists                                                                                                                              |
+| `DeleteAsync` | deletes a file, nothing when it does not exist                                                                                                           |
 
 ## File names
 

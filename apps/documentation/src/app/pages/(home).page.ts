@@ -44,13 +44,13 @@ import { RouterLink } from '@angular/router';
             <a
               mgButton
               variant="primary"
-              routerLink="/documentation/ng-primitives">
+              routerLink="/ng-primitives">
               Get started
             </a>
             <a
               mgButton
               variant="ghost"
-              routerLink="/browse">
+              routerLink="/ng-primitives/components">
               Browse the components
             </a>
           </div>
@@ -103,7 +103,7 @@ import { RouterLink } from '@angular/router';
             <p class="text-ink/70">
               <a
                 class="font-medium text-ink underline underline-offset-4"
-                routerLink="/documentation/core"
+                routerLink="/trellis/front/packages"
                 >&#64;mgremy/core</a
               >
               gives the services most applications need, each set up in
@@ -134,7 +134,7 @@ import { RouterLink } from '@angular/router';
               The
               <a
                 class="font-medium text-ink underline underline-offset-4"
-                routerLink="/documentation/plugin/generator"
+                routerLink="/trellis/front/application/create"
                 >Nx generators</a
               >
               create a workspace and an application that already use every library.
@@ -149,15 +149,13 @@ import { RouterLink } from '@angular/router';
             <li>Lint, tests with coverage, Prettier and commit hooks</li>
           </ul>
           <p class="text-sm text-ink/70">
-            The templates are opinionated: they expect the backend of
+            The templates are opinionated: they expect the
             <a
               class="font-medium text-ink underline underline-offset-4"
-              href="https://github.com/MGREMY/my-app_back"
-              target="_blank"
-              rel="noopener noreferrer"
-              >my-app_back</a
+              routerLink="/trellis/back/application/create"
+              >back-end application</a
             >
-            in front of the application.
+            in front of them.
           </p>
         </div>
       </section>
@@ -206,25 +204,25 @@ export default class HomePage {
       name: 'Configuration',
       provider: 'createConfig()',
       description: 'Values read at startup from assets/config.json, over the build-time ones.',
-      path: '/documentation/core/config',
+      path: '/trellis/front/packages/config',
     },
     {
       name: 'Authentication',
       provider: 'createAuth()',
       description: 'Session handled by a BFF: the browser never holds a token.',
-      path: '/documentation/core/auth',
+      path: '/trellis/front/packages/auth',
     },
     {
       name: 'Theme',
       provider: 'provideTheme()',
       description: 'Light, dark or the system preference, set on the page.',
-      path: '/documentation/core/services/theme',
+      path: '/trellis/front/packages/theme',
     },
     {
       name: 'Translation',
       provider: 'provideTranslation()',
       description: 'The current language and the translations of the application.',
-      path: '/documentation/core/translation',
+      path: '/trellis/front/packages/translation',
     },
   ];
 
