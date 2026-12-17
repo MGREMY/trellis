@@ -163,7 +163,7 @@ describe('app generator', () => {
       ]);
       expect(
         JSON.parse(tree.read('tsconfig.base.json', 'utf-8') ?? '{}').compilerOptions.paths['@libs/platform']
-      ).toEqual(['libs/platform/src/index.ts']);
+      ).toEqual(['./libs/platform/src/index.ts']);
     });
 
     it('should create the shell library, around every page of the application', async () => {
@@ -196,7 +196,7 @@ describe('app generator', () => {
           expect(project.root).toEqual(joinPathFragments('libs', 'modules', id, part));
           expect(project.tags).toEqual([part === 'model' ? 'module-model' : 'module']);
           expect(tsconfig.compilerOptions.paths[`@libs/${id}/${part}`]).toEqual([
-            joinPathFragments('libs', 'modules', id, part, 'src', 'index.ts'),
+            `./${joinPathFragments('libs', 'modules', id, part, 'src', 'index.ts')}`,
           ]);
         }
         expect(tree.read(joinPathFragments('libs', 'modules', id, 'feature', 'src', 'module.ts'), 'utf-8')).toContain(
