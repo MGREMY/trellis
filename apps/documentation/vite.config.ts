@@ -1,5 +1,7 @@
 /// <reference types="vitest" />
 
+import { llmsPlugin } from './llms-plugin';
+
 import analog from '@analogjs/platform';
 import angular from '@analogjs/vite-plugin-angular';
 import { nxReadySignal } from '@nx/vite/plugins/nx-ready-signal.plugin';
@@ -65,6 +67,7 @@ export default defineConfig(({ mode }) => {
         liveReload: true,
       }),
       sourceQueryPlugin(),
+      llmsPlugin(),
       nxReadySignal(),
     ],
     define: {

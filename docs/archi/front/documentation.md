@@ -10,8 +10,8 @@ Markdown file of `src/content/` is a route, rendered inside the layout of its se
 
 | Route                       | Layout                        | Content                                                                   |
 | --------------------------- | ----------------------------- | ------------------------------------------------------------------------- |
-| `/`                         | `pages/(home).page.ts`        | Home                                                                      |
-| `/trellis/...`              | `pages/trellis.page.ts`       | `content/trellis/**`: the application, its libraries, its generators      |
+| `/`                         | `pages/(home).page.ts`        | Home: Trellis first, then the components                                  |
+| `/trellis/...`              | `pages/trellis.page.ts`       | `content/trellis/**`: introduction, guides, applications, packages        |
 | `/ng-primitives/...`        | `pages/ng-primitives.page.ts` | `content/ng-primitives/**`: the guides of ng-primitives and of its styles |
 | `/ng-primitives/components` | `pages/ng-primitives.page.ts` | Grid of the components (`pages/ng-primitives/components/index.page.ts`)   |
 | `.../components/<name>`     | `pages/ng-primitives.page.ts` | `content/ng-primitives/components/<name>.md`: playground, examples, API   |
@@ -69,6 +69,24 @@ Description.
 
 The `app-*` tags are Angular elements (`app.config.ts`), so they work inside the rendered Markdown.
 They dispatch an event when loaded, so that the anchors and "On this page" include their headings.
+
+## llms.txt
+
+`llms-plugin.ts`, a Vite plugin, publishes the documentation for the AI agents:
+
+| File                                                | Content                           |
+| --------------------------------------------------- | --------------------------------- |
+| `<page>.md`                                         | The Markdown of each page         |
+| `/trellis/back/llms.txt`, `/trellis/front/llms.txt` | The list of the pages of one side |
+| `llms-full.txt`, next to them                       | The same pages, in one file       |
+
+The introduction and the guides are in both, ng-primitives is in the front. In the Markdown, the
+`app-*` elements are replaced by what they show: the source of the playground and of the examples,
+the API from the metadata. The description of a page is its first paragraph. A new folder of pages
+must be added to `DOCUMENTATIONS`, as in the sidebar.
+
+The overview pages link to these files with `<a href="..." download>`: without `download`, the
+router of the site would take the link.
 
 ## Playgrounds
 

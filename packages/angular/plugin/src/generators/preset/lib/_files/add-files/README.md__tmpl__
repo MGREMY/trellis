@@ -85,5 +85,5 @@ application.
 - A file loaded by an `import()` (page, routes, providers) has a default export.
 - Commit messages follow Conventional Commits; Husky runs ESLint and Prettier on the staged files.
 
-The documentation of the libraries is on [doc.mgremy.xyz](https://doc.mgremy.xyz), with its
-`llms.txt` for the AI agents.
+The documentation is on [doc.mgremy.xyz](https://doc.mgremy.xyz/trellis). For the AI agents, its
+pages are listed in [llms.txt](https://doc.mgremy.xyz/trellis/front/llms.txt).

@@ -4,6 +4,6 @@
     "outDir": "../../dist/out-tsc",
     "types": ["vite/client"]
   },
-  "include": ["src/**/*.ts", "src/app/pages/**/*.page.ts", "vite.config.ts"],
+  "include": ["src/**/*.ts", "src/app/pages/**/*.page.ts", "vite.config.ts", "llms-plugin.ts"],
   "exclude": ["src/**/*.spec.ts", "src/**/*.test.ts"]
 }
