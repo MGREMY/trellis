@@ -25,7 +25,7 @@ export const UserSchema = z.object({
   id: z.guid(),
   userName: z.string(),
   email: z.string(),
-  createdAtUtc: isoDate,
+  createdAt: isoDate,
 });
 
 /** Base of a user of `/api/users`. */
