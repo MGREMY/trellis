@@ -4,8 +4,8 @@ name: 'Reusable - Codecov'
 # The caller must grant "contents: read" and "id-token: write" to the job calling this workflow.
 #
 # One flag per stack: "angular" (coverage/packages/angular/**/cobertura-coverage.xml) and "dotnet"
-# (coverage/packages/dotnet/**/coverage.cobertura*.xml). The calling workflow tests every project of a stack as soon as
-# one is affected; Codecov carries a stack that was not tested forward (see codecov.yml).
+# (coverage/packages/dotnet/**/coverage.cobertura*.xml). Codecov carries a stack that
+# was not tested forward (see codecov.yml).
 
 on:
   workflow_call:

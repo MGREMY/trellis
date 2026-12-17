@@ -5,15 +5,17 @@
 
 ## Workflows
 
-| File                   | Trigger                               | What it does                                                                                                                                                                                                                                                                         |
-| ---------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `pull_request.yml`     | Every pull request and push to `main` | Job `main`: format check, `lint:deps`, `nx sync`, `nx affected -t lint typecheck build`. Job `test`, one per stack (`angular`, `dotnet`): its tests with coverage when it is affected, uploads the `coverage-<stack>` artifact. Job `codecov`: opt-in, calls `reusable_codecov.yml`. |
-| `reusable_codecov.yml` | `workflow_call`                       | Downloads the `coverage-*` artifacts and uploads the Cobertura files of each stack with its flag (`angular`, `dotnet`), authenticated with OIDC.                                                                                                                                     |
-| `publish.yml`          | A pushed tag `v*.*.*`                 | lint, test and build everything, then publishes to npm (with provenance) and to nuget.org in two parallel jobs.                                                                                                                                                                      |
+| File                   | Trigger                               | What it does                                                                                                                                                                                                                                                                                        |
+| ---------------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pull_request.yml`     | Every pull request and push to `main` | Job `main`: format check, `lint:deps`, `nx sync`, `nx affected -t lint typecheck build`. Then, in parallel, jobs `test-angular` and `test-dotnet`: `nx affected -t test` on one stack, with coverage, uploads the `coverage-<stack>` artifact. Job `codecov`: opt-in, calls `reusable_codecov.yml`. |
+| `reusable_codecov.yml` | `workflow_call`                       | Downloads the `coverage-*` artifacts and uploads the Cobertura files of each stack with its flag (`angular`, `dotnet`), authenticated with OIDC.                                                                                                                                                    |
+| `publish.yml`          | A pushed tag `v*.*.*`                 | lint, test and build everything, then publishes to npm (with provenance) and to nuget.org in two parallel jobs.                                                                                                                                                                                     |
 
-The jobs `main` and `test` run in parallel, and a stack whose tests fail does not stop the other
-(`fail-fast: false`). `codecov` waits for both stacks and runs whatever their result. They share
-their setup, the composite action `.github/actions/setup`.
+The code is built once, by `main`. The Nx cache (`.nx`) then goes to the two test jobs through
+`actions/cache`, with `NX_CACHE_DIRECTORY` and `NX_DB_NAME`: by default the cache is out of the
+workspace, and its database is named after the machine, so that another runner would not find it. A
+test job that fails does not stop the other, and `codecov` waits for both and runs whatever their
+result.
 
 `nrwl/nx-set-shas` gives the affected base: the base of the pull request, or on `main` the last
 commit with a successful run.
@@ -23,11 +25,9 @@ and run `dotnet restore MGremy.slnx` before any Nx command: the inferred .NET ta
 `--no-restore`. The .NET integration tests start PostgreSQL with Testcontainers, on the Docker of
 the `ubuntu-latest` runner.
 
-The tests run per stack (`tag:dotnet` or not): as soon as one project of a stack is affected
-(`nx show projects --affected`), every test of that stack runs (`nx run-many`), so that its Codecov
-flag is complete. The Angular tests run with `--coverage`; the .NET tests always collect theirs
-(`--coverage` would be forwarded to `dotnet test`, which rejects it), see
-[front tests](../front/tests.md#coverage).
+Each test job excludes the projects of the other stack (`tag:dotnet`). The Angular tests run with
+`--coverage`; the .NET tests always collect theirs (`--coverage` would be forwarded to
+`dotnet test`, which rejects it), see [front tests](../front/tests.md#coverage).
 
 ## Conventions
 
@@ -55,9 +55,9 @@ No token is stored: the upload uses OIDC. There is one flag per stack:
 | `angular` | `coverage/packages/angular/**/cobertura-coverage.xml` | `packages/angular/`   |
 | `dotnet`  | `coverage/packages/dotnet/**/coverage.cobertura*.xml` | `packages/dotnet/`    |
 
-Codecov carries a flag forward (`carryforward`) only when it is not uploaded at all: that is why a
-pull request tests a whole stack or none of it. `main` is tested on every push so that pull requests
-have a base to compare with.
+Codecov carries a flag forward (`carryforward`) only when it is not uploaded at all. A pull request
+only tests its affected projects: the coverage of a flag is then the one of these projects. `main`
+is tested on every push so that pull requests have a base to compare with.
 
 The workflows of the plugin template (generated Angular workspaces) keep one flag per project.
 

@@ -197,9 +197,8 @@ are in [front tests](docs/archi/front/tests.md) and [back tests](docs/archi/back
 ### Continuous integration
 
 `.github/workflows/pull_request.yml` runs on every pull request and every push to `main`: it checks
-the formatting and the dependency rules, then lints and builds the affected projects. In parallel,
-one job per stack (Angular, .NET) tests every project of the stack when it is affected, and uploads
-its coverage.
+the formatting and the dependency rules, then lints and builds the affected projects. Two jobs then
+test them in parallel, one for Angular and one for .NET, and upload their coverage.
 
 ### Codecov (optional)
 
