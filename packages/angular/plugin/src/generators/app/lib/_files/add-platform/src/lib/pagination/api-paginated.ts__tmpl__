@@ -11,6 +11,7 @@ export interface ApiPaginated<T> {
   readonly pageSize: WritableSignal<number>;
   /** Sorted properties, in priority order */
   readonly sort: WritableSignal<readonly SortRequest[]>;
+  /** Filters of the request: the list goes back to the first page when they change */
   readonly filters: WritableSignal<readonly FilterRequest[]>;
   /** Items of the current page, empty while nothing is loaded or when loading failed */
   readonly items: Signal<readonly T[]>;
@@ -61,12 +62,12 @@ export function apiPaginated<T>(
   options: ApiPaginatedOptions = {}
 ): ApiPaginated<T> {
   const where = computed(() => options.where?.() ?? []);
-  // Another subject starts again from the first page
-  const page = linkedSignal({ source: where, computation: () => 1 });
+  const filters = signal<readonly FilterRequest[]>([]);
+  // Other results start again from the first page
+  const page = linkedSignal({ source: () => [where(), filters()], computation: () => 1 });
   // Same default as the back
   const pageSize = signal(15);
   const sort = signal<readonly SortRequest[]>([]);
-  const filters = signal<readonly FilterRequest[]>([]);
 
   const response = rxResource({
     params: (): PaginationRequest => ({

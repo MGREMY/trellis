@@ -1,4 +1,4 @@
-import { AppMessage } from '../toast/app-toast';
+import { AppMessage } from '../toast/app-message';
 import { ApiError, ApiProblem } from './api-problem';
 
 import { PlatformErrors } from '@mgremy/core/models';

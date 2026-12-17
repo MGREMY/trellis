@@ -51,7 +51,11 @@ export function updateTasks(tree: Tree, options: NormalizedOptions) {
     const initialBudget = build.configurations.production.budgets?.find(
       (budget: { type: string }) => budget.type === 'initial'
     );
-    if (initialBudget) initialBudget.maximumWarning = '650kb';
+    if (initialBudget) {
+      initialBudget.maximumWarning = '1024kb';
+      // The default error (1mb) is below this warning
+      initialBudget.maximumError = '1.5mb';
+    }
 
     const serve = projectJson.targets.serve;
     serve.options = { ...serve.options, servePath: BASE_HREF };

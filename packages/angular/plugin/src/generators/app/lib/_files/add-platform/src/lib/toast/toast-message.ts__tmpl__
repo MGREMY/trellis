@@ -1,4 +1,4 @@
-import { AppMessage } from './app-toast';
+import { AppMessage } from './app-message';
 
 import { MgToast } from '@mgremy/ng-primitives/toast';
 import { injectToastContext } from 'ng-primitives/toast';

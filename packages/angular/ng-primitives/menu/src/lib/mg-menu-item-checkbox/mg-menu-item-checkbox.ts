@@ -21,7 +21,7 @@ import { computed, Directive, inject } from '@angular/core';
     {
       directive: NgpMenuItemCheckbox,
       inputs: [
-        'ngpMenuItemCheckboxChecked:mgMenuItemCheckboxchecked',
+        'ngpMenuItemCheckboxChecked:mgMenuItemCheckboxChecked',
         'ngpMenuItemCheckboxDisabled:mgMenuItemCheckboxDisabled',
       ],
       outputs: ['ngpMenuItemCheckboxCheckedChange:mgMenuItemCheckboxCheckedChange'],

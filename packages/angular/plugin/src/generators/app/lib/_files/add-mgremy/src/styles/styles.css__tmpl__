@@ -2,6 +2,9 @@
 @import 'tailwindcss';
 @import '@mgremy/styles';
 
+/* The theme chosen by the user, set on <html> by the ThemeService */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @font-face {
   font-family: roboto;
   src: url('../fonts/roboto.ttf') format('truetype');

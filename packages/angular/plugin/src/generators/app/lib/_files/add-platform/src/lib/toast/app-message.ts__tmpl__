@@ -1,0 +1,9 @@
+/** A text to display */
+export interface AppMessage {
+  /** Translation key */
+  readonly text: string;
+  /** Values interpolated into the text */
+  readonly params?: Readonly<Record<string, unknown>>;
+  /** Page opened by the message, as a URL or as router commands */
+  readonly link?: string | readonly string[];
+}

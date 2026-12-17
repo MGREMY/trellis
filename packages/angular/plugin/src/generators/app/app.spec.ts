@@ -253,7 +253,7 @@ describe('app generator', () => {
         config.targets?.['build']?.configurations?.['production']?.budgets?.find(
           (budget: { type: string }) => budget.type === 'initial'
         )?.maximumWarning
-      ).toEqual('650kb');
+      ).toEqual('1024kb');
       expect(
         JSON.parse(tree.read(joinPathFragments(appDir, 'tsconfig.json'), 'utf-8') ?? '{}').angularCompilerOptions
       ).toMatchObject({ typeCheckHostBindings: true });

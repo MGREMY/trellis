@@ -8,5 +8,6 @@ export * from './lib/pagination/sort-header';
 export * from './lib/platform';
 export * from './lib/search/search-item';
 export * from './lib/shell-slots';
+export * from './lib/toast/app-message';
 export * from './lib/toast/app-toast';
 export * from './lib/translation';

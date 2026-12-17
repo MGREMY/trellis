@@ -25,6 +25,11 @@
       "failed": "La recherche a échoué",
       "unavailable": "Rien ne peut être recherché"
     },
+    "account_unavailable": {
+      "title": "Compte indisponible",
+      "text": "La connexion a réussi, mais votre compte ne peut pas être utilisé : il a peut-être été supprimé, ou le service est indisponible. Réessayez plus tard.",
+      "login": "Se reconnecter"
+    },
     "not_found": {
       "title": "Page introuvable",
       "text": "Cette page n'existe pas ou n'est pas disponible.",

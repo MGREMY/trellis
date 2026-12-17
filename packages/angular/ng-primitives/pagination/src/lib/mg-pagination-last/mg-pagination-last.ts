@@ -20,7 +20,7 @@ import { computed, Directive, inject } from '@angular/core';
   hostDirectives: [
     {
       directive: NgpPaginationLast,
-      inputs: ['ngpPaginationLastDisabled:mgPaginationLastdisabled'],
+      inputs: ['ngpPaginationLastDisabled:mgPaginationLastDisabled'],
     },
   ],
   exportAs: 'mgPaginationLast',

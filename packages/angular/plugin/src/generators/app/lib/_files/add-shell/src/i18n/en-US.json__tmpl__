@@ -25,6 +25,11 @@
       "failed": "The search has failed",
       "unavailable": "Nothing can be searched"
     },
+    "account_unavailable": {
+      "title": "Account unavailable",
+      "text": "You signed in, but your account cannot be used: it may have been deleted, or the service is unavailable. Try again later.",
+      "login": "Sign in again"
+    },
     "not_found": {
       "title": "Page not found",
       "text": "This page does not exist or is not available.",
