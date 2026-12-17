@@ -1,44 +1,6 @@
-import { <%= entityProperty %>NameBreadcrumb } from './<%= entityFile %>-name.breadcrumb';
-
 import { Routes } from '@angular/router';
-import { authorizedGuard } from '@libs/platform';
-import { <%= idClass %>Permissions } from '@libs/<%= id %>/model';
 
-const routes: Routes = [
-  {
-    path: '',
-    data: { breadcrumb: '<%= id %>.nav.title' },
-    children: [
-      {
-        path: '',
-        pathMatch: 'full',
-        loadComponent: () => import('./pages/<%= entityFile %>-list/<%= entityFile %>-list.page'),
-      },
-      {
-        path: 'new',
-        canMatch: [authorizedGuard({ permissions: <%= idClass %>Permissions.Write })],
-        data: { breadcrumb: '<%= id %>.form.new_title' },
-        loadComponent: () => import('./pages/<%= entityFile %>-form/<%= entityFile %>-form.page'),
-      },
-      {
-        path: ':<%= entityProperty %>Id',
-        data: { breadcrumb: <%= entityProperty %>NameBreadcrumb },
-        children: [
-          {
-            path: '',
-            pathMatch: 'full',
-            loadComponent: () => import('./pages/<%= entityFile %>-detail/<%= entityFile %>-detail.page'),
-          },
-          {
-            path: 'edit',
-            canMatch: [authorizedGuard({ permissions: <%= idClass %>Permissions.Write })],
-            data: { breadcrumb: '<%= id %>.form.edit_title' },
-            loadComponent: () => import('./pages/<%= entityFile %>-form/<%= entityFile %>-form.page'),
-          },
-        ],
-      },
-    ],
-  },
-];
+/** Routes of the module, under `/<%= id %>` */
+const routes: Routes = [];
 
 export default routes;

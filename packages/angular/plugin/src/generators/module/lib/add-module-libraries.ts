@@ -4,8 +4,8 @@ import type { NormalizedOptions } from '../normalized-options';
 import { joinPathFragments, type Tree } from '@nx/devkit';
 
 /**
- * Adds the three libraries of the module under libs/modules/<id>: `model` (what the other modules may import),
- * `data-access` (its endpoints) and `feature` (its descriptor, pages and translations).
+ * Adds the three libraries of the module under libs/modules/<id>: `model` (its permissions, what the other modules may
+ * import), `data-access` (empty) and `feature` (its descriptor, with no route and no translation yet).
  *
  * @param tree The file tree of the workspace.
  * @param options The normalized generator options.

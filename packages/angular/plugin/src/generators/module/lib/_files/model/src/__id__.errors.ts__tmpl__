@@ -1,5 +1,0 @@
-/** Error codes of the module, the same as on the back. Their messages are in the translations, under `errors` */
-export const <%= idClass %>Errors = {
-  NotFound: '<%= id %>.not_found',
-  NameTaken: '<%= id %>.name_taken',
-} as const;

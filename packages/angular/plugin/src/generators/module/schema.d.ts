@@ -2,6 +2,5 @@
 export interface ModuleGeneratorSchema {
   name: string;
   app: string;
-  entity?: string;
   skipFormat?: boolean;
 }

@@ -9,14 +9,6 @@ import { formatFiles, joinPathFragments, names, readProjectConfiguration, type T
 /** Same rule as the ids of the back: lowercase words separated by dashes */
 const ID_PATTERN = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 
-/** The id without its plural: `blogs` → `blog`, `categories` → `category`, `news` stays `news` */
-function singular(id: string): string {
-  if (id.endsWith('ies')) return `${id.slice(0, -3)}y`;
-  if (id.endsWith('s') && !id.endsWith('ss')) return id.slice(0, -1);
-
-  return id;
-}
-
 function normalizeOptions(tree: Tree, schema: ModuleGeneratorSchema): NormalizedOptions {
   const id = names(schema.name).fileName;
   if (!ID_PATTERN.test(id)) {
@@ -28,18 +20,11 @@ function normalizeOptions(tree: Tree, schema: ModuleGeneratorSchema): Normalized
 
   const app = readProjectConfiguration(tree, schema.app);
   const module = names(id);
-  const entity = names(schema.entity ?? singular(id));
 
   return {
     id,
     idClass: module.className,
-    idProperty: module.propertyName,
     idConstant: module.constantName,
-    idTitle: `${id.charAt(0).toUpperCase()}${id.slice(1).replace(/-/g, ' ')}`,
-    entityFile: entity.fileName,
-    entityClass: entity.className,
-    entityProperty: entity.propertyName,
-    entityConstant: entity.constantName,
     app: schema.app,
     prefix: (app as { prefix?: string }).prefix ?? 'app',
     skipFormat: schema.skipFormat ?? false,
@@ -47,8 +32,7 @@ function normalizeOptions(tree: Tree, schema: ModuleGeneratorSchema): Normalized
 }
 
 /**
- * Generates a module under libs/modules/<id> (model, data-access, feature), with a list, a detail page, a form, a
- * search and its translations, then declares it in an application.
+ * Generates an empty module under libs/modules/<id> (model, data-access, feature), then declares it in an application.
  *
  * @param tree The file tree of the workspace.
  * @param schema The generator options.

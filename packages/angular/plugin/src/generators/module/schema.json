@@ -18,10 +18,6 @@
       "description": "Application that declares the module, in its app.config.ts.",
       "x-prompt": "Which application declares the module?"
     },
-    "entity": {
-      "type": "string",
-      "description": "Name of one item of the module, singular (default: the id without its plural, blogs → blog)."
-    },
     "skipFormat": {
       "description": "Skip formatting files.",
       "type": "boolean",
@@ -30,5 +26,5 @@
     }
   },
   "required": ["name", "app"],
-  "description": "Generates a module under libs/modules (model, data-access, feature) and declares it in an application."
+  "description": "Generates an empty module under libs/modules (model, data-access, feature) and declares it in an application."
 }

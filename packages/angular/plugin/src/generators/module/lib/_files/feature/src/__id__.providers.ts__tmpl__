@@ -1,7 +1,0 @@
-import { Provider } from '@angular/core';
-import { <%= idClass %>Api } from '@libs/<%= id %>/data-access';
-
-/** Services of the module, one instance per session, shared by its pages and its search */
-const <%= idProperty %>Providers: Provider[] = [<%= idClass %>Api];
-
-export default <%= idProperty %>Providers;

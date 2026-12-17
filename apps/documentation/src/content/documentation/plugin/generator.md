@@ -81,23 +81,23 @@ The application is served under `/app/`, the path the BFF routes to the front.
 nx g @mgremy/plugin:module blog-posts --app my-app
 ```
 
-Creates a module under `libs/modules/<id>/`, split as every module of the application:
+Creates an empty module under `libs/modules/<id>/`, split as every module of the application:
 
-- `model`: its schema, its error codes and its permissions, what the other modules may import;
-- `data-access`: its endpoints (`QUERY /<id>` for the paginated list, `GET`, `POST`, `PUT`, `DELETE`
-  on one item, `GET /<id>/search`);
-- `feature`: its descriptor (`BLOG_POSTS_MODULE`), a list, a detail page, a form, its search and its
-  translations.
+- `model`: what the other modules may import, with its permissions (`blog-posts:read` and
+  `blog-posts:write`);
+- `data-access`: the calls to its endpoints, empty;
+- `feature`: its descriptor (`BLOG_POSTS_MODULE`), its routes and its translations, both empty.
+
+What the module does is yours to write: see [modules](/documentation/core/modules), and the native
+modules of the application as examples.
 
 The module is declared in the `app.config.ts` of the application. The id is the one of the back
-module: plural, in kebab-case. Its items are named after its singular (`blog-posts` → `BlogPost`),
-or after the `entity` option.
+module: plural, in kebab-case.
 
 ### Options
 
-| Option       | Type      | Default                   | Description                               |
-| ------------ | --------- | ------------------------- | ----------------------------------------- |
-| `name`       | `string`  |                           | Id of the module, the same as on the back |
-| `app`        | `string`  |                           | Application declaring the module          |
-| `entity`     | `string`  | the id without its plural | Name of one item                          |
-| `skipFormat` | `boolean` | `false`                   | Skips the formatting of the files         |
+| Option       | Type      | Default | Description                               |
+| ------------ | --------- | ------- | ----------------------------------------- |
+| `name`       | `string`  |         | Id of the module, the same as on the back |
+| `app`        | `string`  |         | Application declaring the module          |
+| `skipFormat` | `boolean` | `false` | Skips the formatting of the files         |

@@ -93,11 +93,12 @@ its own templates (`lib/_files/{model,data-access,feature}`), then declares it i
 of the list of `provideAppModules`; a list written another way is left with a warning).
 
 - The id is checked as on the back (lowercase words separated by dashes) and must not exist yet.
-- The templates read the names of the id (`idClass`, `idProperty`, `idConstant`) and of its singular
-  (`entityFile`, `entityClass`, `entityProperty`, `entityConstant`), and the prefix of the
-  application. The singular drops the plural (`ies` → `y`, a final `s`), or is the `entity` option.
-- The templates are the native modules made generic (a name, a creation date, a version): change
-  them together, the native modules being the reference.
+- The module is empty on purpose, as on the back ([templates](../back/templates.md)): its `read` and
+  `write` permissions in `model`, an index exporting nothing in `data-access`, and in `feature` its
+  descriptor, an empty list of routes and empty translation files. No entity, API call or page: only
+  the user knows what the module does.
+- The templates read the names of the id (`idClass`, `idConstant`) and the prefix of the
+  application. Their structure is the one of the native modules: change them together.
 
 ## Migrations
 
@@ -162,11 +163,11 @@ workspace from it: the `app` generator installs the `@mgremy/*` packages from th
    `git diff` shows): it is only for the registry.
 
 5. Outside of this repository, in a terminal pointed at the registry, create a workspace with the
-   preset, then run the generators in it. The variable sends every install to the registry, those of
-   the generators included:
+   preset, then run the generators in it. The variables send every install to the registry, those of
+   the generators included (pnpm 11 only reads its own):
 
    ```bash
-   export npm_config_registry=http://localhost:4873
+   export npm_config_registry=http://localhost:4873 pnpm_config_registry=http://localhost:4873
    npx create-nx-workspace@latest trellis-try --preset=@mgremy/plugin@99.0.0-local.1 --packageManager=pnpm
    cd trellis-try
    pnpm exec nx g @mgremy/plugin:app my-app

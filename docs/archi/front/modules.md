@@ -181,8 +181,8 @@ A module is a set of libraries, so that the other modules only see its contracts
 
 ### Adding a module
 
-`nx g @mgremy/plugin:module <id> --app <app-name>` writes it; by hand, it is three libraries under
-`libs/modules/<id>/`:
+`nx g @mgremy/plugin:module <id> --app <app-name>` writes an empty one, already declared in the
+application. A complete module is three libraries under `libs/modules/<id>/`:
 
 1. `model`: its schemas, its error codes and permissions copied from the back, the slots of its
    pages.

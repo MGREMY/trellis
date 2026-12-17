@@ -26,29 +26,41 @@ describe('module generator', () => {
     }
   });
 
-  it('should name the files and the classes after the id and its singular', async () => {
+  it('should name the files, the classes and the permissions after the id', async () => {
     await moduleGenerator(tree, { name: 'blog-posts', app, skipFormat: true });
-    const feature = joinPathFragments('libs', 'modules', 'blog-posts', 'feature', 'src');
-    const page = tree.read(joinPathFragments(feature, 'pages', 'blog-post-list', 'blog-post-list.page.ts'), 'utf-8');
+    const module = joinPathFragments('libs', 'modules', 'blog-posts');
+    const permissions = tree.read(joinPathFragments(module, 'model', 'src', 'blog-posts.permissions.ts'), 'utf-8');
+    const descriptor = tree.read(joinPathFragments(module, 'feature', 'src', 'module.ts'), 'utf-8');
 
-    expect(
-      tree.exists(joinPathFragments('libs', 'modules', 'blog-posts', 'model', 'src', 'blog-post.model.ts'))
-    ).toBeTruthy();
-    expect(tree.read(joinPathFragments(feature, 'module.ts'), 'utf-8')).toContain(
-      "export const BLOG_POSTS_MODULE: AppModule<AppRequirement> = {\n  id: 'blog-posts',"
+    expect(permissions).toContain('export const BlogPostsPermissions = {');
+    expect(permissions).toContain("Read: 'blog-posts:read'");
+    expect(permissions).toContain("Write: 'blog-posts:write'");
+    expect(descriptor).toContain(
+      "export const BLOG_POSTS_MODULE: AppModule<AppRequirement> = {\n  id: 'blog-posts',\n  requirement: { permissions: BlogPostsPermissions.Read },"
     );
-    expect(page).toContain('export default class BlogPostListPage');
-    expect(JSON.parse(tree.read(joinPathFragments(feature, 'i18n', 'en-US.json'), 'utf-8') ?? '{}').nav.title).toEqual(
-      'Blog posts'
-    );
-    expect(page).toContain("selector: 'shop-blog-post-list-page'");
-    expect(tree.exists(joinPathFragments(feature, 'i18n', 'translations.spec.ts'))).toBeTruthy();
   });
 
-  it('should take the singular given', async () => {
-    await moduleGenerator(tree, { name: 'people', entity: 'person', app, skipFormat: true });
+  it('should generate an empty module', async () => {
+    await moduleGenerator(tree, { name: 'blog-posts', app, skipFormat: true });
+    const module = joinPathFragments('libs', 'modules', 'blog-posts');
+    const feature = joinPathFragments(module, 'feature', 'src');
+    // The setup of the tests comes from Nx
+    const filesOf = (folder: string) =>
+      tree
+        .children(folder)
+        .filter((file) => file !== 'test-setup.ts')
+        .sort();
 
-    expect(tree.exists(joinPathFragments('libs', 'modules', 'people', 'model', 'src', 'person.model.ts'))).toBeTruthy();
+    expect(filesOf(joinPathFragments(module, 'model', 'src'))).toEqual(['blog-posts.permissions.ts', 'index.ts']);
+    expect(filesOf(joinPathFragments(module, 'data-access', 'src'))).toEqual(['index.ts']);
+    expect(filesOf(feature)).toEqual(['blog-posts.routes.ts', 'i18n', 'index.ts', 'module.ts']);
+    expect(filesOf(joinPathFragments(feature, 'i18n'))).toEqual(['en-US.json', 'fr-FR.json', 'translations.spec.ts']);
+    expect(tree.read(joinPathFragments(feature, 'blog-posts.routes.ts'), 'utf-8')).toContain(
+      'const routes: Routes = [];'
+    );
+    for (const language of ['en-US', 'fr-FR']) {
+      expect(JSON.parse(tree.read(joinPathFragments(feature, 'i18n', `${language}.json`), 'utf-8') ?? '')).toEqual({});
+    }
   });
 
   it('should declare the module in the application', async () => {
