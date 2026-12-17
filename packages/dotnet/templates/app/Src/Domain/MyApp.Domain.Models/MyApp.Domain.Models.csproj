@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <!-- Only for the outbox and inbox tables, created by the migrations with the ones of the application -->
+        <PackageReference Include="MGremy.Platform.Messaging.Storage.EntityFrameworkCore"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Proxies"/>
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL"/>
+    </ItemGroup>
+
+</Project>

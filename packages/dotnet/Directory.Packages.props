@@ -20,8 +20,11 @@
     <!-- HTTP (MGremy.Platform.AspNetCore) -->
     <ItemGroup>
         <PackageVersion Include="Asp.Versioning.Http" Version="10.2.3"/>
+        <PackageVersion Include="Asp.Versioning.Mvc.ApiExplorer" Version="10.2.1"/>
+        <PackageVersion Include="Asp.Versioning.OpenApi" Version="10.2.3"/>
         <PackageVersion Include="FluentValidation" Version="12.2.0"/>
-        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0"/>
+        <!-- Stays in 10: Asp.Versioning.OpenApi refuses Microsoft.OpenApi 3, which the version 11 requires -->
+        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15"/>
     </ItemGroup>
 
     <!-- Cache, realtime and scheduling (MGremy.Platform.Caching.*, .Realtime.Redis, .Scheduling.Quartz) -->

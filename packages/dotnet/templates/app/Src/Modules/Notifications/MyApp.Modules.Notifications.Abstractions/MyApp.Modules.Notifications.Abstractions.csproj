@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- The definition of the module and the interfaces of its services: what another module may call -->
+    <ItemGroup>
+        <ProjectReference Include="..\MyApp.Modules.Notifications.Contracts\MyApp.Modules.Notifications.Contracts.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="MGremy.Platform.Abstractions"/>
+    </ItemGroup>
+
+</Project>

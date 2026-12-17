@@ -29,15 +29,16 @@ app.Run();
 authentication and the authorization, the permission handler, the actor of the request, the API
 versioning, the problem details, and checks the permissions at start. `Core` and `Module` take a
 second delegate, the endpoints of the module: they are registered with its services, so a disabled
-module has neither its routes nor its OpenAPI document.
+module has neither its routes nor its place in the OpenAPI documents.
 
 `UseModules` adds the middlewares in the order they need (exception handler, status code pages,
 authentication, authorization), maps `GET /modules`, then the endpoints of each active module.
 
 ## Routes
 
-- The endpoints of a module are under `/{id}`, tagged and grouped by its id: one OpenAPI document
-  per module, named after its id.
+- The endpoints of a module are under `/{id}` and tagged with its id. There is one OpenAPI document
+  per API version (`v1`), which holds every active module: the host maps them with
+  `MapOpenApi().WithDocumentPerVersion()`.
 - Every route requires an authenticated user by default; `AllowAnonymous()` opens one.
 - `ModuleEndpointRouteBuilder.IsActive(id)` maps a route only when another module is active
   (`Optional` modules).
@@ -122,6 +123,8 @@ The answer lists the supported versions, and an unsupported version answers a 40
 
 ## Pitfalls
 
+- `Microsoft.AspNetCore.OpenApi` stays in 10: `Asp.Versioning.OpenApi` 10 requires
+  `Microsoft.OpenApi` 2, and the version 11 requires `Microsoft.OpenApi` 3.
 - No `ICurrentUser` registered: every request answers 500.
 - `UseModules` not called: the host refuses to start.
 - Every route of a module declares its versions (`HasApiVersion`): the module groups are versioned

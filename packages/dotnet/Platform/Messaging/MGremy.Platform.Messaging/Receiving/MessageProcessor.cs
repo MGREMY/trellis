@@ -16,7 +16,7 @@ namespace MGremy.Platform.Messaging.Receiving;
 /// </summary>
 internal sealed class MessageProcessor
 {
-    private static readonly ActivitySource ActivitySource = new(MessagingConstants.ActivitySourceName);
+    private static readonly ActivitySource ActivitySource = new(MessagingTelemetryConstants.ActivitySourceName);
 
     private readonly IServiceScopeFactory _scopes;
     private readonly TimeProvider _timeProvider;

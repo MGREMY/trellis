@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- What the services of every module share: no dependency, only contracts -->
+
+</Project>

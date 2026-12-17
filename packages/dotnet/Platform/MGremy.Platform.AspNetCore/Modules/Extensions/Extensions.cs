@@ -23,7 +23,7 @@ public static class Extensions
     {
         /// <summary>
         ///     Declares the modules of the API and registers the active ones, with what their endpoints share: permissions,
-        ///     validation, problem details, API versions and one OpenAPI document by module, named after its id. The
+        ///     validation, problem details, API versions and one OpenAPI document by version (<c>v1</c>). The
         ///     application registers its authentication and its <see cref="ICurrentUser" />, and calls <c>UseModules</c>.
         /// </summary>
         /// <param name="configure">Declares the modules, in any order.</param>
@@ -54,15 +54,22 @@ public static class Extensions
             services.AddScoped<ICurrentActor, HttpCurrentActor>();
             services.AddHostedService<EndpointPermissionsCheck>();
 
-            services.AddApiVersioning(options =>
-            {
-                options.ApiVersionReader = ApiVersionReader.Combine(
-                    new HeaderApiVersionReader("X-Api-Version"),
-                    new QueryStringApiVersionReader("api-version"));
-                options.DefaultApiVersion = new ApiVersion(1.0);
-                options.AssumeDefaultVersionWhenUnspecified = true;
-                options.ReportApiVersions = true;
-            });
+            services
+                .AddApiVersioning(options =>
+                {
+                    options.ApiVersionReader = ApiVersionReader.Combine(
+                        new HeaderApiVersionReader("X-Api-Version"),
+                        new QueryStringApiVersionReader("api-version"));
+                    options.DefaultApiVersion = new ApiVersion(1.0);
+                    options.AssumeDefaultVersionWhenUnspecified = true;
+                    options.ReportApiVersions = true;
+                })
+                .AddApiExplorer(options =>
+                {
+                    options.GroupNameFormat = "'v'VVV";
+                    options.SubstituteApiVersionInUrl = true;
+                })
+                .AddOpenApi();
 
             services.AddProblemDetails();
             // After the default writer: only used for the requests it declines (Accept without JSON)
@@ -104,7 +111,6 @@ public static class Extensions
                 var group = app.NewVersionedApi(id)
                     .MapGroup($"/{id}")
                     .WithTags(id)
-                    .WithGroupName(id)
                     .RequireAuthorization()
                     .AddEndpointFilterFactory(ValidationFilter.Create);
 
@@ -161,7 +167,6 @@ public static class Extensions
 
             register(module);
             module.Services.AddSingleton(new ModuleEndpoints(id, endpoints));
-            module.Services.AddOpenApi(id, options => options.ShouldInclude = x => x.GroupName == id);
         };
     }
 }

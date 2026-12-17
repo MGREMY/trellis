@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- The use cases of the module. Only the hosts reference this project -->
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\Domain\MyApp.Domain.Models\MyApp.Domain.Models.csproj"/>
+        <ProjectReference Include="..\..\..\Domain\MyApp.Domain.Specifications\MyApp.Domain.Specifications.csproj"/>
+        <ProjectReference Include="..\MyApp.Modules.Notifications.Abstractions\MyApp.Modules.Notifications.Abstractions.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="MGremy.Platform.Messaging.Abstractions"/>
+    </ItemGroup>
+
+</Project>

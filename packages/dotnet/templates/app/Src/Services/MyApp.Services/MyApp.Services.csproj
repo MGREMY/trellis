@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- The code the services of every module share. The use cases are in the modules -->
+    <ItemGroup>
+        <ProjectReference Include="..\MyApp.Services.Abstractions\MyApp.Services.Abstractions.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.EntityFrameworkCore"/>
+    </ItemGroup>
+
+</Project>

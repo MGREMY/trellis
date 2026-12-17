@@ -2,9 +2,6 @@ namespace MGremy.Platform.Messaging;
 
 internal static class MessagingConstants
 {
-    /// <summary>The source of the traces of the handling of a message, to add to OpenTelemetry.</summary>
-    public const string ActivitySourceName = "MGremy.Platform.Messaging";
-
     /// <summary>How many times a failed message is tried again before it goes to the error queue.</summary>
     public const int Retries = 3;
 

@@ -50,6 +50,7 @@
     {
       "plugin": "@nx/dotnet",
       "include": ["packages/dotnet/**"],
+      "exclude": ["packages/dotnet/templates/app/**", "packages/dotnet/templates/module/**"],
       "options": {
         "test": {
           "outputs": ["{workspaceRoot}/coverage/packages/dotnet/{projectName}"],
@@ -110,7 +111,8 @@
       "MGremy.Platform.Messaging.Abstractions",
       "MGremy.Platform.Messaging.Storage.EntityFrameworkCore",
       "MGremy.Platform.Messaging.Transport.RabbitMq",
-      "MGremy.Platform.Messaging"
+      "MGremy.Platform.Messaging",
+      "MGremy.Templates"
     ],
     "projectsRelationship": "fixed",
     "version": {

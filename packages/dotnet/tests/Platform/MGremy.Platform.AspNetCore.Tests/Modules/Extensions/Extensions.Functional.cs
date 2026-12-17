@@ -198,38 +198,38 @@ public sealed partial class ExtensionsTests
         }
 
         [Fact]
-        public async Task GetOpenApi_ActiveModules_HaveOneDocumentEachWithTheirOwnRoutes()
+        public async Task GetOpenApi_ActiveModules_HaveOneDocumentPerVersion()
         {
             await using var api = await StartAsync(
                 m => m
                     .Module<AlphaDefinition>(_ => { }, e => e.MapAlphaEndpoints())
                     .Module<BetaDefinition>(_ => { }, e => e.MapGet("/things", () => "beta").HasApiVersion(1.0)),
                 TestApi.Enabled("alpha", "beta"),
-                configureApp: app => app.MapOpenApi());
+                configureApp: app => app.MapOpenApi().WithDocumentPerVersion());
 
-            var alpha = await ReadPathsAsync(api, "alpha");
-            var beta = await ReadPathsAsync(api, "beta");
+            var v1 = await ReadPathsAsync(api, "v1");
+            var v2 = await ReadPathsAsync(api, "v2");
 
-            alpha.ShouldContain("/alpha/ping");
-            alpha.ShouldNotContain(x => x.StartsWith("/beta"));
-            beta.ShouldBe(["/beta/things"]);
+            v1.ShouldContain("/alpha/ping");
+            v1.ShouldContain("/beta/things");
+            v2.ShouldContain("/alpha/versioned");
+            v2.ShouldNotContain("/beta/things");
         }
 
         [Fact]
-        public async Task GetOpenApi_DisabledModule_HasNoDocument()
+        public async Task GetOpenApi_DisabledModule_IsNotInTheDocument()
         {
             await using var api = await StartAsync(
                 m => m
                     .Module<AlphaDefinition>(_ => { }, e => e.MapAlphaEndpoints())
                     .Module<BetaDefinition>(_ => { }, e => e.MapGet("/things", () => "beta").HasApiVersion(1.0)),
                 TestApi.Enabled("alpha"),
-                configureApp: app => app.MapOpenApi());
+                configureApp: app => app.MapOpenApi().WithDocumentPerVersion());
 
-            using var alpha = await api.Client.GetAsync("/openapi/alpha.json", Ct);
-            using var beta = await api.Client.GetAsync("/openapi/beta.json", Ct);
+            var v1 = await ReadPathsAsync(api, "v1");
 
-            alpha.StatusCode.ShouldBe(HttpStatusCode.OK);
-            beta.StatusCode.ShouldBe(HttpStatusCode.NotFound);
+            v1.ShouldContain("/alpha/ping");
+            v1.ShouldNotContain("/beta/things");
         }
 
         [Fact]

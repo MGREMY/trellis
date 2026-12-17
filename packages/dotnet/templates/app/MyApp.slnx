@@ -1,0 +1,44 @@
+<Solution>
+    <Folder Name="/Src/">
+        <Project Path="Src/AppHost/AppHost.csproj" />
+        <Project Path="Src/ServiceDefaults/ServiceDefaults.csproj" />
+        <Project Path="Src/ServiceDefaults.Http/ServiceDefaults.Http.csproj" />
+    </Folder>
+    <Folder Name="/Src/Domain/">
+        <Project Path="Src/Domain/MyApp.Domain.Migrations/MyApp.Domain.Migrations.csproj" />
+        <Project Path="Src/Domain/MyApp.Domain.Models/MyApp.Domain.Models.csproj" />
+        <Project Path="Src/Domain/MyApp.Domain.Specifications/MyApp.Domain.Specifications.csproj" />
+    </Folder>
+    <Folder Name="/Src/Host/">
+        <Project Path="Src/Host/MyApp.Host.Api.Contracts/MyApp.Host.Api.Contracts.csproj" />
+        <Project Path="Src/Host/MyApp.Host.Api/MyApp.Host.Api.csproj" />
+        <Project Path="Src/Host/MyApp.Host.Gateway/MyApp.Host.Gateway.csproj" />
+        <Project Path="Src/Host/MyApp.Host.Migrator/MyApp.Host.Migrator.csproj" />
+        <Project Path="Src/Host/MyApp.Host.Worker/MyApp.Host.Worker.csproj" />
+    </Folder>
+    <Folder Name="/Src/Modules/Notifications/">
+        <Project Path="Src/Modules/Notifications/MyApp.Modules.Notifications.Abstractions/MyApp.Modules.Notifications.Abstractions.csproj" />
+        <Project Path="Src/Modules/Notifications/MyApp.Modules.Notifications.Consumers/MyApp.Modules.Notifications.Consumers.csproj" />
+        <Project Path="Src/Modules/Notifications/MyApp.Modules.Notifications.Contracts/MyApp.Modules.Notifications.Contracts.csproj" />
+        <Project Path="Src/Modules/Notifications/MyApp.Modules.Notifications.Endpoints/MyApp.Modules.Notifications.Endpoints.csproj" />
+        <Project Path="Src/Modules/Notifications/MyApp.Modules.Notifications.Services/MyApp.Modules.Notifications.Services.csproj" />
+    </Folder>
+    <Folder Name="/Src/Modules/Roles/">
+        <Project Path="Src/Modules/Roles/MyApp.Modules.Roles.Abstractions/MyApp.Modules.Roles.Abstractions.csproj" />
+        <Project Path="Src/Modules/Roles/MyApp.Modules.Roles.Consumers/MyApp.Modules.Roles.Consumers.csproj" />
+        <Project Path="Src/Modules/Roles/MyApp.Modules.Roles.Contracts/MyApp.Modules.Roles.Contracts.csproj" />
+        <Project Path="Src/Modules/Roles/MyApp.Modules.Roles.Endpoints/MyApp.Modules.Roles.Endpoints.csproj" />
+        <Project Path="Src/Modules/Roles/MyApp.Modules.Roles.Services/MyApp.Modules.Roles.Services.csproj" />
+    </Folder>
+    <Folder Name="/Src/Modules/Users/">
+        <Project Path="Src/Modules/Users/MyApp.Modules.Users.Abstractions/MyApp.Modules.Users.Abstractions.csproj" />
+        <Project Path="Src/Modules/Users/MyApp.Modules.Users.Contracts/MyApp.Modules.Users.Contracts.csproj" />
+        <Project Path="Src/Modules/Users/MyApp.Modules.Users.Endpoints/MyApp.Modules.Users.Endpoints.csproj" />
+        <Project Path="Src/Modules/Users/MyApp.Modules.Users.Services/MyApp.Modules.Users.Services.csproj" />
+    </Folder>
+    <Folder Name="/Src/Services/">
+        <Project Path="Src/Services/MyApp.Services.Abstractions/MyApp.Services.Abstractions.csproj" />
+        <Project Path="Src/Services/MyApp.Services.Generators/MyApp.Services.Generators.csproj" />
+        <Project Path="Src/Services/MyApp.Services/MyApp.Services.csproj" />
+    </Folder>
+</Solution>

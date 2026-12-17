@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- The definition of the module and the interfaces of its services: what another module may call -->
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\Services\MyApp.Services.Abstractions\MyApp.Services.Abstractions.csproj"/>
+        <ProjectReference Include="..\..\Roles\MyApp.Modules.Roles.Contracts\MyApp.Modules.Roles.Contracts.csproj"/>
+        <ProjectReference Include="..\MyApp.Modules.Users.Contracts\MyApp.Modules.Users.Contracts.csproj"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="MGremy.Platform.Abstractions"/>
+    </ItemGroup>
+
+</Project>

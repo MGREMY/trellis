@@ -69,6 +69,8 @@ internal sealed class UserDeletedHandler : IMessageHandler<UserDeleted>
   handles a message once: a second handler of the same queue is a startup problem.
 - A handler runs in a new scope, in a transaction committed after it, as the actor who started the
   chain (the user of the request that published it), in the trace of the publisher.
+- The host exports these traces by adding `MessagingTelemetryConstants.ActivitySourceName` to
+  OpenTelemetry (`AddSource`).
 - A message delivered again is ignored: the inbox remembers it for `InboxRetention`.
 - A failure runs the handling again from the start, in a new scope: what it did outside the database
   (an email) is done again. Never begin a transaction of your own; savepoints are fine.

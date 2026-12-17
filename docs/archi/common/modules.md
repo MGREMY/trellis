@@ -30,7 +30,7 @@ part it can (endpoints for the one, consumers and schedules for the other).
 | What                   | Name                             | Example                        |
 | ---------------------- | -------------------------------- | ------------------------------ |
 | Routes                 | `/{id}/...`                      | `/blogs/{id}`                  |
-| OpenAPI document       | the id                           | `blogs`                        |
+| OpenAPI tag            | the id                           | `blogs`                        |
 | Permission             | `{id}:{action}`                  | `blogs:write`                  |
 | Error code             | `{id}.{code}`                    | `blogs.slug_taken`             |
 | Message                | `{id}.{message in kebab-case}`   | `blogs.blog-archived`          |

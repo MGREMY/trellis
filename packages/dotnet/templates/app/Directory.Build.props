@@ -1,0 +1,13 @@
+<Project>
+
+    <!-- Settings shared by every project. The package versions are in Directory.Packages.props -->
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <LangVersion>default</LangVersion>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <!-- Async methods run by the runtime instead of compiler-generated state machines -->
+        <Features>$(Features);runtime-async=on</Features>
+    </PropertyGroup>
+
+</Project>

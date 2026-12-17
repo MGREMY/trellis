@@ -1,6 +1,7 @@
 <Solution>
     <Folder Name="/Packages/">
         <Project Path="packages/dotnet/MGremy.Specifications/MGremy.Specifications.csproj" />
+        <Project Path="packages/dotnet/templates/MGremy.Templates.csproj" />
     </Folder>
     <Folder Name="/Packages/Platform/">
         <Project Path="packages/dotnet/Platform/MGremy.Platform.Abstractions/MGremy.Platform.Abstractions.csproj" />

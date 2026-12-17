@@ -166,9 +166,9 @@ pnpm exec nx run-many -t nx-release-publish --all --registry=http://localhost:48
 Then create a workspace with `--registry=http://localhost:4873`
 (`npx create-nx-workspace --preset=@mgremy/plugin`). Revert the version bump afterwards.
 
-The registry only serves npm packages. For the NuGet ones, `dist/packages/dotnet` is the local
-source: run `pnpm exec nx run-many -t pack -p 'MGremy.*'`, then add the folder to the `nuget.config`
-of a test project.
+The registry only serves npm packages. For the NuGet ones, a folder is the local source: see
+[templates](../back/templates.md#running-the-template-locally), which also generates an application
+with them.
 
 ## Docker
 
