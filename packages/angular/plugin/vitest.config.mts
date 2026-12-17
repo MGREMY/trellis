@@ -14,9 +14,9 @@ export default defineConfig(() => ({
   test: {
     name: 'plugin',
     watch: false,
-    // The app generator runs the Angular application generator: a few seconds per test
-    testTimeout: 30_000,
-    hookTimeout: 30_000,
+    // The app generator runs the Angular application generator: a few seconds, up to 30 in the CI
+    testTimeout: 120_000,
+    hookTimeout: 120_000,
     globals: true,
     environment: 'jsdom',
     include: ['{src,tests}/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],

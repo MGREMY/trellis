@@ -73,7 +73,8 @@ describe('app generator', () => {
       skipFormat: true,
     };
 
-    beforeEach(async () => {
+    // Generated once, a generation takes several seconds: a test that writes in the tree creates its own
+    beforeAll(async () => {
       tree = createTreeWithEmptyWorkspace({
         layout: 'apps-libs',
       });
@@ -229,6 +230,8 @@ describe('app generator', () => {
     });
 
     it('should not regenerate the platform library of another application', async () => {
+      const tree = createTreeWithEmptyWorkspace({ layout: 'apps-libs' });
+      await appGenerator(tree, options);
       tree.write(joinPathFragments('libs', 'platform', 'src', 'lib', 'auth.ts'), 'changed');
 
       await appGenerator(tree, { ...options, name: 'other' });
@@ -289,14 +292,14 @@ describe('app generator', () => {
     });
 
     it('should tag the application as app by default', async () => {
-      tree = createTreeWithEmptyWorkspace({ layout: 'apps-libs' });
+      const tree = createTreeWithEmptyWorkspace({ layout: 'apps-libs' });
       await appGenerator(tree, { name: 'other', skipFormat: true });
 
       expect(readProjectConfiguration(tree, 'other').tags).toEqual(['app']);
     });
 
     it('should add the docker image workflow when the workspace uses GitHub Actions', async () => {
-      tree = createTreeWithEmptyWorkspace({ layout: 'apps-libs' });
+      const tree = createTreeWithEmptyWorkspace({ layout: 'apps-libs' });
       tree.write('.github/workflows/pull_request.yml', '');
       await appGenerator(tree, { name: 'other', skipFormat: true });
 

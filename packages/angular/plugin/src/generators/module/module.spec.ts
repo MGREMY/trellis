@@ -8,13 +8,14 @@ describe('module generator', () => {
   const app = 'shop';
   let tree: Tree;
 
-  beforeEach(async () => {
+  // Generated once, a generation takes several seconds: the tests only read the tree
+  beforeAll(async () => {
     tree = createTreeWithEmptyWorkspace({ layout: 'apps-libs' });
     await appGenerator(tree, { name: app, prefix: 'shop', skipFormat: true });
+    await moduleGenerator(tree, { name: 'blog-posts', app, skipFormat: true });
   });
 
   it('should create the model, data-access and feature libraries of the module', async () => {
-    await moduleGenerator(tree, { name: 'blog-posts', app, skipFormat: true });
     const tsconfig = JSON.parse(tree.read('tsconfig.base.json', 'utf-8') ?? '{}');
 
     for (const part of ['model', 'data-access', 'feature']) {
@@ -27,7 +28,6 @@ describe('module generator', () => {
   });
 
   it('should name the files, the classes and the permissions after the id', async () => {
-    await moduleGenerator(tree, { name: 'blog-posts', app, skipFormat: true });
     const module = joinPathFragments('libs', 'modules', 'blog-posts');
     const permissions = tree.read(joinPathFragments(module, 'model', 'src', 'blog-posts.permissions.ts'), 'utf-8');
     const descriptor = tree.read(joinPathFragments(module, 'feature', 'src', 'module.ts'), 'utf-8');
@@ -41,7 +41,6 @@ describe('module generator', () => {
   });
 
   it('should generate an empty module', async () => {
-    await moduleGenerator(tree, { name: 'blog-posts', app, skipFormat: true });
     const module = joinPathFragments('libs', 'modules', 'blog-posts');
     const feature = joinPathFragments(module, 'feature', 'src');
     // The setup of the tests comes from Nx
@@ -64,7 +63,6 @@ describe('module generator', () => {
   });
 
   it('should declare the module in the application', async () => {
-    await moduleGenerator(tree, { name: 'blog-posts', app, skipFormat: true });
     const config = tree.read(joinPathFragments('apps', app, 'src', 'app', 'app.config.ts'), 'utf-8');
 
     expect(config).toContain("import { BLOG_POSTS_MODULE } from '@libs/blog-posts/feature';");
