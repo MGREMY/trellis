@@ -16,6 +16,8 @@ import { RouterOutlet } from '@angular/router';
 })
 export default class TrellisPage {
   protected readonly sections = injectSections('trellis', [
+    { folder: '', title: 'Getting started' },
+    { folder: 'guides', title: 'Guides' },
     { folder: 'back/application', title: 'Back-end application' },
     { folder: 'back/module', title: 'Back-end module' },
     { folder: 'back/packages', title: '.NET packages' },

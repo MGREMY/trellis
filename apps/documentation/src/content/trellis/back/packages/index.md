@@ -108,3 +108,12 @@ All the packages are released together, with the same version: keep them on one 
 The extension methods are in the `Extensions` namespaces, to import explicitly: `AddCaching` and
 `AddCache` are in `MGremy.Platform.Caching.Abstractions.Extensions`, `UseFusionCache` in
 `MGremy.Platform.Caching.FusionCache.Extensions`. The examples of these pages show them.
+
+## For the AI agents
+
+The documentation of the back, with these packages, as plain Markdown to download:
+
+- <a href="/trellis/back/llms.txt" download="trellis-back-llms.txt">llms.txt</a>: the list of the
+  pages;
+- <a href="/trellis/back/llms-full.txt" download="trellis-back-llms-full.txt">llms-full.txt</a>: all
+  the pages in one file.

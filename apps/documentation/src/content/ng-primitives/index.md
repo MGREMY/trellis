@@ -45,3 +45,12 @@ Tailwind, its preflight is that reset; import Tailwind before the library:
 @import 'tailwindcss';
 @import '@mgremy/styles';
 ```
+
+## For the AI agents
+
+The components are in the documentation of the front, as plain Markdown to download:
+
+- <a href="/trellis/front/llms.txt" download="trellis-front-llms.txt">llms.txt</a>: the list of the
+  pages;
+- <a href="/trellis/front/llms-full.txt" download="trellis-front-llms-full.txt">llms-full.txt</a>:
+  all the pages in one file.

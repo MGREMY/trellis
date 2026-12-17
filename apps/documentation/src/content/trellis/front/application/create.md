@@ -70,7 +70,8 @@ Based on the **@nx/angular:application** generator, it adds:
 - the coverage provider of the tests (`test --coverage`).
 
 The application is served under `/app/`, the path the BFF routes to the front. `libs/` is shared by
-the applications of the workspace: a library that already exists is left untouched.
+the applications of the workspace: a library that already exists is left untouched. Each part is
+described in [structure](/trellis/front/application/structure).
 
 ### Options
 

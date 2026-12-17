@@ -105,8 +105,8 @@ services:
 volumes: { postgres: {}, redis: {}, rabbitmq: {} }
 ```
 
-- The front and Keycloak are not in this example. The front has its own image, see the
-  [front generators](/trellis/front/application/create).
+- The front and Keycloak are not in this example. The front has
+  [its own image](/trellis/front/application/docker): [deploy](/trellis/guides/deploy) adds it.
 - `KnownNetworks` is the network of the caller: the one of the Gateway for the API, the one of the
   proxy for the Gateway. Use yours.
 - Keep the passwords and the client secret in the secret store of your orchestrator.

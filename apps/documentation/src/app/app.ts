@@ -94,7 +94,7 @@ export class AppComponent {
 
   protected readonly theme = this._themeService.theme;
   protected readonly links = [
-    { label: 'Trellis', path: '/trellis/back/application/create' },
+    { label: 'Trellis', path: '/trellis' },
     { label: 'ng-primitives', path: '/ng-primitives' },
   ];
 

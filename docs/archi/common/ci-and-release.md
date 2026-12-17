@@ -140,10 +140,12 @@ the packages are built and tested with, read from the repository:
 
 | MGremy | Angular                 | Nx                      | Node                                         | ng-primitives |
 | ------ | ----------------------- | ----------------------- | -------------------------------------------- | ------------- |
+| 0.26.x | 22 (`peerDependencies`) | 24.1 (`@mgremy/plugin`) | 22.22+, 24.15+, 26+ (`engines`, `.nvmrc` 22) | ^0.132.0      |
 | 0.25.x | 22 (`peerDependencies`) | 24.1 (`@mgremy/plugin`) | 22.22+, 24.15+, 26+ (`engines`, `.nvmrc` 22) | ^0.131.2      |
 
 | MGremy | .NET (target framework, SDK) | EF Core                                                                                 |
 | ------ | ---------------------------- | --------------------------------------------------------------------------------------- |
+| 0.26.x | net11.0, SDK 11.0.100        | 11 (the `*.EntityFrameworkCore` packages and the messaging storage; tested with 11.0.0) |
 | 0.25.x | net11.0, SDK 11.0.100        | 11 (the `*.EntityFrameworkCore` packages and the messaging storage; tested with 11.0.0) |
 
 Sources: `packages/angular/*/package.json`, root `package.json` (`engines`), `.nvmrc`,

@@ -1,6 +1,6 @@
 ---
 name: Migrations
-order: 2
+order: 7
 sourceUrl: 'https://github.com/mgremy/trellis/blob/main/packages/angular/plugin/migrations.json'
 ---
 

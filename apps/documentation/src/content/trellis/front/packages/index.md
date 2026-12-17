@@ -63,3 +63,12 @@ export const appConfig: ApplicationConfig = {
 An application generated with [@mgremy/plugin](/trellis/front/application/create) comes with them in
 `libs/platform`, one file per concern, and with **providePlatform()**, which provides them all but
 the configuration, given by **main.ts**.
+
+## For the AI agents
+
+The documentation of the front, with this library and the components, as plain Markdown to download:
+
+- <a href="/trellis/front/llms.txt" download="trellis-front-llms.txt">llms.txt</a>: the list of the
+  pages;
+- <a href="/trellis/front/llms-full.txt" download="trellis-front-llms-full.txt">llms-full.txt</a>:
+  all the pages in one file.
