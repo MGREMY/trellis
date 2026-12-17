@@ -56,6 +56,8 @@ public static class Extensions
                     options.InstanceName = option.SchedulerName;
                     // Clustering needs a distinct id for each Worker
                     options.GenerateInstanceId = true;
+                    // The stop waits for the running tasks: their token tells them to end
+                    options.ShutdownJobInterruption = ShutdownJobInterruption.WhenWaitingForJobs;
                 });
 
                 // Without a store, Quartz keeps the schedules in memory

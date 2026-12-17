@@ -116,6 +116,16 @@ public sealed partial class LocalFileStorageServiceTests
         }
 
         [Fact]
+        public async Task SaveAsync_Stream_LeavesItOpen()
+        {
+            using var stream = new MemoryStream("open"u8.ToArray());
+
+            await _storage.SaveAsync(stream, ct: Ct);
+
+            stream.CanRead.ShouldBeTrue();
+        }
+
+        [Fact]
         public async Task SaveAsync_StreamThatCannotSeek_SavesIt()
         {
             await using var stream = new ForwardOnlyStream("forward"u8.ToArray());

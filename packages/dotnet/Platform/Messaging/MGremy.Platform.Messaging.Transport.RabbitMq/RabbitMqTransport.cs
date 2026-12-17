@@ -57,11 +57,14 @@ internal sealed class RabbitMqTransport : IMessageTransport, IAsyncDisposable
         await _sendLock.WaitAsync(ct);
         try
         {
-            var channel = _sendChannel ??= await CreateSendChannelAsync(ct);
+            var channel = await GetSendChannelAsync(ct);
 
-            // Publishing to an exchange that does not exist closes the channel: it is declared once per process
-            if (_declaredExchanges.Add(message.ModuleId))
+            // Publishing to an exchange that does not exist closes the channel: it is declared once per channel
+            if (!_declaredExchanges.Contains(message.ModuleId))
+            {
                 await DeclareModuleExchangeAsync(channel, message.ModuleId, ct);
+                _declaredExchanges.Add(message.ModuleId);
+            }
 
             // Returns once the broker has written the message: with the confirmations, a lost message throws here and
             // stays in the outbox
@@ -199,11 +202,22 @@ internal sealed class RabbitMqTransport : IMessageTransport, IAsyncDisposable
             : null;
     }
 
-    private async Task<IChannel> CreateSendChannelAsync(CancellationToken ct)
+    private async Task<IChannel> GetSendChannelAsync(CancellationToken ct)
     {
+        if (_sendChannel is { IsOpen: true }) return _sendChannel;
+
+        // The client reopens a lost connection, never a channel closed by the broker. The exchanges are declared again:
+        // a missing one may be what closed it
+        if (_sendChannel is not null)
+        {
+            await _sendChannel.DisposeAsync();
+            _sendChannel = null;
+            _declaredExchanges.Clear();
+        }
+
         var connection = await _connection.GetAsync(ct);
 
-        return await connection.CreateChannelAsync(
+        return _sendChannel = await connection.CreateChannelAsync(
             new CreateChannelOptions(publisherConfirmationsEnabled: true, publisherConfirmationTrackingEnabled: true),
             ct);
     }

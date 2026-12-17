@@ -113,12 +113,13 @@ dotnet new mgremy-module -n Blogs --app MyApp
 It creates an empty module: its projects, its id, the permissions `blogs:read` and `blogs:write`,
 and the methods where its services and its endpoints go. It has no entity, no service and no route:
 they are yours to write, as in the native modules. Then do what the command prints: it gives the
-lines to add to the solution, the `Program.cs` and the `appsettings.json` of the API and of the
-Worker.
+lines to add to the solution, the `Program.cs` and the `appsettings.Development.json` of the API and
+of the Worker.
 
 The native modules are always active. The other ones are active in a host when
 `Modules:<Module>:Enabled` is `true` in its configuration: enable them in both the API and the
-Worker.
+Worker, in `appsettings.Development.json` on your machine, and with the environment variable
+`Modules__<Module>__Enabled` everywhere else.
 
 ### From the API to the Worker
 

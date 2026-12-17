@@ -21,7 +21,7 @@ public interface IFileStorageService
 
     /// <summary>
     ///     Writes a stream to a file, replacing it when it exists. The stream is read as it goes: a large file is never
-    ///     held in memory whole.
+    ///     held in memory whole. It is left open: the caller disposes it.
     /// </summary>
     /// <param name="stream">The content to write, from its start when it can seek.</param>
     /// <param name="fileName">The name of the file, or <c>null</c> to generate one.</param>

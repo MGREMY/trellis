@@ -64,6 +64,33 @@ public sealed partial class SchedulerHostedServiceTests
         }
 
         [Fact]
+        public async Task Stop_TaskRunning_CancelsItsToken()
+        {
+            Action<IScheduleBuilder> schedules = s => s.Schedule<Ping>(Never, async (_, ct) =>
+            {
+                _recorder.Add("started");
+                try
+                {
+                    await Task.Delay(TimeSpan.FromSeconds(20), ct);
+                }
+                catch (OperationCanceledException)
+                {
+                    _recorder.Add("cancelled");
+                    throw;
+                }
+            });
+            await SeedAsync(schedules);
+            await QuartzDatabase.SetNextFireAsync(_database, "test.ping", -1000, Ct);
+            var host = NewHost(schedules);
+            await host.StartAsync(Ct);
+            (await _recorder.WaitForAsync(1, Ct)).ShouldBeTrue();
+
+            await host.StopAsync(Ct);
+
+            _recorder.Events.ShouldBe(["started", "cancelled"]);
+        }
+
+        [Fact]
         public async Task Start_RunMissedWhileEveryWorkerWasDown_IsCaughtUpOnce()
         {
             await SeedAsync(Ping("* * * * *"));

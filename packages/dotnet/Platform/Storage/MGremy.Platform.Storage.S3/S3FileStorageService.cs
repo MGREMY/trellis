@@ -1,3 +1,4 @@
+using System.IO.Pipelines;
 using System.Net;
 using Amazon.S3;
 using Amazon.S3.Transfer;
@@ -44,9 +45,23 @@ internal sealed class S3FileStorageService : IFileStorageService
         if (stream.CanSeek)
             stream.Seek(0, SeekOrigin.Begin);
 
+        // The stream belongs to the caller, so it is left open. The client ignores AutoCloseStream when the stream cannot
+        // seek: it then closes the one of the pipe
+        var content = stream.CanSeek
+            ? stream
+            : PipeReader.Create(stream, new StreamPipeReaderOptions(leaveOpen: true)).AsStream();
+
         // Sends a large or unknown-length stream in parts, so that it is never held in memory whole
         using var transfer = new TransferUtility(_client);
-        await transfer.UploadAsync(stream, _bucket, key, ct);
+        await transfer.UploadAsync(
+            new TransferUtilityUploadRequest
+            {
+                BucketName = _bucket,
+                Key = key,
+                InputStream = content,
+                AutoCloseStream = false,
+            },
+            ct);
 
         return fileName;
     }

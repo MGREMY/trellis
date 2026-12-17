@@ -88,6 +88,16 @@ public sealed partial class S3FileStorageServiceTests
         }
 
         [Fact]
+        public async Task SaveAsync_Stream_LeavesItOpen()
+        {
+            using var stream = new MemoryStream("open"u8.ToArray());
+
+            await _alpha.SaveAsync(stream, ct: Ct);
+
+            stream.CanRead.ShouldBeTrue();
+        }
+
+        [Fact]
         public async Task SaveAsync_LargeStreamThatCannotSeek_SavesItWhole()
         {
             // Larger than a part of the upload: it is sent in several parts, its length unknown
@@ -98,6 +108,7 @@ public sealed partial class S3FileStorageServiceTests
 
             await using var saved = await _alpha.GetAsync(name, Ct);
             (await SHA256.HashDataAsync(saved, Ct)).ShouldBe(SHA256.HashData(bytes));
+            stream.CanRead.ShouldBeTrue();
         }
 
         [Fact]

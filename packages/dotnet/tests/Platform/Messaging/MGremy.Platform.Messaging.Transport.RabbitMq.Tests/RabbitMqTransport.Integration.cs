@@ -74,6 +74,20 @@ public sealed partial class RabbitMqTransportTests
         }
 
         [Fact]
+        public async Task SendAsync_ChannelClosedByTheBroker_SendsTheNextMessages()
+        {
+            await _services.Transport.SendAsync(TransportServices.Message("gamma", "gamma.gamma-message"), Ct);
+            // Publishing to a missing exchange makes the broker close the channel
+            await _broker.DeleteExchangeAsync("gamma", Ct);
+            await Should.ThrowAsync<Exception>(() =>
+                _services.Transport.SendAsync(TransportServices.Message("gamma", "gamma.gamma-message"), Ct));
+
+            await _services.Transport.SendAsync(TransportServices.Message("gamma", "gamma.gamma-message"), Ct);
+
+            (await _broker.ExchangeExistsAsync("gamma", Ct)).ShouldBeTrue();
+        }
+
+        [Fact]
         public async Task SendAsync_OtherMessageOfTheModule_DoesNotReachTheQueue()
         {
             await SubscribeAsync(Record);

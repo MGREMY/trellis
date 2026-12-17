@@ -79,6 +79,11 @@ public sealed class Broker : IAsyncDisposable
         }
     }
 
+    public Task DeleteExchangeAsync(string exchange, CancellationToken ct)
+    {
+        return _channel.ExchangeDeleteAsync(exchange, cancellationToken: ct);
+    }
+
     public async ValueTask DisposeAsync()
     {
         await _channel.DisposeAsync();
