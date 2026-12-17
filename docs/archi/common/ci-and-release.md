@@ -5,11 +5,15 @@
 
 ## Workflows
 
-| File                   | Trigger                               | What it does                                                                                                                                                                                                                                     |
-| ---------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `pull_request.yml`     | Every pull request and push to `main` | Job `main`: format check, `lint:deps`, `dotnet restore`, `nx sync`, `nx affected -t lint typecheck build`, the tests of each affected stack with coverage, uploads the `coverage` artifact. Job `codecov`: opt-in, calls `reusable_codecov.yml`. |
-| `reusable_codecov.yml` | `workflow_call`                       | Downloads the `coverage` artifact and uploads the Cobertura files of each stack with its flag (`angular`, `dotnet`), authenticated with OIDC.                                                                                                    |
-| `publish.yml`          | A pushed tag `v*.*.*`                 | lint, test and build everything, then publishes to npm (with provenance) and to nuget.org in two parallel jobs.                                                                                                                                  |
+| File                   | Trigger                               | What it does                                                                                                                                                                                                                                                                         |
+| ---------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pull_request.yml`     | Every pull request and push to `main` | Job `main`: format check, `lint:deps`, `nx sync`, `nx affected -t lint typecheck build`. Job `test`, one per stack (`angular`, `dotnet`): its tests with coverage when it is affected, uploads the `coverage-<stack>` artifact. Job `codecov`: opt-in, calls `reusable_codecov.yml`. |
+| `reusable_codecov.yml` | `workflow_call`                       | Downloads the `coverage-*` artifacts and uploads the Cobertura files of each stack with its flag (`angular`, `dotnet`), authenticated with OIDC.                                                                                                                                     |
+| `publish.yml`          | A pushed tag `v*.*.*`                 | lint, test and build everything, then publishes to npm (with provenance) and to nuget.org in two parallel jobs.                                                                                                                                                                      |
+
+The jobs `main` and `test` run in parallel, and a stack whose tests fail does not stop the other
+(`fail-fast: false`). `codecov` waits for both stacks and runs whatever their result. They share
+their setup, the composite action `.github/actions/setup`.
 
 `nrwl/nx-set-shas` gives the affected base: the base of the pull request, or on `main` the last
 commit with a successful run.

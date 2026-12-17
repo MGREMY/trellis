@@ -1,0 +1,39 @@
+name: Setup
+description:
+  Installs Node, .NET and the dependencies, and sets the affected base. Run it after a checkout of
+  the whole history.
+
+runs:
+  using: composite
+  steps:
+    # Version read from the "packageManager" field of package.json
+    - name: Install pnpm
+      uses: pnpm/action-setup@v4
+      with:
+        run_install: false
+
+    - name: Install NodeJS
+      uses: actions/setup-node@v4
+      with:
+        node-version-file: .nvmrc
+        cache: 'pnpm'
+
+    # SDK read from global.json (Microsoft.Testing.Platform runner). Every Nx command needs it: @nx/dotnet analyzes the
+    # .NET projects to build the project graph
+    - name: Install .NET
+      uses: actions/setup-dotnet@v5
+      with:
+        global-json-file: global.json
+
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile
+
+    # The inferred .NET targets run with --no-restore
+    - name: Restore the .NET projects
+      shell: bash
+      run: dotnet restore MGremy.slnx
+
+    # NX_BASE / NX_HEAD: the base of the pull request, or on main the last commit with a successful run
+    - name: Set the affected base and head
+      uses: nrwl/nx-set-shas@v5

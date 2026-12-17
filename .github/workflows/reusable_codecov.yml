@@ -10,12 +10,12 @@ name: 'Reusable - Codecov'
 on:
   workflow_call:
     inputs:
-      coverage-artifact:
+      coverage-artifacts:
         description:
-          Name of the artifact holding the coverage folder
+          Pattern of the artifacts holding the coverage folder, one per stack
           (packages/angular/**/cobertura-coverage.xml, packages/dotnet/**/coverage.cobertura*.xml).
         type: string
-        default: coverage
+        default: coverage-*
 
 permissions:
   contents: read
@@ -31,10 +31,10 @@ jobs:
     steps:
       # No artifact when no project was tested
       - name: Download coverage
-        continue-on-error: true
         uses: actions/download-artifact@v8
         with:
-          name: ${{ inputs.coverage-artifact }}
+          pattern: ${{ inputs.coverage-artifacts }}
+          merge-multiple: true
           path: coverage
 
       # [{ flag, files }]: the comma-separated Cobertura files of each stack, a stack without file is left out
@@ -65,7 +65,8 @@ jobs:
       - name: Download coverage
         uses: actions/download-artifact@v8
         with:
-          name: ${{ inputs.coverage-artifact }}
+          pattern: ${{ inputs.coverage-artifacts }}
+          merge-multiple: true
           path: coverage
 
       - name: Upload coverage to Codecov
